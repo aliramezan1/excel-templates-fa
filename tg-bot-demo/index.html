@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ربات سفارش‌گیر و لیست قیمت روز تلگرام — دموی زنده</title>
+<meta name="description" content="دموی زندهٔ ربات سفارش‌گیر تلگرام برای فروشگاه‌ها: لیست قیمت امروز، سبد خرید، ثبت سفارش، شماره کارت و پیش‌فاکتور، اعلان لحظه‌ای مدیر و تغییر قیمت با /price.">
+<meta name="theme-color" content="#faf6ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f1a14'/%3E%3Cpath d='M14 33 52 15 39 51 31 38Z' fill='none' stroke='%23f5c542' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ربات سفارش‌گیر و لیست قیمت روز تلگرام — دموی زنده">
+<meta property="og:description" content="مشتری در تلگرام قیمت امروز را می‌بیند، سبد می‌بندد و سفارش ثبت می‌کند؛ سفارش همان لحظه به تلگرام فروشنده می‌آید.">
+<meta property="og:url" content="https://aliramezan1.github.io/excel-templates-fa/tg-bot-demo/">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2)format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2)format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-SemiBold.woff2)format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2)format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-ExtraBold.woff2)format("woff2");font-weight:800;font-style:normal;font-display:swap}
+
+:root{
+  --bg:#faf6ef;
+  --surface:#ffffff;
+  --ink:#1f1a14;
+  --ink-2:#3b3126;
+  --muted:#7c7164;
+  --line:#ebe2d4;
+  --gold:#c2832e;
+  --gold-2:#a36a1f;
+  --gold-soft:#fcf1de;
+  --gold-light:#f6c76a;
+  --shadow-sm:0 10px 30px -18px rgba(60,40,10,.3);
+  --shadow-md:0 20px 50px -28px rgba(60,40,10,.45);
+  --radius:18px;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:48px}
+body{
+  font-family:Vazirmatn,"Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
+  background:
+    radial-gradient(1000px 420px at 85% -80px, rgba(246,199,106,.22), transparent 65%),
+    radial-gradient(800px 380px at 5% 0, rgba(194,131,46,.10), transparent 60%),
+    var(--bg);
+  color:var(--ink);
+  line-height:1.7;
+  font-size:15px;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+button,input{font-family:inherit}
+button{cursor:pointer}
+a{color:inherit}
+ul{list-style:none}
+
+/* ---------- top conversion strip ---------- */
+.demo-strip{position:sticky;top:0;z-index:60;height:34px;background:var(--ink);color:#e9dfce;font-size:11px;line-height:1.5}
+.strip-inner{height:34px;max-width:1180px;margin:0 auto;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:10px}
+.strip-note{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip-note b{color:var(--gold-light);font-weight:700;flex-shrink:0}
+.strip-cta{flex-shrink:0;display:inline-flex;align-items:center;height:24px;padding:0 11px;border-radius:999px;background:linear-gradient(180deg,#f6c76a,#e0a23c);color:#1f1a14;font-weight:800;font-size:10.5px;text-decoration:none;white-space:nowrap}
+.strip-cta:hover{filter:brightness(1.05)}
+
+/* ---------- header ---------- */
+.site-header{position:relative;z-index:50;background:rgba(250,246,239,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.header-inner{height:48px;max-width:1180px;margin:0 auto;padding:0 12px;display:flex;align-items:center;gap:9px}
+@media(min-width:640px){.header-inner{height:56px;padding:0 24px}}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0}
+.brand-logo{width:34px;height:34px;border-radius:11px;flex-shrink:0;background:linear-gradient(145deg,#2c241b,#1f1a14);color:var(--gold-light);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -10px rgba(31,26,20,.6)}
+.brand-logo svg{width:19px;height:19px}
+.brand-text{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.brand-name{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+@media(min-width:640px){.brand-name{font-size:15px;max-width:320px}}
+.brand-sub{font-size:10px;color:var(--muted);white-space:nowrap}
+.demo-badge{display:none;align-items:center;gap:4px;background:var(--gold-soft);color:var(--gold-2);border:1px solid #efd7ae;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+@media(min-width:640px){.demo-badge{display:inline-flex}}
+.header-actions{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.h-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:11px;background:var(--ink);color:#f6e9cf;font-weight:700;font-size:11.5px;text-decoration:none;white-space:nowrap;border:1px solid var(--ink)}
+.h-btn:hover{background:#33291d}
+.h-btn svg{width:15px;height:15px}
+
+/* ---------- hero layout ---------- */
+.hero{max-width:1180px;margin:0 auto;padding:6px 10px 0;display:flex;flex-direction:column;gap:0}
+.copy-top{padding:4px 6px 6px;text-align:center}
+.eyebrow{display:none;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:var(--gold-2);background:var(--gold-soft);border:1px solid #efd7ae;border-radius:999px;padding:4px 12px;width:fit-content;margin:0 auto 12px}
+.copy-top h1{font-size:18px;font-weight:800;line-height:1.5;letter-spacing:-.2px}
+.lead{display:none;margin:12px auto 0;color:var(--ink-2);font-size:15.5px;line-height:1.95;max-width:58ch}
+.copy-top .chips{display:none}
+.chips{flex-wrap:wrap;gap:7px;margin-top:16px;justify-content:flex-start}
+.chips li{font-size:11.5px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;box-shadow:0 4px 12px -10px rgba(60,40,10,.3)}
+
+.phone-col{display:flex;flex-direction:column;align-items:center;width:100%}
+.phone{
+  position:relative;width:100%;max-width:400px;margin:0 auto;padding:7px;
+  background:linear-gradient(160deg,#222933,#0c1015);
+  border-radius:36px;
+  box-shadow:0 34px 60px -30px rgba(20,15,8,.65), 0 8px 20px -12px rgba(20,15,8,.35), inset 0 0 0 1px rgba(255,255,255,.07);
+}
+.screen{
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  border-radius:30px;background:#dfe7ef;height:600px;
+  height:clamp(540px, calc(100dvh - 165px), 780px);
+}
+.phone-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:90px;height:18px;background:#0c1015;border-radius:0 0 13px 13px;z-index:6}
+.tg-toast{
+  position:absolute;top:70px;left:50%;transform:translate(-50%,-8px);
+  background:rgba(23,33,43,.9);color:#fff;font-size:11.5px;font-weight:500;line-height:1.6;
+  padding:5px 14px;border-radius:999px;opacity:0;pointer-events:none;
+  transition:opacity .18s, transform .18s;z-index:12;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  box-shadow:0 8px 20px -8px rgba(0,0,0,.4)
+}
+.tg-toast.show{opacity:1;transform:translate(-50%,0)}
+
+.phone-hint{font-size:10.5px;color:var(--muted);margin-top:7px;text-align:center}
+.phone-trust{display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:12px;font-size:11px;color:var(--ink-2)}
+.phone-trust span{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;box-shadow:0 4px 12px -10px rgba(60,40,10,.3)}
+
+/* ---------- telegram chrome inside phone ---------- */
+.tg-header{display:flex;align-items:center;gap:9px;padding:20px 11px 7px;background:#fff;border-bottom:1px solid #d9e2ec;flex-shrink:0;position:relative;z-index:3}
+.tg-avatar{width:33px;height:33px;border-radius:50%;flex-shrink:0;background:linear-gradient(145deg,#45a9f2,#1d7cc4);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 4px 10px -5px rgba(29,124,196,.7)}
+.tg-title{min-width:0;display:flex;flex-direction:column;line-height:1.45}
+.tg-name{font-weight:700;font-size:13px;color:#17212b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:215px}
+.tg-status{font-size:10px;color:#168acd;font-weight:500}
+.tg-more{margin-inline-start:auto;color:#9aa7b4;font-size:18px;line-height:1;padding:0 4px;flex-shrink:0}
+
+.tg-chat{
+  flex:1;overflow-y:auto;overscroll-behavior:contain;padding:9px 9px 12px;
+  display:flex;flex-direction:column;gap:7px;
+  background-color:#dde6ef;
+  background-image:radial-gradient(rgba(255,255,255,.6) 1.1px, transparent 1.4px), radial-gradient(rgba(118,148,178,.20) 1.1px, transparent 1.4px);
+  background-size:22px 22px, 22px 22px;background-position:0 0, 11px 11px;
+  -webkit-overflow-scrolling:touch;
+}
+.day-pill{align-self:center;background:rgba(23,33,43,.42);color:#fff;font-size:10px;font-weight:500;padding:2px 11px;border-radius:999px;margin-bottom:2px;flex-shrink:0}
+.msg{display:flex;flex-direction:column;max-width:88%}
+.msg.from-bot{align-self:flex-start;align-items:flex-start}
+.msg.from-user{align-self:flex-end;align-items:flex-end}
+.bubble{
+  background:#fff;color:#17212b;font-size:12.6px;line-height:1.72;
+  padding:5px 10px 4px;border-radius:14px;border-end-start-radius:4px;
+  box-shadow:0 1px 1px rgba(16,35,47,.14);max-width:100%;width:fit-content;overflow-wrap:anywhere;
+}
+.from-user .bubble{background:#eeffde;border-end-start-radius:14px;border-end-end-radius:4px}
+.bubble-text{white-space:pre-line}
+.msg-time{display:block;font-size:8.5px;color:#93a2b1;line-height:1.5;margin-top:1px;text-align:left;letter-spacing:.2px}
+.msg-time-user{color:#59b257;font-weight:700}
+.admin-preview .bubble{background:#fff8e6;border:1.5px dashed #d9a441;border-end-start-radius:14px}
+.admin-preview .msg-time{color:#b08a45}
+
+.typing-dots{display:inline-flex;gap:4px;padding:5px 2px}
+.typing-dots i{width:6px;height:6px;border-radius:50%;background:#8fa3b8;animation:tblink 1s infinite}
+.typing-dots i:nth-child(2){animation-delay:.18s}
+.typing-dots i:nth-child(3){animation-delay:.36s}
+@keyframes tblink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+/* inline keyboard */
+.kb{display:flex;flex-direction:column;gap:4px;width:100%;margin-top:3px}
+.kb-row{display:grid;gap:4px;direction:rtl}
+.kb-btn{
+  min-height:36px;padding:5px 7px;border-radius:9px;
+  border:1px solid rgba(34,90,140,.16);background:rgba(255,255,255,.88);
+  color:#1b7cc4;font-size:12px;font-weight:500;line-height:1.5;text-align:center;
+  display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere;
+  transition:background .15s, transform .08s;
+}
+.kb-btn:hover{background:#fff}
+.kb-btn:active{transform:scale(.985);background:#e8f2fb}
+.kb-btn.kb-mini{font-size:10.8px;line-height:1.5}
+.kb-label{
+  min-height:36px;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:#17212b;background:#fff;
+  border-radius:9px;padding:4px 6px;overflow-wrap:anywhere;text-align:center;line-height:1.5;
+  box-shadow:0 1px 1px rgba(16,35,47,.12)
+}
+.kb-empty{min-height:36px}
+.kb.kb-locked .kb-btn{opacity:.45;pointer-events:none;filter:grayscale(.2)}
+
+/* input bar */
+.tg-inputbar{display:flex;align-items:center;gap:5px;padding:6px 7px;background:#fff;border-top:1px solid #d9e2ec;flex-shrink:0}
+.tg-icon{width:30px;height:36px;border:none;background:none;color:#7c8b99;font-size:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.tg-input{
+  flex:1;min-width:0;height:36px;border:1px solid #d5dee7;border-radius:18px;
+  padding:0 12px;font-size:16px;background:#f7f9fb;color:#17212b;outline:none;line-height:1.4
+}
+@media(min-width:1024px){.tg-input{font-size:13px}}
+.tg-input:focus{border-color:#5eb0ef;background:#fff}
+.tg-input::placeholder{color:#9aa7b4}
+.tg-send{width:36px;height:36px;border-radius:50%;border:none;background:#3390ec;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s}
+.tg-send:hover{background:#2a7fd6}
+.tg-send svg{width:16px;height:16px;transform:scaleX(-1)}
+.tg-icon:focus-visible,.tg-send:focus-visible,.kb-btn:focus-visible{outline:2px solid #3390ec;outline-offset:1px}
+
+/* ---------- side copy blocks ---------- */
+.copy-bottom{width:100%;max-width:720px;margin:0 auto;padding:14px 6px 0}
+.admin-card{
+  background:linear-gradient(150deg,#241d15,#17130e);color:#f3ead9;
+  border-radius:18px;padding:13px 15px;border:1px solid #3a2f21;
+  box-shadow:var(--shadow-md)
+}
+.admin-head{display:flex;align-items:center;gap:7px;font-weight:800;font-size:13px;color:#f6c76a}
+.live-dot{margin-inline-start:auto;font-size:10px;font-weight:700;color:#9ad69a;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.live-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:#52c41a;box-shadow:0 0 0 3px rgba(82,196,26,.18);animation:dotpulse 1.6s infinite}
+@keyframes dotpulse{50%{opacity:.35}}
+.admin-body{margin-top:7px;font-size:12.3px;line-height:1.95;color:#d9cdb8}
+.admin-body .ao-title{color:#fff;font-weight:800}
+.admin-body .ao-total{color:#f6c76a;font-weight:700}
+.admin-body .ao-time{color:#a99a83;font-size:11px}
+.admin-card.flash{animation:flashcard .9s ease-out}
+@keyframes flashcard{0%{box-shadow:0 0 0 0 rgba(246,199,106,.75)}100%{box-shadow:0 0 0 18px rgba(246,199,106,0)}}
+
+.section-title{font-size:17px;font-weight:800;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.section-title small{font-size:11px;font-weight:500;color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:9px}
+.feature{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;box-shadow:var(--shadow-sm);display:flex;gap:10px;align-items:flex-start}
+.f-ico{width:34px;height:34px;border-radius:10px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.feature b{display:block;font-size:13px;font-weight:800;line-height:1.6}
+.feature span{display:block;font-size:11.5px;color:var(--muted);line-height:1.8}
+
+.steps{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+@media(min-width:560px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 13px;display:flex;align-items:flex-start;gap:9px;box-shadow:var(--shadow-sm)}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--gold-light);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step b{font-size:12.5px;font-weight:800;display:block;line-height:1.6}
+.step span{font-size:11px;color:var(--muted);line-height:1.7;display:block}
+
+/* pricing */
+.pricing{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media(min-width:640px){.pricing{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plan{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:15px 15px 14px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.plan.featured{border-color:#e2b25e;background:linear-gradient(180deg,#fffdf8,#fff7e8);box-shadow:var(--shadow-md)}
+.plan-tag{position:absolute;top:-11px;right:14px;background:linear-gradient(180deg,#f6c76a,#e0a23c);color:#1f1a14;font-size:10px;font-weight:800;padding:2px 10px;border-radius:999px}
+.plan h3{font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px}
+.plan .price{font-size:24px;font-weight:800;color:var(--ink);line-height:1.5;margin-top:2px}
+.plan .price small{font-size:11.5px;font-weight:600;color:var(--muted);margin-inline-start:4px}
+.plan .plan-sub{font-size:11px;color:var(--muted);margin-bottom:7px}
+.plan ul{display:flex;flex-direction:column;gap:4px;margin-bottom:11px}
+.plan li{font-size:11.8px;color:var(--ink-2);line-height:1.8;display:flex;gap:6px;align-items:flex-start}
+.plan li::before{content:"✓";color:var(--gold-2);font-weight:800;flex-shrink:0}
+.plan .plan-cta{margin-top:auto;display:flex;align-items:center;justify-content:center;height:38px;border-radius:12px;background:var(--ink);color:#f6e9cf;font-weight:700;font-size:12px;text-decoration:none}
+.plan.featured .plan-cta{background:linear-gradient(180deg,#f6c76a,#e0a23c);color:#1f1a14}
+.plan .plan-cta:hover{filter:brightness(1.05)}
+.delivery-note{margin-top:9px;display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:11px;color:var(--ink-2);background:var(--gold-soft);border:1px dashed #e2c28b;border-radius:12px;padding:7px 11px}
+.delivery-note b{color:var(--gold-2)}
+
+.cta-wrap{margin-top:16px;text-align:center}
+.cta-main{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:50px;padding:10px 18px;border-radius:15px;
+  background:linear-gradient(180deg,#2c241b,#1a1510);color:#f8ecd4;
+  font-weight:800;font-size:14.5px;text-decoration:none;
+  box-shadow:0 18px 34px -18px rgba(31,26,20,.7);border:1px solid #3a2f21;
+  transition:transform .12s, filter .15s
+}
+.cta-main:hover{filter:brightness(1.08)}
+.cta-main:active{transform:scale(.99)}
+.cta-note{font-size:10.5px;color:var(--muted);margin-top:7px}
+.site-footer{max-width:1180px;margin:26px auto 0;padding:14px 16px 30px;border-top:1px solid var(--line);color:var(--muted);font-size:10.8px;line-height:1.9;text-align:center}
+.site-footer a{color:var(--gold-2);font-weight:700;text-decoration:none}
+
+/* ---------- desktop layout (RTL: first column sits on the right) ---------- */
+@media(min-width:1024px){
+  .hero{
+    display:grid;
+    grid-template-columns:400px minmax(0,1fr);
+    grid-template-areas:"phone top" "phone bottom";
+    column-gap:46px;
+    align-items:start;
+    padding:22px 24px 0;
+  }
+  .phone-col{grid-area:phone;position:sticky;top:48px;margin-top:0;padding-top:8px}
+  .copy-top{grid-area:top;text-align:right;padding:24px 0 0}
+  .eyebrow{display:inline-flex;margin:0 0 12px}
+  .copy-top h1{font-size:clamp(28px,3vw,38px);line-height:1.4}
+  .lead{display:block;margin:12px 0 0;font-size:15.5px}
+  .copy-top .chips{display:flex;margin-top:14px}
+  .copy-bottom{grid-area:bottom;padding:12px 0 0;max-width:none;margin:0}
+  .screen{height:720px}
+  .phone-hint{display:none}
+  .phone-trust{display:flex}
+  .site-footer{padding-bottom:24px}
+}
+@media(min-width:1024px) and (max-height:780px){
+  .screen{height:calc(100dvh - 96px);min-height:560px}
+  .phone-col{position:static}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-strip">
+  <div class="strip-inner">
+    <span class="strip-note">🤖 دموی زندهٔ <b>ربات سفارش‌گیر تلگرام</b> — روی دکمه‌ها بزنید و سفارش آزمایشی ثبت کنید</span>
+    <a class="strip-cta" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%B1%D8%A8%D8%A7%D8%AA%20%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%E2%80%8C%DA%AF%DB%8C%D8%B1%20%D8%AA%D9%84%DA%AF%D8%B1%D8%A7%D9%85">سفارش ساخت ربات ←</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5"/><path d="m21 3-6.5 18-4-8.5L2 8.5Z"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">ربات سفارش‌گیر تلگرام</span>
+        <span class="brand-sub">لیست قیمت روز · سبد خرید · ثبت سفارش</span>
+      </span>
+      <span class="demo-badge">دموی زنده</span>
+    </div>
+    <div class="header-actions">
+      <a class="h-btn" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%B1%D8%A8%D8%A7%D8%AA%20%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%E2%80%8C%DA%AF%DB%8C%D8%B1%20%D8%AA%D9%84%DA%AF%D8%B1%D8%A7%D9%85">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+        سفارش ساخت ربات
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="hero">
+  <div class="copy-top">
+    <div class="eyebrow">✨ دموی زنده · قابل تست روی موبایل</div>
+    <h1>ربات سفارش‌گیر و لیست قیمت روز تلگرام</h1>
+    <p class="lead">مشتری در تلگرام قیمت امروز را می‌بیند، سبد می‌بندد و سفارش ثبت می‌کند؛ سفارش همان لحظه با جزئیات کامل به تلگرام فروشنده می‌آید. همین حالا در همین صفحه امتحان کنید.</p>
+    <ul class="chips">
+      <li>📋 لیست قیمت امروز</li>
+      <li>🛒 سبد خرید و جمع لحظه‌ای</li>
+      <li>🧾 ثبت سفارش و کد سفارش</li>
+      <li>🔔 اعلان لحظه‌ای مدیر</li>
+      <li>⚡ تغییر قیمت با یک پیام</li>
+      <li>🏪 ۶ نوع فروشگاه</li>
+    </ul>
+  </div>
+
+  <div class="phone-col">
+    <div class="phone" id="phone">
+      <div class="screen">
+        <div class="phone-notch" aria-hidden="true"></div>
+        <div class="tg-toast" id="toast" role="status" aria-live="polite"></div>
+
+        <div class="tg-header">
+          <div class="tg-avatar" id="botAvatar" aria-hidden="true">🥜</div>
+          <div class="tg-title">
+            <div class="tg-name" id="botName">خشکبار مشهد</div>
+            <div class="tg-status">ربات · آنلاین</div>
+          </div>
+          <div class="tg-more" aria-hidden="true">⋮</div>
+        </div>
+
+        <div class="tg-chat" id="chat" role="log" aria-live="polite" aria-label="گفت‌وگوی نمونه با ربات سفارش‌گیر"></div>
+
+        <div class="tg-inputbar">
+          <button type="button" class="tg-icon" id="attachBtn" aria-label="پیوست">📎</button>
+          <input id="msgInput" class="tg-input" type="text" placeholder="پیام..." autocomplete="off" enterkeyhint="send" aria-label="متن پیام">
+          <button type="button" class="tg-send" id="sendBtn" aria-label="ارسال">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5"/><path d="m21 3-6.5 18-4-8.5L2 8.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="phone-hint">👆 دکمه‌ها واقعی‌اند؛ همین حالا یک محصول اضافه کنید و سفارش بزنید</div>
+    <div class="phone-trust">
+      <span>⏱ تحویل ۲۴ تا ۴۸ ساعته</span>
+      <span>🔒 اختصاصی فروشگاه شما</span>
+      <span>⚙️ شخصی‌سازی کامل</span>
+    </div>
+  </div>
+
+  <div class="copy-bottom">
+    <div class="admin-card" id="adminCard">
+      <div class="admin-head">
+        <span>🔔 اعلان مدیر فروشگاه</span>
+        <span class="live-dot">پیش‌نمایش زنده</span>
+      </div>
+      <div class="admin-body" id="adminBody">هنوز سفارشی ثبت نشده است. در دموی گوشی یک محصول اضافه کنید و «ثبت سفارش» را بزنید تا پیام مدیر همین‌جا ظاهر شود.</div>
+    </div>
+
+    <h2 class="section-title">این ربات چه کار می‌کند؟ <small>همه‌چیز از همان دموی بالا قابل لمس است</small></h2>
+    <div class="features">
+      <div class="feature">
+        <span class="f-ico" aria-hidden="true">📋</span>
+        <div><b>لیست قیمت روز</b><span>مشتری قیمت امروز و واحد هر کالا را در یک پیام می‌بیند و با یک لمس به سبد اضافه می‌کند.</span></div>
+      </div>
+      <div class="feature">
+        <span class="f-ico" aria-hidden="true">🛒</span>
+        <div><b>سبد خرید هوشمند</b><span>کم و زیاد کردن تعداد، حذف کالا و محاسبهٔ لحظه‌ای جمع کل، بدون تماس تلفنی.</span></div>
+      </div>
+      <div class="feature">
+        <span class="f-ico" aria-hidden="true">🧾</span>
+        <div><b>ثبت سفارش و رسید</b><span>سفارش با کد پیگیری ثبت می‌شود و مشتری رسید، شماره کارت و متن پیش‌فاکتور می‌گیرد.</span></div>
+      </div>
+      <div class="feature">
+        <span class="f-ico" aria-hidden="true">🔔</span>
+        <div><b>اعلان لحظه‌ای مدیر</b><span>هر سفارش با نام مشتری، اقلام و مبلغ کل مستقیم به تلگرام فروشنده می‌آید.</span></div>
+      </div>
+      <div class="feature">
+        <span class="f-ico" aria-hidden="true">⚡</span>
+        <div><b>تغییر قیمت با یک پیام</b><span>فروشنده با دستور «/price» چند قیمت را یکجا عوض می‌کند؛ نیازی به برنامه‌نویس نیست.</span></div>
+      </div>
+      <div class="feature">
+        <span class="f-ico" aria-hidden="true">🏪</span>
+        <div><b>۶ نوع فروشگاه آماده</b><span>خشکبار، زعفران، قنادی، بقالی، لوازم یدکی خودرو و روشنایی — قابل شخصی‌سازی کامل.</span></div>
+      </div>
+    </div>
+
+    <h2 class="section-title">از درخواست تا ربات فعال <small>تحویل ۲۴ تا ۴۸ ساعته</small></h2>
+    <div class="steps">
+      <div class="step"><span class="step-num">۱</span><div><b>ایمیل بزنید</b><span>نام فروشگاه و نوع کالا را بنویسید.</span></div></div>
+      <div class="step"><span class="step-num">۲</span><div><b>قیمت‌ها را بفرستید</b><span>لیست کالاها و قیمت‌ها را می‌دهید یا فایل اکسل می‌فرستید.</span></div></div>
+      <div class="step"><span class="step-num">۳</span><div><b>رباتتان آماده است</b><span>۲۴–۴۸ ساعت بعد ربات با نام فروشگاه شما فعال می‌شود.</span></div></div>
+    </div>
+
+    <h2 class="section-title">تعرفهٔ ساخت ربات</h2>
+    <div class="pricing">
+      <div class="plan">
+        <h3>🚀 پلن پایه</h3>
+        <div class="price">۱٬۹۰۰٬۰۰۰ <small>تومان</small></div>
+        <div class="plan-sub">مناسب فروشگاه‌های کوچک و شروع سریع</div>
+        <ul>
+          <li>ربات سفارش‌گیر تلگرام با نام و برند فروشگاه</li>
+          <li>لیست قیمت روز و دکمهٔ افزودن به سبد</li>
+          <li>سبد خرید، ثبت سفارش و رسید با کد پیگیری</li>
+          <li>اعلان لحظه‌ای هر سفارش در تلگرام مدیر</li>
+          <li>دستور /price برای به‌روزرسانی سریع قیمت‌ها</li>
+          <li>تحویل ۲۴ تا ۴۸ ساعته + راهنمای راه‌اندازی</li>
+        </ul>
+        <a class="plan-cta" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%B1%D8%A8%D8%A7%D8%AA%20%E2%80%94%20%D9%BE%D9%84%D9%86%20%D9%BE%D8%A7%DB%8C%D9%87">سفارش پلن پایه</a>
+      </div>
+      <div class="plan featured">
+        <span class="plan-tag">پیشنهاد کامل</span>
+        <h3>👑 پلن کامل با پنل ادمین</h3>
+        <div class="price">۳٬۵۰۰٬۰۰۰ <small>تومان</small></div>
+        <div class="plan-sub">برای فروشگاه‌های فعال و فروش روزانه</div>
+        <ul>
+          <li>همهٔ امکانات پلن پایه</li>
+          <li>پنل ادمین تلگرامی: مدیریت سفارش‌ها و تغییر وضعیت</li>
+          <li>اطلاع‌رسانی خودکار وضعیت سفارش به مشتری</li>
+          <li>مدیریت محصولات، قیمت و موجودی از داخل تلگرام</li>
+          <li>گزارش فروش امروز و سفارش‌های تازه</li>
+          <li>شخصی‌سازی کامل متن‌ها + ۲ هفته پشتیبانی</li>
+        </ul>
+        <a class="plan-cta" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%B1%D8%A8%D8%A7%D8%AA%20%E2%80%94%20%D9%BE%D9%84%D9%86%20%DA%A9%D8%A7%D9%85%D9%84%20%D8%A8%D8%A7%20%D9%BE%D9%86%D9%84%20%D8%A7%D8%AF%D9%85%DB%8C%D9%86">سفارش پلن کامل</a>
+      </div>
+    </div>
+    <div class="delivery-note">
+      <span>⏱ <b>زمان تحویل:</b> ۲۴ تا ۴۸ ساعت</span>
+      <span>·</span>
+      <span>📧 <b>ثبت درخواست:</b> فقط با ایمیل — بدون تماس تلفنی</span>
+      <span>·</span>
+      <span>🔒 نسخهٔ اختصاصی با نام فروشگاه شما</span>
+    </div>
+
+    <div class="cta-wrap">
+      <a class="cta-main" id="ctaMain" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%B1%D8%A8%D8%A7%D8%AA%20%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%E2%80%8C%DA%AF%DB%8C%D8%B1%20%D8%AA%D9%84%DA%AF%D8%B1%D8%A7%D9%85">✉️ درخواست ساخت ربات برای فروشگاه من</a>
+      <p class="cta-note">پاسخ در همان روز کاری · این صفحه دموی زنده است و قیمت‌ها، نام فروشگاه‌ها و شماره کارت نمونه‌اند.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  این صفحه یک دموی زنده از «ربات سفارش‌گیر و لیست قیمت روز تلگرام» است. نسخهٔ نهایی برای فروشگاه شما با محصولات، قیمت‌ها و نام برند خودتان ساخته می‌شود.
+  <br>
+  <a href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%B1%D8%A8%D8%A7%D8%AA%20%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%E2%80%8C%DA%AF%DB%8C%D8%B1%20%D8%AA%D9%84%DA%AF%D8%B1%D8%A7%D9%85">ehsaneramaroon@gmail.com</a>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ==================== tools ==================== */
+  var FA = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+  function faDigits(input) {
+    return String(input).replace(/[0-9]/g, function (d) { return FA[Number(d)]; });
+  }
+  function faNum(n) {
+    var v = Math.round(Number(n) || 0);
+    return faDigits(v.toLocaleString('en-US')).replace(/,/g, '٬');
+  }
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+  function faTime() {
+    try {
+      return faDigits(new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit' }).format(new Date()));
+    } catch (e) {
+      var d = new Date();
+      return faDigits(String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'));
+    }
+  }
+  function faDate() {
+    try {
+      return new Intl.DateTimeFormat('fa-IR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+    } catch (e) {
+      return 'امروز';
+    }
+  }
+
+  /* ==================== catalog (sample data) ==================== */
+  var CARD_NUMBER = '6037-9977-1234-5678';
+  var CARD_NUMBER_DISPLAY = '\u2066' + CARD_NUMBER + '\u2069';
+  var CARD_HOLDER = 'فروشنده نمونه';
+
+  var CATALOG = {
+    nuts: {
+      label: 'خشکبار', emoji: '🥜', title: 'خشکبار مشهد',
+      products: [
+        { id: 'n_pistachio', name: 'پسته اکبری', unit: '۱ کیلو', price: 890000 },
+        { id: 'n_almond', name: 'بادام درختی', unit: '۱ کیلو', price: 480000 },
+        { id: 'n_raisin', name: 'کشمش سبز', unit: '۱ کیلو', price: 195000 },
+        { id: 'n_prune', name: 'آلو بخارا', unit: '۱ کیلو', price: 165000 },
+        { id: 'n_apricot', name: 'برگه زردآلو', unit: '۱ کیلو', price: 240000 }
+      ]
+    },
+    saffron: {
+      label: 'زعفران', emoji: '💐', title: 'زعفران سرای مشهد',
+      products: [
+        { id: 's_sargol', name: 'زعفران ممتاز سرگل', unit: '۱ مثقال', price: 1450000 },
+        { id: 's_poshal', name: 'زعفران پوشال درجه ۱', unit: '۱ مثقال', price: 980000 },
+        { id: 's_negin', name: 'زعفران نگین', unit: '۵ گرم', price: 1320000 },
+        { id: 's_daste', name: 'زعفران دسته', unit: '۱ مثقال', price: 680000 },
+        { id: 's_powder', name: 'پودر زعفران خالص', unit: '۲ گرم', price: 490000 }
+      ]
+    },
+    sweets: {
+      label: 'قنادی', emoji: '🍬', title: 'قنادی شیرین مشهد',
+      products: [
+        { id: 'c_baghlava', name: 'باقلوای مشهدی', unit: '۱ کیلو', price: 580000 },
+        { id: 'c_nanberenji', name: 'نان برنجی', unit: '۱ کیلو', price: 260000 },
+        { id: 'c_nannokhodchi', name: 'نان نخودچی', unit: '۱ کیلو', price: 240000 },
+        { id: 'c_gaz', name: 'گز اصفهان', unit: '۱ کیلو', price: 490000 },
+        { id: 'c_dry', name: 'شیرینی خشک مخلوط', unit: '۱ کیلو', price: 380000 }
+      ]
+    },
+    grocery: {
+      label: 'بقالی', emoji: '🛒', title: 'سوپرمارکت محله',
+      products: [
+        { id: 'g_rice', name: 'برنج هندی', unit: '۱۰ کیلو', price: 950000 },
+        { id: 'g_oil', name: 'روغن آفتابگردان', unit: '۱٫۵ لیتر', price: 185000 },
+        { id: 'g_sugar', name: 'شکر', unit: '۳ کیلو', price: 145000 },
+        { id: 'g_egg', name: 'تخم‌مرغ', unit: 'شانه ۲۰ عددی', price: 225000 },
+        { id: 'g_paste', name: 'رب گوجه‌فرنگی', unit: '۸۰۰ گرم', price: 98000 }
+      ]
+    },
+    auto: {
+      label: 'لوازم یدکی', emoji: '🔧', title: 'یدکی‌فروشی مشهد',
+      products: [
+        { id: 'a_brake', name: 'لنت ترمز جلو پژو ۲۰۶', unit: '۱ جفت', price: 650000 },
+        { id: 'a_oilfilter', name: 'فیلتر روغن پراید', unit: '۱ عدد', price: 85000 },
+        { id: 'a_oil', name: 'روغن موتور', unit: '۴ لیتری', price: 520000 },
+        { id: 'a_wiper', name: 'تیغه برف‌پاک‌کن', unit: '۱ جفت', price: 195000 },
+        { id: 'a_battery', name: 'باتری ۶۰ آمپر', unit: '۱ عدد', price: 2850000 }
+      ]
+    },
+    lighting: {
+      label: 'روشنایی', emoji: '💡', title: 'روشنایی آرام',
+      products: [
+        { id: 'l_led', name: 'لامپ LED ۱۲ وات', unit: '۱ عدد', price: 95000 },
+        { id: 'l_line', name: 'چراغ خطی', unit: '۱ متری', price: 850000 },
+        { id: 'l_panel', name: 'پنل سقفی', unit: '۶۰×۶۰', price: 590000 },
+        { id: 'l_strip', name: 'ریسه ال‌ای‌دی', unit: '۵ متری', price: 240000 },
+        { id: 'l_dimmer', name: 'دیمر لمسی', unit: '۱ عدد', price: 380000 }
+      ]
+    }
+  };
+  var CATALOG_KEYS = ['nuts', 'saffron', 'sweets', 'grocery', 'auto', 'lighting'];
+  var TYPE_BUTTONS = [
+    ['nuts', '🥜 خشکبار'], ['saffron', '💐 زعفران'],
+    ['sweets', '🍬 قنادی'], ['grocery', '🛒 بقالی'],
+    ['auto', '🔧 لوازم یدکی'], ['lighting', '💡 روشنایی']
+  ];
+
+  /* ==================== state ==================== */
+  var params = new URLSearchParams(window.location.search);
+  function cleanShopName(raw) {
+    if (!raw) return '';
+    return String(raw).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 36);
+  }
+  var customShopName = cleanShopName(params.get('shop'));
+  var catKey = 'nuts';
+  var typeParam = String(params.get('type') || '').trim().toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(CATALOG, typeParam)) catKey = typeParam;
+  var shopName = customShopName || CATALOG[catKey].title;
+  var cart = {};
+  var orderNo = 1047;
+  var awaitingInfo = false;
+  var busy = false;
+
+  /* ==================== dom refs ==================== */
+  var chat = document.getElementById('chat');
+  var botNameEl = document.getElementById('botName');
+  var botAvatarEl = document.getElementById('botAvatar');
+  var toastEl = document.getElementById('toast');
+  var adminBody = document.getElementById('adminBody');
+  var adminCard = document.getElementById('adminCard');
+  var msgInput = document.getElementById('msgInput');
+  var sendBtn = document.getElementById('sendBtn');
+  var attachBtn = document.getElementById('attachBtn');
+
+  /* ==================== cart helpers ==================== */
+  function currentProducts() { return CATALOG[catKey].products; }
+  function productById(pid) {
+    var list = currentProducts();
+    for (var i = 0; i < list.length; i++) if (list[i].id === pid) return list[i];
+    return null;
+  }
+  function cartCount() {
+    var n = 0;
+    for (var k in cart) if (Object.prototype.hasOwnProperty.call(cart, k)) n += cart[k];
+    return n;
+  }
+  function cartTotal() {
+    var t = 0;
+    for (var k in cart) if (Object.prototype.hasOwnProperty.call(cart, k)) {
+      var p = productById(k);
+      if (p) t += p.price * cart[k];
+    }
+    return t;
+  }
+  function cartLineTexts() {
+    var lines = [];
+    var list = currentProducts();
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      if (cart[p.id]) {
+        lines.push('• ' + p.name + ' × ' + faDigits(cart[p.id]) + ' — ' + faNum(p.price * cart[p.id]) + ' تومان');
+      }
+    }
+    return lines;
+  }
+  function cartTextLines() {
+    var lines = [];
+    if (cartCount() === 0) {
+      lines.push('🛒 سبد خرید شما خالی است.');
+      lines.push('از «📋 لیست قیمت امروز» کالا انتخاب کنید.');
+      return lines;
+    }
+    lines.push('🛒 سبد خرید شما (' + faDigits(cartCount()) + ' قلم):');
+    lines = lines.concat(cartLineTexts());
+    lines.push('➖➖➖➖➖➖➖');
+    lines.push('💰 جمع کل: ' + faNum(cartTotal()) + ' تومان');
+    return lines;
+  }
+  function cartRows() {
+    var rows = [];
+    var list = currentProducts();
+    list.forEach(function (p) {
+      var q = cart[p.id];
+      if (!q) return;
+      rows.push({
+        cells: [
+          { text: '➕', act: 'inc', id: p.id, aria: 'افزودن ' + p.name },
+          { text: p.name + ' × ' + faDigits(q), label: true },
+          { text: '➖', act: 'dec', id: p.id, aria: 'کاهش ' + p.name }
+        ]
+      });
+    });
+    rows.push([{ text: '🧾 ثبت سفارش', act: 'checkout' }]);
+    rows.push([{ text: '🗑 خالی کردن سبد', act: 'clear' }, { text: '⬅️ منوی اصلی', act: 'menu' }]);
+    return rows;
+  }
+  function cartRowsForState() {
+    if (cartCount() === 0) {
+      return [
+        [{ text: '📋 لیست قیمت امروز', act: 'prices' }],
+        [{ text: '⬅️ منوی اصلی', act: 'menu' }]
+      ];
+    }
+    return cartRows();
+  }
+
+  /* ==================== header / toast / scroll ==================== */
+  function syncHeader() {
+    botNameEl.textContent = shopName;
+    if (botAvatarEl) botAvatarEl.textContent = CATALOG[catKey].emoji;
+    document.title = shopName + ' | دموی ربات سفارش‌گیر تلگرام';
+  }
+  var toastTimer = null;
+  function showToast(text) {
+    toastEl.textContent = text;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+  }
+  function scrollChat() {
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  /* ==================== typing indicator ==================== */
+  var typingWrap = null;
+  function showTyping() {
+    if (typingWrap) return;
+    var w = makeBubble('bot');
+    w.wrap.classList.add('typing');
+    var dots = el('span', 'typing-dots');
+    dots.appendChild(el('i'));
+    dots.appendChild(el('i'));
+    dots.appendChild(el('i'));
+    w.bubble.appendChild(dots);
+    chat.appendChild(w.wrap);
+    typingWrap = w.wrap;
+    scrollChat();
+  }
+  function hideTyping() {
+    if (typingWrap && typingWrap.parentNode) typingWrap.parentNode.removeChild(typingWrap);
+    typingWrap = null;
+  }
+  function botSay(fn, delay) {
+    busy = true;
+    showTyping();
+    setTimeout(function () {
+      hideTyping();
+      fn();
+      scrollChat();
+      busy = false;
+    }, delay === undefined ? 380 : delay);
+  }
+
+  /* ==================== bubbles ==================== */
+  function makeBubble(role) {
+    var wrap = el('div', 'msg ' + (role === 'user' ? 'from-user' : 'from-bot'));
+    var bubble = el('div', 'bubble');
+    wrap.appendChild(bubble);
+    return { wrap: wrap, bubble: bubble };
+  }
+  function addUser(text) {
+    var w = makeBubble('user');
+    w.bubble.appendChild(el('div', 'bubble-text', text));
+    w.bubble.appendChild(el('span', 'msg-time msg-time-user', faTime() + ' ✓✓'));
+    chat.appendChild(w.wrap);
+    scrollChat();
+  }
+  function addBot(lines, kbRows, cls) {
+    var w = makeBubble('bot');
+    if (cls) w.wrap.classList.add(cls);
+    var text = Array.isArray(lines) ? lines.join('\n') : String(lines);
+    var textEl = el('div', 'bubble-text', text);
+    w.bubble.appendChild(textEl);
+    w.bubble.appendChild(el('span', 'msg-time', faTime()));
+    var kb = null;
+    if (kbRows && kbRows.length) {
+      kb = el('div', 'kb');
+      fillKeyboard(kb, kbRows);
+      w.wrap.appendChild(kb);
+    }
+    chat.appendChild(w.wrap);
+    scrollChat();
+    return { wrap: w.wrap, bubble: w.bubble, kb: kb, textEl: textEl };
+  }
+
+  /* ==================== inline keyboard ==================== */
+  function fillKeyboard(kb, rows) {
+    while (kb.firstChild) kb.removeChild(kb.firstChild);
+    rows.forEach(function (row) {
+      var cells = Array.isArray(row) ? row : row.cells;
+      var rowEl = el('div', 'kb-row');
+      var hasLabel = false;
+      for (var i = 0; i < cells.length; i++) if (cells[i] && cells[i].label) hasLabel = true;
+      if (cells.length === 3 && hasLabel) rowEl.style.gridTemplateColumns = '1fr 1.9fr 1fr';
+      else rowEl.style.gridTemplateColumns = 'repeat(' + cells.length + ', minmax(0, 1fr))';
+      cells.forEach(function (cell) {
+        if (!cell || cell.empty) { rowEl.appendChild(el('span', 'kb-empty')); return; }
+        if (cell.label) { rowEl.appendChild(el('span', 'kb-label', cell.text)); return; }
+        var btn = el('button', 'kb-btn', cell.text);
+        btn.type = 'button';
+        btn.dataset.act = cell.act || '';
+        if (cell.id) btn.dataset.id = cell.id;
+        if (cell.aria) btn.setAttribute('aria-label', cell.aria);
+        if (cell.mini) btn.classList.add('kb-mini');
+        btn.addEventListener('click', function () {
+          if (busy || btn.disabled) return;
+          handleAction(cell, btn, kb);
+        });
+        rowEl.appendChild(btn);
+      });
+      kb.appendChild(rowEl);
+    });
+  }
+  function lockKb(kb) {
+    if (!kb) return;
+    kb.classList.add('kb-locked');
+    var btns = kb.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
+  }
+  function lockAllKbs() {
+    var kbs = chat.querySelectorAll('.kb');
+    for (var i = 0; i < kbs.length; i++) lockKb(kbs[i]);
+  }
+  function refreshPriceButtons(kb) {
+    var btns = kb.querySelectorAll('button[data-act="add"]');
+    for (var i = 0; i < btns.length; i++) {
+      var id = btns[i].dataset.id;
+      var p = productById(id);
+      if (!p) continue;
+      var qty = cart[id] || 0;
+      btns[i].textContent = qty > 0 ? ('✅ ' + p.name + ' × ' + faDigits(qty)) : ('➕ ' + p.name);
+    }
+  }
+
+  /* ==================== actions ==================== */
+  function handleAction(cell, btn, kb) {
+    var act = cell.act;
+
+    /* in-place actions keep the keyboard alive */
+    if (act === 'add') {
+      var p = productById(cell.id);
+      if (!p) return;
+      cart[p.id] = (cart[p.id] || 0) + 1;
+      showToast('✅ «' + p.name + '» به سبد اضافه شد (' + faDigits(cart[p.id]) + ')');
+      refreshPriceButtons(kb);
+      return;
+    }
+    if (act === 'inc' || act === 'dec') {
+      var q = (cart[cell.id] || 0) + (act === 'inc' ? 1 : -1);
+      if (q <= 0) delete cart[cell.id];
+      else cart[cell.id] = q;
+      if (kb.__view) renderCart(kb.__view);
+      return;
+    }
+    if (act === 'clear') {
+      cart = {};
+      showToast('🗑 سبد خرید خالی شد');
+      if (kb.__view) renderCart(kb.__view);
+      return;
+    }
+    if (act === 'copycard') { copyText(CARD_NUMBER, '📋 شماره کارت کپی شد'); return; }
+    if (act === 'copyproforma') { copyText(buildProformaText(), '🧾 متن پیش‌فاکتور کپی شد'); return; }
+
+    /* navigation actions lock the tapped keyboard */
+    awaitingInfo = false;
+    lockKb(kb);
+    switch (act) {
+      case 'menu': botSay(function () { sendMainMenu(); }); break;
+      case 'prices': botSay(function () { sendPriceList(); }); break;
+      case 'cart': botSay(function () { sendCart(); }); break;
+      case 'card': botSay(function () { sendCard(); }); break;
+      case 'support': botSay(function () { sendSupport(); }); break;
+      case 'switch': botSay(function () { sendShopPicker(); }); break;
+      case 'settype': botSay(function () { switchShop(cell.id); }); break;
+      case 'checkout': botSay(askCheckoutNow); break;
+      case 'sample': completeOrder('خریدار نمونه — تحویل حضوری در فروشگاه'); break;
+      case 'backcart': botSay(function () { sendCart(); }); break;
+      default: botSay(function () { sendMainMenu(); });
+    }
+  }
+
+  /* ==================== screens ==================== */
+  function mainMenuRows() {
+    return [
+      [{ text: '📋 لیست قیمت امروز', act: 'prices' }],
+      [{ text: '🛒 سبد خرید و ثبت سفارش', act: 'cart' }],
+      [{ text: '💳 دریافت شماره کارت / پیش‌فاکتور', act: 'card' }],
+      [{ text: '📞 پشتیبانی', act: 'support' }],
+      [{ text: '🔁 تغییر نوع فروشگاه (خشکبار / زعفران / قنادی)', act: 'switch', mini: true }]
+    ];
+  }
+  function sendMainMenu(prefix) {
+    var lines = [];
+    if (prefix) { lines.push(prefix); lines.push(''); }
+    lines.push('سلام! 👋 به ربات سفارش‌گیر «' + shopName + '» خوش آمدید.');
+    lines.push('قیمت‌های امروز را ببینید، سبد ببندید یا همین‌جا پیام بفرستید:');
+    return addBot(lines, mainMenuRows());
+  }
+
+  function sendPriceList() {
+    var list = currentProducts();
+    var lines = [];
+    lines.push('📋 لیست قیمت امروز — ' + shopName);
+    lines.push('🗓 ' + faDate() + ' · به‌روزرسانی ' + faTime());
+    lines.push('قیمت‌ها به تومان است:');
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      lines.push(faDigits(i + 1) + ') ' + p.name + ' (' + p.unit + ') — ' + faNum(p.price));
+    }
+    lines.push('');
+    lines.push('برای افزودن، روی نام کالا در دکمه‌های زیر بزنید 👇');
+    var rows = [];
+    list.forEach(function (p) {
+      var qty = cart[p.id] || 0;
+      rows.push([{ text: qty > 0 ? ('✅ ' + p.name + ' × ' + faDigits(qty)) : ('➕ ' + p.name), act: 'add', id: p.id }]);
+    });
+    rows.push([{ text: '🛒 مشاهده سبد خرید', act: 'cart' }, { text: '⬅️ منوی اصلی', act: 'menu' }]);
+    return addBot(lines, rows);
+  }
+
+  function sendCart() {
+    var w = makeBubble('bot');
+    var textEl = el('div', 'bubble-text', cartTextLines().join('\n'));
+    w.bubble.appendChild(textEl);
+    w.bubble.appendChild(el('span', 'msg-time', faTime()));
+    var kb = el('div', 'kb');
+    var view = { wrap: w.wrap, bubble: w.bubble, textEl: textEl, kb: kb };
+    kb.__view = view;
+    fillKeyboard(kb, cartRowsForState());
+    w.wrap.appendChild(kb);
+    chat.appendChild(w.wrap);
+    scrollChat();
+    return view;
+  }
+  function renderCart(view) {
+    view.textEl.textContent = cartTextLines().join('\n');
+    fillKeyboard(view.kb, cartRowsForState());
+    view.kb.__view = view;
+    scrollChat();
+  }
+
+  function askCheckoutNow() {
+    if (cartCount() === 0) {
+      addBot(['🛒 سبد خرید شما خالی است.', 'ابتدا از «📋 لیست قیمت امروز» کالا انتخاب کنید 👇'], [
+        [{ text: '📋 لیست قیمت امروز', act: 'prices' }],
+        [{ text: '⬅️ منوی اصلی', act: 'menu' }]
+      ]);
+      return;
+    }
+    awaitingInfo = true;
+    addBot([
+      '📝 برای ثبت سفارش، نام و نحوهٔ تحویل را بنویسید:',
+      'مثلاً «رضا — تحویل حضوری در فروشگاه» یا «رضا — ارسال در مشهد»',
+      'سپس دکمهٔ ارسال ➤ را بزنید.',
+      '',
+      'برای تست سریع، دکمهٔ زیر را بزنید 👇'
+    ], [
+      [{ text: '✅ ثبت با اطلاعات نمونه', act: 'sample' }],
+      [{ text: '🛒 بازگشت به سبد', act: 'backcart' }]
+    ]);
+  }
+
+  function completeOrder(infoText) {
+    awaitingInfo = false;
+    if (cartCount() === 0) {
+      botSay(function () { sendCart(); });
+      return;
+    }
+    var info = String(infoText || '').replace(/\s+/g, ' ').trim().slice(0, 120) || 'خریدار نمونه — تحویل حضوری در فروشگاه';
+    var no = orderNo++;
+    var lines = cartLineTexts();
+    var itemsSummary = lines.map(function (s) {
+      return s.replace(/^•\s*/, '').replace(/\s—\s[\s\S]*$/, '');
+    }).join('، ');
+    var totalTxt = faNum(cartTotal()) + ' تومان';
+    var dateTxt = faDate();
+    var timeTxt = faTime();
+
+    addUser(info);
+    cart = {};
+    lockAllKbs();
+
+    botSay(function () {
+      var receipt = [];
+      receipt.push('✅ سفارش شما ثبت شد!');
+      receipt.push('🧾 کد سفارش: ' + faDigits(no));
+      receipt.push('👤 ' + info);
+      receipt.push('🛒 اقلام سفارش:');
+      for (var i = 0; i < lines.length; i++) receipt.push('   ' + lines[i]);
+      receipt.push('💰 مبلغ کل: ' + totalTxt);
+      receipt.push('💳 شماره کارت: ' + CARD_NUMBER_DISPLAY);
+      receipt.push('به نام: ' + CARD_HOLDER);
+      receipt.push('پس از واریز، تصویر رسید را همین‌جا ارسال کنید. 🙏');
+      addBot(receipt, [
+        [{ text: '💳 دریافت شماره کارت / پیش‌فاکتور', act: 'card' }],
+        [{ text: '⬅️ منوی اصلی', act: 'menu' }]
+      ]);
+
+      var adminLines = [];
+      adminLines.push('🔔 پیام مدیر فروشگاه (پیش‌نمایش)');
+      adminLines.push('سفارش جدید ' + faDigits(no));
+      adminLines.push('👤 ' + info);
+      adminLines.push('🛒 ' + itemsSummary);
+      adminLines.push('💰 ' + totalTxt);
+      adminLines.push('🕐 ' + dateTxt + ' · ' + timeTxt);
+      addBot(adminLines, null, 'admin-preview');
+
+      updateAdminCard(no, info, itemsSummary, totalTxt, dateTxt + ' · ' + timeTxt);
+    }, 480);
+  }
+
+  function updateAdminCard(no, info, itemsSummary, totalTxt, whenTxt) {
+    if (!adminBody) return;
+    while (adminBody.firstChild) adminBody.removeChild(adminBody.firstChild);
+    adminBody.appendChild(el('div', 'ao-title', '🆕 سفارش جدید ' + faDigits(no)));
+    adminBody.appendChild(el('div', 'ao-line', '👤 ' + info));
+    adminBody.appendChild(el('div', 'ao-line', '🛒 ' + itemsSummary));
+    adminBody.appendChild(el('div', 'ao-line ao-total', '💰 ' + totalTxt));
+    adminBody.appendChild(el('div', 'ao-line ao-time', '🕐 ' + whenTxt));
+    if (adminCard) {
+      adminCard.classList.remove('flash');
+      void adminCard.offsetWidth;
+      adminCard.classList.add('flash');
+    }
+  }
+
+  function buildProformaText() {
+    var lines = [];
+    lines.push('🧾 پیش‌فاکتور ' + shopName);
+    lines.push('تاریخ: ' + faDate() + ' — ' + faTime());
+    if (cartCount() === 0) {
+      lines.push('سبد خرید: خالی');
+    } else {
+      lines.push('— اقلام —');
+      lines = lines.concat(cartLineTexts());
+      lines.push('جمع کل: ' + faNum(cartTotal()) + ' تومان');
+    }
+    lines.push('شماره کارت: ' + CARD_NUMBER);
+    lines.push('به نام: ' + CARD_HOLDER);
+    return lines.join('\n');
+  }
+  function sendCard() {
+    var lines = [];
+    lines.push('💳 شماره کارت ' + shopName + ':');
+    lines.push(CARD_NUMBER_DISPLAY);
+    lines.push('به نام: ' + CARD_HOLDER);
+    lines.push('');
+    lines.push('🧾 پیش‌فاکتور:');
+    lines = lines.concat(cartTextLines());
+    var firstRow = [{ text: '📋 کپی شماره کارت', act: 'copycard' }];
+    if (cartCount() > 0) firstRow.push({ text: '🧾 کپی پیش‌فاکتور', act: 'copyproforma' });
+    addBot(lines, [
+      firstRow,
+      [{ text: '⬅️ منوی اصلی', act: 'menu' }]
+    ]);
+  }
+
+  function sendSupport() {
+    addBot([
+      '📞 پشتیبانی ' + shopName,
+      '🕘 پاسخگویی هر روز، ۹ صبح تا ۹ شب',
+      '💬 تلگرام: @shop_support',
+      '',
+      'برای ثبت سفارش، از «📋 لیست قیمت امروز» شروع کنید.'
+    ], [
+      [{ text: '📋 لیست قیمت امروز', act: 'prices' }],
+      [{ text: '⬅️ منوی اصلی', act: 'menu' }]
+    ]);
+  }
+
+  function sendShopPicker() {
+    var rows = [];
+    for (var i = 0; i < TYPE_BUTTONS.length; i += 2) {
+      rows.push([
+        { text: TYPE_BUTTONS[i][1], act: 'settype', id: TYPE_BUTTONS[i][0] },
+        { text: TYPE_BUTTONS[i + 1][1], act: 'settype', id: TYPE_BUTTONS[i + 1][0] }
+      ]);
+    }
+    rows.push([{ text: '⬅️ منوی اصلی', act: 'menu' }]);
+    addBot(['🔁 نوع فروشگاه را انتخاب کنید:', 'محصولات، قیمت‌ها و نام ربات فوراً عوض می‌شود.'], rows);
+  }
+
+  function switchShop(key) {
+    if (!CATALOG[key]) return;
+    catKey = key;
+    shopName = customShopName || CATALOG[key].title;
+    cart = {};
+    awaitingInfo = false;
+    syncHeader();
+    lockAllKbs();
+    var label = CATALOG[key].label;
+    showToast('✅ فروشگاه به «' + label + '» تغییر کرد');
+    sendMainMenu('✅ نوع فروشگاه روی «' + label + '» تنظیم شد. قیمت‌ها و محصولات به‌روز شد 👇');
+  }
+
+  /* ==================== copy to clipboard ==================== */
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+  function copyText(text, okMsg) {
+    function done(ok) {
+      showToast(ok ? okMsg : '⚠️ کپی نشد؛ متن را دستی انتخاب کنید');
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+      } else {
+        done(fallbackCopy(text));
+      }
+    } catch (e) {
+      done(fallbackCopy(text));
+    }
+  }
+
+  /* ==================== message composer ==================== */
+  function handleSend() {
+    if (busy) return;
+    var val = msgInput.value.replace(/\s+/g, ' ').trim();
+    if (!val) return;
+    msgInput.value = '';
+    if (awaitingInfo) { completeOrder(val); return; }
+    addUser(val.slice(0, 200));
+    botSay(function () {
+      addBot([
+        '🤖 پیام شما دریافت شد.',
+        'برای دیدن قیمت‌ها و ثبت سفارش از دکمه‌های زیر استفاده کنید 👇'
+      ], mainMenuRows());
+    });
+  }
+  sendBtn.addEventListener('click', handleSend);
+  msgInput.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter') { ev.preventDefault(); handleSend(); }
+  });
+  attachBtn.addEventListener('click', function () {
+    showToast('📎 در نسخهٔ اصلی، ارسال عکس رسید پرداخت فعال است');
+  });
+
+  /* ==================== boot ==================== */
+  function boot() {
+    syncHeader();
+    chat.appendChild(el('div', 'day-pill', 'امروز · ' + faDate()));
+    sendMainMenu();
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
