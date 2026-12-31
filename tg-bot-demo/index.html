@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ربات سفارش‌گیر و لیست قیمت روز تلگرام — دموی زنده</title>
-<meta name="description" content="دموی زندهٔ ربات سفارش‌گیر تلگرام برای فروشگاه‌ها: لیست قیمت امروز، سبد خرید، ثبت سفارش، شماره کارت و پیش‌فاکتور، اعلان لحظه‌ای مدیر و تغییر قیمت با /price.">
+<title>ربات سفارش‌گیر و لیست قیمت روز تلگرام — شبیه‌ساز تعاملی</title>
+<meta name="description" content="شبیه‌ساز تعاملی ربات سفارش‌گیر تلگرام برای فروشگاه‌های ایرانی: لیست قیمت روز، سبد خرید، ثبت سفارش، اعلان لحظه‌ای مدیر و تغییر قیمت با یک پیام.">
 <meta name="theme-color" content="#faf6ef">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f1a14'/%3E%3Cpath d='M14 33 52 15 39 51 31 38Z' fill='none' stroke='%23f5c542' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ربات سفارش‌گیر و لیست قیمت روز تلگرام — دموی زنده">
+<meta property="og:title" content="ربات سفارش‌گیر و لیست قیمت روز تلگرام — شبیه‌ساز تعاملی">
 <meta property="og:description" content="مشتری در تلگرام قیمت امروز را می‌بیند، سبد می‌بندد و سفارش ثبت می‌کند؛ سفارش همان لحظه به تلگرام فروشنده می‌آید.">
 <meta property="og:url" content="https://aliramezan1.github.io/excel-templates-fa/tg-bot-demo/">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -32,17 +32,16 @@
   --gold-light:#f6c76a;
   --shadow-sm:0 10px 30px -18px rgba(60,40,10,.3);
   --shadow-md:0 20px 50px -28px rgba(60,40,10,.45);
-  --radius:18px;
 }
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
 [hidden]{display:none !important}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:48px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
 body{
   font-family:Vazirmatn,"Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
   background:
-    radial-gradient(1000px 420px at 85% -80px, rgba(246,199,106,.22), transparent 65%),
-    radial-gradient(800px 380px at 5% 0, rgba(194,131,46,.10), transparent 60%),
+    radial-gradient(1000px 420px at 85% -80px, rgba(246,199,106,.2), transparent 65%),
+    radial-gradient(800px 380px at 5% 0, rgba(194,131,46,.09), transparent 60%),
     var(--bg);
   color:var(--ink);
   line-height:1.7;
@@ -55,74 +54,69 @@ button,input{font-family:inherit}
 button{cursor:pointer}
 a{color:inherit}
 ul{list-style:none}
-
-/* ---------- top conversion strip ---------- */
-.demo-strip{position:sticky;top:0;z-index:60;height:34px;background:var(--ink);color:#e9dfce;font-size:11px;line-height:1.5}
-.strip-inner{height:34px;max-width:1180px;margin:0 auto;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:10px}
-.strip-note{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.strip-note b{color:var(--gold-light);font-weight:700;flex-shrink:0}
-.strip-cta{flex-shrink:0;display:inline-flex;align-items:center;height:24px;padding:0 11px;border-radius:999px;background:linear-gradient(180deg,#f6c76a,#e0a23c);color:#1f1a14;font-weight:800;font-size:10.5px;text-decoration:none;white-space:nowrap}
-.strip-cta:hover{filter:brightness(1.05)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
 
 /* ---------- header ---------- */
-.site-header{position:relative;z-index:50;background:rgba(250,246,239,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.header-inner{height:48px;max-width:1180px;margin:0 auto;padding:0 12px;display:flex;align-items:center;gap:9px}
-@media(min-width:640px){.header-inner{height:56px;padding:0 24px}}
+.site-header{position:sticky;top:0;z-index:60;background:rgba(250,246,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.header-inner{height:52px;max-width:1320px;margin:0 auto;padding:0 12px;display:flex;align-items:center;gap:9px}
+@media(min-width:640px){.header-inner{height:58px;padding:0 24px}}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0}
-.brand-logo{width:34px;height:34px;border-radius:11px;flex-shrink:0;background:linear-gradient(145deg,#2c241b,#1f1a14);color:var(--gold-light);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -10px rgba(31,26,20,.6)}
+.brand-logo{width:34px;height:34px;border-radius:11px;flex-shrink:0;background:linear-gradient(145deg,#2c241b,#1f1a14);color:var(--gold-light);display:grid;place-items:center;box-shadow:0 8px 18px -10px rgba(31,26,20,.6)}
 .brand-logo svg{width:19px;height:19px}
 .brand-text{display:flex;flex-direction:column;line-height:1.35;min-width:0}
-.brand-name{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
-@media(min-width:640px){.brand-name{font-size:15px;max-width:320px}}
-.brand-sub{font-size:10px;color:var(--muted);white-space:nowrap}
-.demo-badge{display:none;align-items:center;gap:4px;background:var(--gold-soft);color:var(--gold-2);border:1px solid #efd7ae;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
-@media(min-width:640px){.demo-badge{display:inline-flex}}
+.brand-name{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+@media(min-width:640px){.brand-name{font-size:15px;max-width:360px}}
+.brand-sub{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .header-actions{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
-.h-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:11px;background:var(--ink);color:#f6e9cf;font-weight:700;font-size:11.5px;text-decoration:none;white-space:nowrap;border:1px solid var(--ink)}
+.h-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:11px;background:var(--ink);color:#f6e9cf;font-weight:700;font-size:12px;text-decoration:none;white-space:nowrap;border:1px solid var(--ink)}
 .h-btn:hover{background:#33291d}
-.h-btn svg{width:15px;height:15px}
+.h-btn svg{width:15px;height:15px;flex-shrink:0}
 
 /* ---------- hero layout ---------- */
-.hero{max-width:1180px;margin:0 auto;padding:6px 10px 0;display:flex;flex-direction:column;gap:0}
-.copy-top{padding:4px 6px 6px;text-align:center}
-.eyebrow{display:none;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:var(--gold-2);background:var(--gold-soft);border:1px solid #efd7ae;border-radius:999px;padding:4px 12px;width:fit-content;margin:0 auto 12px}
-.copy-top h1{font-size:18px;font-weight:800;line-height:1.5;letter-spacing:-.2px}
-.lead{display:none;margin:12px auto 0;color:var(--ink-2);font-size:15.5px;line-height:1.95;max-width:58ch}
-.copy-top .chips{display:none}
-.chips{flex-wrap:wrap;gap:7px;margin-top:16px;justify-content:flex-start}
-.chips li{font-size:11.5px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;box-shadow:0 4px 12px -10px rgba(60,40,10,.3)}
+.hero{max-width:1320px;margin:0 auto;padding:10px 10px 0;display:flex;flex-direction:column}
+.copy-top{padding:6px 4px 8px;text-align:right}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--gold-2);background:var(--gold-soft);border:1px solid #efd7ae;border-radius:999px;padding:3px 12px;margin-bottom:9px}
+.copy-top h1{font-size:21px;font-weight:800;line-height:1.5;letter-spacing:-.2px}
+.lead{margin:9px 0 0;color:var(--ink-2);font-size:13.5px;line-height:1.95}
+.notice{
+  margin-top:10px;background:#fff;border:1px solid var(--line);border-inline-start:3px solid var(--gold);
+  border-radius:12px;padding:9px 12px;font-size:12px;line-height:1.85;color:var(--ink-2);box-shadow:var(--shadow-sm)
+}
+.notice b{color:var(--ink);font-weight:800}
+.chips{display:none;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips li{font-size:11.5px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
 
+/* ---------- phone ---------- */
 .phone-col{display:flex;flex-direction:column;align-items:center;width:100%}
 .phone{
-  position:relative;width:100%;max-width:400px;margin:0 auto;padding:7px;
+  position:relative;width:100%;max-width:390px;margin:0 auto;padding:7px;
   background:linear-gradient(160deg,#222933,#0c1015);
-  border-radius:36px;
+  border-radius:34px;
   box-shadow:0 34px 60px -30px rgba(20,15,8,.65), 0 8px 20px -12px rgba(20,15,8,.35), inset 0 0 0 1px rgba(255,255,255,.07);
 }
 .screen{
   position:relative;display:flex;flex-direction:column;overflow:hidden;
-  border-radius:30px;background:#dfe7ef;height:600px;
-  height:clamp(540px, calc(100dvh - 165px), 780px);
+  border-radius:28px;background:#dfe7ef;height:540px;
 }
-.phone-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:90px;height:18px;background:#0c1015;border-radius:0 0 13px 13px;z-index:6}
+.phone-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:86px;height:17px;background:#0c1015;border-radius:0 0 12px 12px;z-index:6}
 .tg-toast{
-  position:absolute;top:70px;left:50%;transform:translate(-50%,-8px);
-  background:rgba(23,33,43,.9);color:#fff;font-size:11.5px;font-weight:500;line-height:1.6;
-  padding:5px 14px;border-radius:999px;opacity:0;pointer-events:none;
+  position:absolute;top:62px;left:50%;transform:translate(-50%,-8px);
+  background:rgba(23,33,43,.9);color:#fff;font-size:11px;font-weight:500;line-height:1.6;
+  padding:5px 13px;border-radius:999px;opacity:0;pointer-events:none;
   transition:opacity .18s, transform .18s;z-index:12;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   box-shadow:0 8px 20px -8px rgba(0,0,0,.4)
 }
 .tg-toast.show{opacity:1;transform:translate(-50%,0)}
 
 .phone-hint{font-size:10.5px;color:var(--muted);margin-top:7px;text-align:center}
-.phone-trust{display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:12px;font-size:11px;color:var(--ink-2)}
-.phone-trust span{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;box-shadow:0 4px 12px -10px rgba(60,40,10,.3)}
+.phone-trust{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:9px;font-size:11px;color:var(--ink-2)}
+.phone-trust span{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 
 /* ---------- telegram chrome inside phone ---------- */
-.tg-header{display:flex;align-items:center;gap:9px;padding:20px 11px 7px;background:#fff;border-bottom:1px solid #d9e2ec;flex-shrink:0;position:relative;z-index:3}
-.tg-avatar{width:33px;height:33px;border-radius:50%;flex-shrink:0;background:linear-gradient(145deg,#45a9f2,#1d7cc4);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 4px 10px -5px rgba(29,124,196,.7)}
+.tg-header{display:flex;align-items:center;gap:9px;padding:19px 11px 7px;background:#fff;border-bottom:1px solid #d9e2ec;flex-shrink:0;position:relative;z-index:3}
+.tg-avatar{width:32px;height:32px;border-radius:50%;flex-shrink:0;background:linear-gradient(145deg,#45a9f2,#1d7cc4);color:#fff;display:grid;place-items:center;font-size:15px;line-height:1;box-shadow:0 4px 10px -5px rgba(29,124,196,.7)}
 .tg-title{min-width:0;display:flex;flex-direction:column;line-height:1.45}
-.tg-name{font-weight:700;font-size:13px;color:#17212b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:215px}
+.tg-name{font-weight:700;font-size:13px;color:#17212b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:205px}
 .tg-status{font-size:10px;color:#168acd;font-weight:500}
 .tg-more{margin-inline-start:auto;color:#9aa7b4;font-size:18px;line-height:1;padding:0 4px;flex-shrink:0}
 
@@ -139,7 +133,7 @@ ul{list-style:none}
 .msg.from-bot{align-self:flex-start;align-items:flex-start}
 .msg.from-user{align-self:flex-end;align-items:flex-end}
 .bubble{
-  background:#fff;color:#17212b;font-size:12.6px;line-height:1.72;
+  background:#fff;color:#17212b;font-size:12.4px;line-height:1.72;
   padding:5px 10px 4px;border-radius:14px;border-end-start-radius:4px;
   box-shadow:0 1px 1px rgba(16,35,47,.14);max-width:100%;width:fit-content;overflow-wrap:anywhere;
 }
@@ -188,114 +182,154 @@ ul{list-style:none}
 @media(min-width:1024px){.tg-input{font-size:13px}}
 .tg-input:focus{border-color:#5eb0ef;background:#fff}
 .tg-input::placeholder{color:#9aa7b4}
-.tg-send{width:36px;height:36px;border-radius:50%;border:none;background:#3390ec;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s}
+.tg-send{width:36px;height:36px;border-radius:50%;border:none;background:#3390ec;color:#fff;display:grid;place-items:center;flex-shrink:0;transition:background .15s}
 .tg-send:hover{background:#2a7fd6}
 .tg-send svg{width:16px;height:16px;transform:scaleX(-1)}
-.tg-icon:focus-visible,.tg-send:focus-visible,.kb-btn:focus-visible{outline:2px solid #3390ec;outline-offset:1px}
+.tg-icon:focus-visible,.tg-send:focus-visible,.kb-btn:focus-visible,.oc-act:focus-visible,.pd-btn:focus-visible{outline:2px solid #3390ec;outline-offset:1px}
 
-/* ---------- side copy blocks ---------- */
-.copy-bottom{width:100%;max-width:720px;margin:0 auto;padding:14px 6px 0}
+/* compact price + CTA under phone */
+.side-cta{margin-top:10px;width:100%;max-width:390px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow-sm);text-align:center}
+.sc-line{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--ink-2)}
+.sc-line b{font-size:14px;font-weight:800;color:var(--ink)}
+.sc-line span{color:var(--muted)}
+.sc-btn{display:flex;align-items:center;justify-content:center;height:42px;border-radius:12px;background:linear-gradient(180deg,#2c241b,#1a1510);color:#f8ecd4;font-weight:800;font-size:12.5px;text-decoration:none;margin-top:8px}
+.sc-btn:hover{filter:brightness(1.08)}
+.sc-note{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.7}
+
+/* ---------- main content column ---------- */
+.copy-bottom{width:100%;max-width:760px;margin:0 auto;padding:16px 4px 0}
+
+/* merchant notification dashboard */
 .admin-card{
   background:linear-gradient(150deg,#241d15,#17130e);color:#f3ead9;
-  border-radius:18px;padding:13px 15px;border:1px solid #3a2f21;
+  border-radius:18px;padding:13px 14px;border:1px solid #3a2f21;
   box-shadow:var(--shadow-md)
 }
-.admin-head{display:flex;align-items:center;gap:7px;font-weight:800;font-size:13px;color:#f6c76a}
-.live-dot{margin-inline-start:auto;font-size:10px;font-weight:700;color:#9ad69a;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.live-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:#52c41a;box-shadow:0 0 0 3px rgba(82,196,26,.18);animation:dotpulse 1.6s infinite}
-@keyframes dotpulse{50%{opacity:.35}}
-.admin-body{margin-top:7px;font-size:12.3px;line-height:1.95;color:#d9cdb8}
-.admin-body .ao-title{color:#fff;font-weight:800}
-.admin-body .ao-total{color:#f6c76a;font-weight:700}
-.admin-body .ao-time{color:#a99a83;font-size:11px}
+.admin-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.admin-title{font-weight:800;font-size:13.5px;color:#f6c76a}
+.dash-badge{margin-inline-start:auto;font-size:10px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(246,199,106,.14);color:#f6c76a;border:1px solid rgba(246,199,106,.32);white-space:nowrap}
+.dash-sub{font-size:11px;color:#a99a83;margin-top:4px;line-height:1.7}
+.order-card{margin-top:10px;background:#241d15;border:1px solid #423524;border-radius:13px;padding:11px 12px}
+.oc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.oc-no{font-weight:800;font-size:13px;color:#fff}
+.oc-status{margin-inline-start:auto;font-size:10px;padding:2px 9px;border-radius:999px;background:#3a2f21;color:#f6c76a;font-weight:700;white-space:nowrap}
+.oc-row{display:flex;gap:8px;font-size:12px;line-height:1.9}
+.oc-k{color:#a99a83;flex-shrink:0;min-width:44px}
+.oc-v{color:#f3ead9;overflow-wrap:anywhere}
+.oc-total{color:#f6c76a;font-weight:800}
+.oc-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:9px}
+@media(min-width:560px){.oc-actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.oc-act{
+  min-height:32px;padding:3px 4px;border-radius:8px;border:1px solid #4a3b27;background:#2d251b;color:#f3ead9;
+  font-size:10.5px;font-weight:600;line-height:1.5;transition:background .15s
+}
+.oc-act:hover{background:#3a2f21}
+.oc-act.done{background:#38522a;border-color:#5b8a44;color:#eeffe4}
 .admin-card.flash{animation:flashcard .9s ease-out}
 @keyframes flashcard{0%{box-shadow:0 0 0 0 rgba(246,199,106,.75)}100%{box-shadow:0 0 0 18px rgba(246,199,106,0)}}
 
-.section-title{font-size:17px;font-weight:800;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
-.section-title small{font-size:11px;font-weight:500;color:var(--muted)}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:9px}
-.feature{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;box-shadow:var(--shadow-sm);display:flex;gap:10px;align-items:flex-start}
-.f-ico{width:34px;height:34px;border-radius:10px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
-.feature b{display:block;font-size:13px;font-weight:800;line-height:1.6}
-.feature span{display:block;font-size:11.5px;color:var(--muted);line-height:1.8}
+/* price update demo */
+.price-demo{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 13px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pd-text{flex:1;min-width:220px}
+.pd-title{font-weight:800;font-size:13px}
+.pd-desc{font-size:11.5px;color:var(--muted);line-height:1.8;margin-top:2px}
+.pd-code{background:#f7f1e6;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;line-height:1.9;color:#2c241b;margin-top:6px;width:fit-content;max-width:100%}
+.pd-code .ltr{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;color:#8a5a16}
+.pd-side{display:flex;flex-direction:column;gap:5px;align-items:stretch;min-width:170px}
+.pd-btn{min-height:38px;padding:5px 12px;border-radius:10px;background:var(--ink);color:#f6e9cf;font-weight:700;font-size:11.5px;border:1px solid var(--ink);line-height:1.5}
+.pd-btn:hover{filter:brightness(1.12)}
+.pd-btn:disabled{background:#e9e1d4;color:#5a4f42;border-color:#d9cfbf;filter:none;cursor:default}
+.pd-note{font-size:10.5px;color:var(--muted);line-height:1.7}
 
-.steps{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+/* sections */
+.section-title{font-size:16.5px;font-weight:800;margin:20px 0 9px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 8px}
+.section-title small{font-size:11px;font-weight:500;color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:8px}
+.feature{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;box-shadow:var(--shadow-sm);display:flex;gap:10px;align-items:flex-start}
+.f-ico{width:34px;height:34px;flex-shrink:0;border-radius:10px;background:var(--gold-soft);color:var(--gold-2);display:grid;place-items:center;line-height:1}
+.f-ico svg{width:19px;height:19px;display:block}
+.feature > div > b{display:block;font-size:12.8px;font-weight:800;line-height:1.65}
+.feature > div > span{display:block;font-size:11.5px;color:var(--muted);line-height:1.8}
+.feature .ltr{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;color:var(--ink-2);background:#f7f1e6;border-radius:5px;padding:0 4px}
+
+.steps{display:grid;grid-template-columns:1fr;gap:8px}
 @media(min-width:560px){.steps{grid-template-columns:repeat(3,1fr)}}
-.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 13px;display:flex;align-items:flex-start;gap:9px;box-shadow:var(--shadow-sm)}
-.step-num{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--gold-light);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;align-items:flex-start;gap:9px;box-shadow:var(--shadow-sm)}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--gold-light);font-weight:800;font-size:12px;display:grid;place-items:center;flex-shrink:0;margin-top:2px}
 .step b{font-size:12.5px;font-weight:800;display:block;line-height:1.6}
 .step span{font-size:11px;color:var(--muted);line-height:1.7;display:block}
 
-/* pricing */
-.pricing{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
-@media(min-width:640px){.pricing{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.plan{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:15px 15px 14px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+/* pricing + FAQ side by side */
+.two-col{margin-top:4px}
+.two-col .section-title{margin-top:18px}
+.pricing{display:flex;flex-direction:column;gap:10px}
+.plan{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:13px 14px 12px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
 .plan.featured{border-color:#e2b25e;background:linear-gradient(180deg,#fffdf8,#fff7e8);box-shadow:var(--shadow-md)}
-.plan-tag{position:absolute;top:-11px;right:14px;background:linear-gradient(180deg,#f6c76a,#e0a23c);color:#1f1a14;font-size:10px;font-weight:800;padding:2px 10px;border-radius:999px}
-.plan h3{font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px}
-.plan .price{font-size:24px;font-weight:800;color:var(--ink);line-height:1.5;margin-top:2px}
-.plan .price small{font-size:11.5px;font-weight:600;color:var(--muted);margin-inline-start:4px}
-.plan .plan-sub{font-size:11px;color:var(--muted);margin-bottom:7px}
-.plan ul{display:flex;flex-direction:column;gap:4px;margin-bottom:11px}
-.plan li{font-size:11.8px;color:var(--ink-2);line-height:1.8;display:flex;gap:6px;align-items:flex-start}
+.plan-tag{position:absolute;top:-10px;right:14px;background:linear-gradient(180deg,#f6c76a,#e0a23c);color:#1f1a14;font-size:9.5px;font-weight:800;padding:2px 9px;border-radius:999px}
+.plan h3{font-size:13.5px;font-weight:800;margin-top:2px}
+.plan .price{font-size:21px;font-weight:800;color:var(--ink);line-height:1.5;margin-top:1px}
+.plan .price small{font-size:11px;font-weight:600;color:var(--muted);margin-inline-start:4px}
+.plan .plan-sub{font-size:10.8px;color:var(--muted);margin-bottom:6px;line-height:1.7}
+.plan ul{display:flex;flex-direction:column;gap:3px;margin-bottom:9px}
+.plan li{font-size:11.5px;color:var(--ink-2);line-height:1.8;display:flex;gap:6px;align-items:flex-start}
 .plan li::before{content:"✓";color:var(--gold-2);font-weight:800;flex-shrink:0}
-.plan .plan-cta{margin-top:auto;display:flex;align-items:center;justify-content:center;height:38px;border-radius:12px;background:var(--ink);color:#f6e9cf;font-weight:700;font-size:12px;text-decoration:none}
+.plan .plan-cta{margin-top:auto;display:flex;align-items:center;justify-content:center;height:36px;border-radius:11px;background:var(--ink);color:#f6e9cf;font-weight:700;font-size:11.5px;text-decoration:none}
 .plan.featured .plan-cta{background:linear-gradient(180deg,#f6c76a,#e0a23c);color:#1f1a14}
 .plan .plan-cta:hover{filter:brightness(1.05)}
-.delivery-note{margin-top:9px;display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:11px;color:var(--ink-2);background:var(--gold-soft);border:1px dashed #e2c28b;border-radius:12px;padding:7px 11px}
-.delivery-note b{color:var(--gold-2)}
+.plans-note{margin-top:8px;font-size:10.8px;color:var(--ink-2);background:var(--gold-soft);border:1px dashed #e2c28b;border-radius:11px;padding:7px 10px;line-height:1.8}
+.plans-note b{color:var(--gold-2)}
 
-.cta-wrap{margin-top:16px;text-align:center}
+.faq{display:flex;flex-direction:column;gap:7px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 12px;box-shadow:var(--shadow-sm)}
+.faq-item h4{font-size:12.5px;font-weight:800;line-height:1.7;display:flex;gap:6px;align-items:flex-start}
+.faq-item h4::before{content:"؟";color:var(--gold-2);font-weight:800;flex-shrink:0}
+.faq-item p{font-size:11.5px;color:var(--ink-2);line-height:1.9;margin-top:3px}
+
+/* final CTA */
+.cta-wrap{margin-top:18px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow-sm)}
 .cta-main{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
-  min-height:50px;padding:10px 18px;border-radius:15px;
+  min-height:48px;padding:10px 18px;border-radius:14px;
   background:linear-gradient(180deg,#2c241b,#1a1510);color:#f8ecd4;
-  font-weight:800;font-size:14.5px;text-decoration:none;
+  font-weight:800;font-size:14px;text-decoration:none;
   box-shadow:0 18px 34px -18px rgba(31,26,20,.7);border:1px solid #3a2f21;
   transition:transform .12s, filter .15s
 }
 .cta-main:hover{filter:brightness(1.08)}
 .cta-main:active{transform:scale(.99)}
-.cta-note{font-size:10.5px;color:var(--muted);margin-top:7px}
-.site-footer{max-width:1180px;margin:26px auto 0;padding:14px 16px 30px;border-top:1px solid var(--line);color:var(--muted);font-size:10.8px;line-height:1.9;text-align:center}
+.cta-note{font-size:10.5px;color:var(--muted);margin-top:7px;line-height:1.8}
+.site-footer{max-width:1320px;margin:24px auto 0;padding:14px 16px 30px;border-top:1px solid var(--line);color:var(--muted);font-size:10.8px;line-height:1.9;text-align:center}
 .site-footer a{color:var(--gold-2);font-weight:700;text-decoration:none}
 
 /* ---------- desktop layout (RTL: first column sits on the right) ---------- */
 @media(min-width:1024px){
   .hero{
     display:grid;
-    grid-template-columns:400px minmax(0,1fr);
+    grid-template-columns:390px minmax(0,1fr);
     grid-template-areas:"phone top" "phone bottom";
-    column-gap:46px;
+    column-gap:36px;
     align-items:start;
-    padding:22px 24px 0;
+    padding:18px 24px 0;
   }
-  .phone-col{grid-area:phone;position:sticky;top:48px;margin-top:0;padding-top:8px}
-  .copy-top{grid-area:top;text-align:right;padding:24px 0 0}
-  .eyebrow{display:inline-flex;margin:0 0 12px}
-  .copy-top h1{font-size:clamp(28px,3vw,38px);line-height:1.4}
-  .lead{display:block;margin:12px 0 0;font-size:15.5px}
-  .copy-top .chips{display:flex;margin-top:14px}
-  .copy-bottom{grid-area:bottom;padding:12px 0 0;max-width:none;margin:0}
-  .screen{height:720px}
+  .phone-col{grid-area:phone;position:sticky;top:68px;margin-top:0;padding-top:4px}
+  .copy-top{grid-area:top;text-align:right;padding:4px 0 0}
+  .copy-top h1{font-size:clamp(28px,2.6vw,34px);line-height:1.4}
+  .lead{display:block;margin:10px 0 0;max-width:74ch;font-size:14px}
+  .notice{font-size:12px}
+  .copy-top .chips{display:flex}
+  .copy-bottom{grid-area:bottom;padding:14px 0 0;max-width:none;margin:0}
+  .screen{height:640px}
   .phone-hint{display:none}
-  .phone-trust{display:flex}
+  .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start}
+  .two-col .section-title{margin-top:18px}
   .site-footer{padding-bottom:24px}
 }
-@media(min-width:1024px) and (max-height:780px){
-  .screen{height:calc(100dvh - 96px);min-height:560px}
+@media(min-width:1024px) and (max-height:830px){
   .phone-col{position:static}
 }
 </style>
 </head>
 <body>
-
-<div class="demo-strip">
-  <div class="strip-inner">
-    <span class="strip-note">🤖 دموی زندهٔ <b>ربات سفارش‌گیر تلگرام</b> — روی دکمه‌ها بزنید و سفارش آزمایشی ثبت کنید</span>
-    <a class="strip-cta" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%B1%D8%A8%D8%A7%D8%AA%20%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%E2%80%8C%DA%AF%DB%8C%D8%B1%20%D8%AA%D9%84%DA%AF%D8%B1%D8%A7%D9%85">سفارش ساخت ربات ←</a>
-  </div>
-</div>
 
 <header class="site-header">
   <div class="header-inner">
@@ -307,12 +341,11 @@ ul{list-style:none}
         <span class="brand-name">ربات سفارش‌گیر تلگرام</span>
         <span class="brand-sub">لیست قیمت روز · سبد خرید · ثبت سفارش</span>
       </span>
-      <span class="demo-badge">دموی زنده</span>
     </div>
     <div class="header-actions">
       <a class="h-btn" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%B1%D8%A8%D8%A7%D8%AA%20%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%E2%80%8C%DA%AF%DB%8C%D8%B1%20%D8%AA%D9%84%DA%AF%D8%B1%D8%A7%D9%85">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
-        سفارش ساخت ربات
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+        درخواست ساخت ربات
       </a>
     </div>
   </div>
@@ -320,16 +353,17 @@ ul{list-style:none}
 
 <main class="hero">
   <div class="copy-top">
-    <div class="eyebrow">✨ دموی زنده · قابل تست روی موبایل</div>
+    <div class="eyebrow">شبیه‌ساز تعاملی ربات تلگرام</div>
     <h1>ربات سفارش‌گیر و لیست قیمت روز تلگرام</h1>
-    <p class="lead">مشتری در تلگرام قیمت امروز را می‌بیند، سبد می‌بندد و سفارش ثبت می‌کند؛ سفارش همان لحظه با جزئیات کامل به تلگرام فروشنده می‌آید. همین حالا در همین صفحه امتحان کنید.</p>
+    <p class="lead">مشتری در تلگرام قیمت امروز را می‌بیند، سبد می‌بندد و سفارش ثبت می‌کند؛ سفارش همان لحظه با جزئیات کامل به تلگرام فروشنده می‌رسد. این صفحه شبیه‌ساز همان ربات است (Python · aiogram v3 · SQLite) تا قبل از سفارش، خودتان امتحانش کنید.</p>
+    <p class="notice"><b>این صفحه شبیه‌ساز تعاملی است، نه ربات واقعی تلگرام.</b> نسخهٔ واقعی با نام فروشگاه شما در تلگرام ساخته می‌شود؛ برای تست، لینک نسخهٔ آزمایشی مخصوص فروشگاه شما برایتان فرستاده می‌شود.</p>
     <ul class="chips">
-      <li>📋 لیست قیمت امروز</li>
-      <li>🛒 سبد خرید و جمع لحظه‌ای</li>
-      <li>🧾 ثبت سفارش و کد سفارش</li>
-      <li>🔔 اعلان لحظه‌ای مدیر</li>
-      <li>⚡ تغییر قیمت با یک پیام</li>
-      <li>🏪 ۶ نوع فروشگاه</li>
+      <li>لیست قیمت امروز</li>
+      <li>سبد خرید</li>
+      <li>ثبت سفارش و رسید</li>
+      <li>اعلان لحظه‌ای مدیر</li>
+      <li>تغییر قیمت با یک پیام</li>
+      <li>۶ نوع فروشگاه</li>
     </ul>
   </div>
 
@@ -359,107 +393,181 @@ ul{list-style:none}
         </div>
       </div>
     </div>
-    <div class="phone-hint">👆 دکمه‌ها واقعی‌اند؛ همین حالا یک محصول اضافه کنید و سفارش بزنید</div>
+    <div class="phone-hint">دکمه‌ها واقعی‌اند؛ یک کالا اضافه کنید و سفارش آزمایشی بزنید</div>
     <div class="phone-trust">
       <span>⏱ تحویل ۲۴ تا ۴۸ ساعته</span>
       <span>🔒 اختصاصی فروشگاه شما</span>
-      <span>⚙️ شخصی‌سازی کامل</span>
+      <span>🛠 ۱ تا ۳ ماه پشتیبانی</span>
+    </div>
+    <div class="side-cta">
+      <div class="sc-line"><b>از ۱٬۵۰۰٬۰۰۰ تومان</b><span>· تحویل ۲۴ تا ۴۸ ساعته</span></div>
+      <a class="sc-btn" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%B1%D8%A8%D8%A7%D8%AA%20%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%E2%80%8C%DA%AF%DB%8C%D8%B1%20%D8%AA%D9%84%DA%AF%D8%B1%D8%A7%D9%85">درخواست ساخت ربات برای فروشگاه من</a>
+      <div class="sc-note">ارتباط با ایمیل یا چت مستقیم · جزئیات در تعرفه و سؤال‌ها</div>
     </div>
   </div>
 
   <div class="copy-bottom">
-    <div class="admin-card" id="adminCard">
+    <section class="admin-card" id="adminCard" aria-label="اعلان فروشگاه در تلگرام">
       <div class="admin-head">
-        <span>🔔 اعلان مدیر فروشگاه</span>
-        <span class="live-dot">پیش‌نمایش زنده</span>
+        <span class="admin-title">🔔 اعلان فروشگاه در تلگرام</span>
+        <span class="dash-badge" id="dashBadge">نمونهٔ پیام</span>
       </div>
-      <div class="admin-body" id="adminBody">هنوز سفارشی ثبت نشده است. در دموی گوشی یک محصول اضافه کنید و «ثبت سفارش» را بزنید تا پیام مدیر همین‌جا ظاهر شود.</div>
-    </div>
+      <div class="dash-sub" id="dashSub">پیامی که با ثبت هر سفارش به تلگرام فروشنده می‌رسد</div>
+      <div class="order-card" id="orderCard">
+        <div class="oc-top">
+          <span class="oc-no" id="ocNo">سفارش جدید ۱۰۴۲</span>
+          <span class="oc-status" id="ocStatus">در انتظار تأیید</span>
+        </div>
+        <div class="oc-row"><span class="oc-k">مشتری</span><span class="oc-v" id="ocCustomer">آقای رضایی — ارسال در مشهد</span></div>
+        <div class="oc-row"><span class="oc-k">اقلام</span><span class="oc-v" id="ocItems">۲ کیلو پسته اکبری، ۱ کیلو بادام درختی</span></div>
+        <div class="oc-row"><span class="oc-k">جمع</span><span class="oc-v oc-total" id="ocTotal">۲٬۲۶۰٬۰۰۰ تومان</span></div>
+        <div class="oc-row"><span class="oc-k">زمان</span><span class="oc-v" id="ocWhen">امروز · ۱۲:۴۰</span></div>
+        <div class="oc-actions" id="ocActions" role="group" aria-label="تغییر وضعیت سفارش">
+          <button type="button" class="oc-act" data-status="تأیید شد">✅ تأیید</button>
+          <button type="button" class="oc-act" data-status="ارسال شد">🚚 ارسال شد</button>
+          <button type="button" class="oc-act" data-status="تحویل شد">📦 تحویل شد</button>
+          <button type="button" class="oc-act" data-status="لغو شد">❌ لغو</button>
+        </div>
+      </div>
+    </section>
 
-    <h2 class="section-title">این ربات چه کار می‌کند؟ <small>همه‌چیز از همان دموی بالا قابل لمس است</small></h2>
+    <section class="price-demo" aria-label="نمونهٔ تغییر قیمت">
+      <div class="pd-text">
+        <div class="pd-title">⚡ تغییر قیمت در ۳۰ ثانیه، از داخل تلگرام</div>
+        <div class="pd-desc">فروشنده یک پیام ساده می‌فرستد؛ نه کامپیوتر لازم است نه برنامه‌نویس. یا دکمهٔ «آپدیت قیمت از پیام لیست روز» را می‌زند و کل لیست امروز را یک‌جا می‌فرستد.</div>
+        <div class="pd-code">
+          <div><span dir="ltr" class="ltr">/price</span></div>
+          <div>پسته اکبری = ۹۸۰٬۰۰۰</div>
+        </div>
+      </div>
+      <div class="pd-side">
+        <button type="button" class="pd-btn" id="priceDemoBtn">اجرای نمونه — به‌روزرسانی قیمت پسته</button>
+        <div class="pd-note" id="priceDemoNote">بعد از اجرا، «لیست قیمت امروز» را در شبیه‌ساز باز کنید.</div>
+      </div>
+    </section>
+
+    <h2 class="section-title">این ربات چه کار می‌کند؟ <small>همه را می‌توانید در شبیه‌ساز بالا امتحان کنید</small></h2>
     <div class="features">
       <div class="feature">
-        <span class="f-ico" aria-hidden="true">📋</span>
-        <div><b>لیست قیمت روز</b><span>مشتری قیمت امروز و واحد هر کالا را در یک پیام می‌بیند و با یک لمس به سبد اضافه می‌کند.</span></div>
+        <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.6" cy="6" r="1.1"/><circle cx="3.6" cy="12" r="1.1"/><circle cx="3.6" cy="18" r="1.1"/></svg></span>
+        <div><b>لیست قیمت امروز</b><span>مشتری قیمت روز و واحد هر کالا را در یک پیام می‌بیند و با یک ضربه روی نام کالا آن را به سبد اضافه می‌کند.</span></div>
       </div>
       <div class="feature">
-        <span class="f-ico" aria-hidden="true">🛒</span>
-        <div><b>سبد خرید هوشمند</b><span>کم و زیاد کردن تعداد، حذف کالا و محاسبهٔ لحظه‌ای جمع کل، بدون تماس تلفنی.</span></div>
+        <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 12h11.2l2-8H6"/></svg></span>
+        <div><b>سبد خرید</b><span>کم و زیاد کردن تعداد، حذف کالا و جمع لحظه‌ای؛ بدون تماس تلفنی.</span></div>
       </div>
       <div class="feature">
-        <span class="f-ico" aria-hidden="true">🧾</span>
+        <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2Z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span>
         <div><b>ثبت سفارش و رسید</b><span>سفارش با کد پیگیری ثبت می‌شود و مشتری رسید، شماره کارت و متن پیش‌فاکتور می‌گیرد.</span></div>
       </div>
       <div class="feature">
-        <span class="f-ico" aria-hidden="true">🔔</span>
+        <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></span>
         <div><b>اعلان لحظه‌ای مدیر</b><span>هر سفارش با نام مشتری، اقلام و مبلغ کل مستقیم به تلگرام فروشنده می‌آید.</span></div>
       </div>
       <div class="feature">
-        <span class="f-ico" aria-hidden="true">⚡</span>
-        <div><b>تغییر قیمت با یک پیام</b><span>فروشنده با دستور «/price» چند قیمت را یکجا عوض می‌کند؛ نیازی به برنامه‌نویس نیست.</span></div>
+        <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg></span>
+        <div><b>تغییر قیمت با یک پیام</b><span>فروشنده یک پیام ساده می‌فرستد (مثلاً <span dir="ltr" class="ltr">/price</span> پسته اکبری = ۹۸۰٬۰۰۰) یا دکمهٔ «آپدیت قیمت از پیام لیست روز» را می‌زند؛ قیمت‌ها همان لحظه عوض می‌شود. بدون کامپیوتر و برنامه‌نویس.</span></div>
       </div>
       <div class="feature">
-        <span class="f-ico" aria-hidden="true">🏪</span>
-        <div><b>۶ نوع فروشگاه آماده</b><span>خشکبار، زعفران، قنادی، بقالی، لوازم یدکی خودرو و روشنایی — قابل شخصی‌سازی کامل.</span></div>
+        <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 4.5 3h15L21 9"/><path d="M4 9v12h16V9"/><path d="M9 21v-7h6v7"/></svg></span>
+        <div><b>۶ نوع فروشگاه آماده</b><span>خشکبار، زعفران، قنادی، بقالی، لوازم یدکی خودرو و روشنایی؛ نام، کالاها و متن‌ها با فروشگاه شما شخصی‌سازی می‌شود.</span></div>
       </div>
     </div>
 
-    <h2 class="section-title">از درخواست تا ربات فعال <small>تحویل ۲۴ تا ۴۸ ساعته</small></h2>
+    <h2 class="section-title">از سفارش تا ربات فعال <small>تحویل ۲۴ تا ۴۸ ساعته</small></h2>
     <div class="steps">
-      <div class="step"><span class="step-num">۱</span><div><b>ایمیل بزنید</b><span>نام فروشگاه و نوع کالا را بنویسید.</span></div></div>
+      <div class="step"><span class="step-num">۱</span><div><b>پیام بدهید</b><span>در ایمیل یا همان چت مستقیم، نام فروشگاه و نوع کالا را بنویسید.</span></div></div>
       <div class="step"><span class="step-num">۲</span><div><b>قیمت‌ها را بفرستید</b><span>لیست کالاها و قیمت‌ها را می‌دهید یا فایل اکسل می‌فرستید.</span></div></div>
-      <div class="step"><span class="step-num">۳</span><div><b>رباتتان آماده است</b><span>۲۴–۴۸ ساعت بعد ربات با نام فروشگاه شما فعال می‌شود.</span></div></div>
+      <div class="step"><span class="step-num">۳</span><div><b>ربات آماده است</b><span>نسخهٔ آزمایشی را در تلگرام خودتان می‌بینید و نسخهٔ نهایی ۲۴ تا ۴۸ ساعته تحویل می‌شود.</span></div></div>
     </div>
 
-    <h2 class="section-title">تعرفهٔ ساخت ربات</h2>
-    <div class="pricing">
-      <div class="plan">
-        <h3>🚀 پلن پایه</h3>
-        <div class="price">۱٬۹۰۰٬۰۰۰ <small>تومان</small></div>
-        <div class="plan-sub">مناسب فروشگاه‌های کوچک و شروع سریع</div>
-        <ul>
-          <li>ربات سفارش‌گیر تلگرام با نام و برند فروشگاه</li>
-          <li>لیست قیمت روز و دکمهٔ افزودن به سبد</li>
-          <li>سبد خرید، ثبت سفارش و رسید با کد پیگیری</li>
-          <li>اعلان لحظه‌ای هر سفارش در تلگرام مدیر</li>
-          <li>دستور /price برای به‌روزرسانی سریع قیمت‌ها</li>
-          <li>تحویل ۲۴ تا ۴۸ ساعته + راهنمای راه‌اندازی</li>
-        </ul>
-        <a class="plan-cta" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%B1%D8%A8%D8%A7%D8%AA%20%E2%80%94%20%D9%BE%D9%84%D9%86%20%D9%BE%D8%A7%DB%8C%D9%87">سفارش پلن پایه</a>
+    <div class="two-col">
+      <div class="pricing-col">
+        <h2 class="section-title">تعرفهٔ ساخت ربات <small>شفاف، بدون هزینهٔ پنهان</small></h2>
+        <div class="pricing">
+          <div class="plan">
+            <h3>پلن پایه</h3>
+            <div class="price">۱٬۵۰۰٬۰۰۰ <small>تومان</small></div>
+            <div class="plan-sub">نصب روی سرور خودتان یا هاست اولیه</div>
+            <ul>
+              <li>ربات سفارش‌گیر تلگرام با نام و برند فروشگاه</li>
+              <li>لیست قیمت روز، سبد خرید، ثبت سفارش و رسید با کد پیگیری</li>
+              <li>اعلان لحظه‌ای هر سفارش در تلگرام مدیر</li>
+              <li>تغییر قیمت با پیام (مثلاً <span dir="ltr" class="ltr">/price</span>) یا دکمهٔ «آپدیت قیمت از پیام لیست روز»</li>
+              <li>کد کامل + راهنمای راه‌اندازی + ۱ ماه پشتیبانی رفع خطا</li>
+            </ul>
+            <a class="plan-cta" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%B1%D8%A8%D8%A7%D8%AA%20%E2%80%94%20%D9%BE%D9%84%D9%86%20%D9%BE%D8%A7%DB%8C%D9%87">سفارش پلن پایه</a>
+          </div>
+          <div class="plan featured">
+            <span class="plan-tag">پیشنهاد برای شروع</span>
+            <h3>پایه + سرور ۶ ماهه</h3>
+            <div class="price">۱٬۹۰۰٬۰۰۰ <small>تومان</small></div>
+            <div class="plan-sub">بدون درگیری فنی؛ سرور و پشتیبانی داخل قیمت</div>
+            <ul>
+              <li>همهٔ امکانات پلن پایه</li>
+              <li>راه‌اندازی روی سرور خارج از ایران، ۶ ماه اول داخل قیمت</li>
+              <li>پشتیبانی رفع خطا در دورهٔ ۶ ماهه</li>
+              <li>تحویل ۲۴ تا ۴۸ ساعته</li>
+            </ul>
+            <a class="plan-cta" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%B1%D8%A8%D8%A7%D8%AA%20%E2%80%94%20%D9%BE%D8%A7%DB%8C%D9%87%20%D8%A8%D8%A7%20%D8%B3%D8%B1%D9%88%D8%B1%20%DB%B6%20%D9%85%D8%A7%D9%87%D9%87">سفارش پلن ۱٫۹ میلیونی</a>
+          </div>
+          <div class="plan">
+            <h3>کامل با پنل مدیریت</h3>
+            <div class="price">از ۲٬۵۰۰٬۰۰۰ تا ۳٬۲۰۰٬۰۰۰ <small>تومان</small></div>
+            <div class="plan-sub">برای فروشگاه‌های فعال و فروش روزانه</div>
+            <ul>
+              <li>همهٔ امکانات پلن پایه</li>
+              <li>پنل ادمین تلگرامی: تأیید، ارسال، تحویل و لغو سفارش با اطلاع خودکار به مشتری</li>
+              <li>مدیریت محصولات، قیمت و موجودی از داخل تلگرام</li>
+              <li>گزارش فروش روزانه</li>
+              <li>۱ تا ۳ ماه پشتیبانی رفع خطا</li>
+            </ul>
+            <a class="plan-cta" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%B1%D8%A8%D8%A7%D8%AA%20%E2%80%94%20%D9%BE%D9%84%D9%86%20%DA%A9%D8%A7%D9%85%D9%84">سفارش پلن کامل</a>
+          </div>
+        </div>
+        <div class="plans-note"><b>هزینهٔ سرور و پشتیبانی پنهان نیست:</b> در پلن ۱٬۹۰۰٬۰۰۰ تومانی ۶ ماه اول سرور داخل قیمت است؛ از ماه هفتم ماهی حدود ۱۵۰٬۰۰۰ تومان. همهٔ پلن‌ها ۲۴ تا ۴۸ ساعته تحویل داده می‌شوند.</div>
       </div>
-      <div class="plan featured">
-        <span class="plan-tag">پیشنهاد کامل</span>
-        <h3>👑 پلن کامل با پنل ادمین</h3>
-        <div class="price">۳٬۵۰۰٬۰۰۰ <small>تومان</small></div>
-        <div class="plan-sub">برای فروشگاه‌های فعال و فروش روزانه</div>
-        <ul>
-          <li>همهٔ امکانات پلن پایه</li>
-          <li>پنل ادمین تلگرامی: مدیریت سفارش‌ها و تغییر وضعیت</li>
-          <li>اطلاع‌رسانی خودکار وضعیت سفارش به مشتری</li>
-          <li>مدیریت محصولات، قیمت و موجودی از داخل تلگرام</li>
-          <li>گزارش فروش امروز و سفارش‌های تازه</li>
-          <li>شخصی‌سازی کامل متن‌ها + ۲ هفته پشتیبانی</li>
-        </ul>
-        <a class="plan-cta" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%B1%D8%A8%D8%A7%D8%AA%20%E2%80%94%20%D9%BE%D9%84%D9%86%20%DA%A9%D8%A7%D9%85%D9%84%20%D8%A8%D8%A7%20%D9%BE%D9%86%D9%84%20%D8%A7%D8%AF%D9%85%DB%8C%D9%86">سفارش پلن کامل</a>
+
+      <div class="faq-col">
+        <h2 class="section-title">سؤال‌های واقعی قبل از سفارش</h2>
+        <div class="faq">
+          <div class="faq-item">
+            <h4>هزینهٔ سرور و نگهداری چقدر است؟</h4>
+            <p>ربات روی یک سرور مجازی خارج از ایران اجرا می‌شود. در پلن ۱٬۹۰۰٬۰۰۰ تومانی، سرور ۶ ماه اول داخل قیمت است؛ از ماه هفتم به بعد ماهی حدود ۱۵۰٬۰۰۰ تومان (یا سالی ۱٬۵۰۰٬۰۰۰ تومان) برای سرور و نگهداری. اگر سرور خودتان را دارید، همان پلن پایهٔ ۱٬۵۰۰٬۰۰۰ تومانی روی آن نصب می‌شود.</p>
+          </div>
+          <div class="faq-item">
+            <h4>با فیلترینگ و اختلال تلگرام چه می‌شود؟</h4>
+            <p>سرور خارج از ایران به api.telegram.org وصل است و به اینترنت داخل ایران وابسته نیست؛ پس ربات از قطعی داخل ایران آسیب نمی‌بیند. مشکل فقط جایی است که مشتری در گوشی خودش به تلگرام دسترسی نداشته باشد. برای آن حالت می‌شود وب‌هوک و پروکسی روی دامنهٔ اختصاصی فروشگاه تنظیم کرد؛ اگر لازم بود، نسخهٔ ایتا یا بله هم جداگانه ساخته می‌شود.</p>
+          </div>
+          <div class="faq-item">
+            <h4>پشتیبانی بعد از تحویل چقدر است؟</h4>
+            <p>پلن کامل ۱ تا ۳ ماه پشتیبانی رفع خطا دارد و پلن پایه ۱ ماه؛ پاسخ‌گویی در روزهای کاری. بعد از آن هم تمدید پشتیبانی ماهانه ممکن است.</p>
+          </div>
+          <div class="faq-item">
+            <h4>ربات واقعی را کجا ببینم؟ این صفحه که تلگرام نیست.</h4>
+            <p>درست است؛ این صفحه فقط شبیه‌ساز است. برای فروشگاه شما یک ربات آزمایشی در تلگرام با همان نام و چند کالای خودتان ساخته می‌شود و لینکش را می‌فرستیم تا خودتان سفارش تستی بزنید.</p>
+          </div>
+          <div class="faq-item">
+            <h4>این ربات برای چه فروشگاهی مناسب است؟</h4>
+            <p>فروشگاه‌هایی که مشتری‌هایشان (عمده‌فروش، همکاران یا مشتری ثابت) در تلگرام هستند: خشکبار، زعفران، قنادی، بقالی، لوازم یدکی خودرو و روشنایی. اگر مشتری‌های شما تلگرام ندارند، این ربات برایشان مناسب نیست.</p>
+          </div>
+          <div class="faq-item">
+            <h4>چطور سفارش بدهم و پرداخت کنم؟</h4>
+            <p>از دکمه‌های ایمیل همین صفحه یا همان چت مستقیمی که از آن به این صفحه آمده‌اید، نام فروشگاه و نوع کالا را بنویسید. جزئیات پرداخت و زمان‌بندی هم در همان مکالمه توافق می‌شود؛ هنوز آیدی یا ربات عمومی تلگرامی برای تست گذاشته نشده و نسخهٔ آزمایشی مخصوص فروشگاه شما ساخته می‌شود.</p>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="delivery-note">
-      <span>⏱ <b>زمان تحویل:</b> ۲۴ تا ۴۸ ساعت</span>
-      <span>·</span>
-      <span>📧 <b>ثبت درخواست:</b> فقط با ایمیل — بدون تماس تلفنی</span>
-      <span>·</span>
-      <span>🔒 نسخهٔ اختصاصی با نام فروشگاه شما</span>
     </div>
 
     <div class="cta-wrap">
       <a class="cta-main" id="ctaMain" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%B1%D8%A8%D8%A7%D8%AA%20%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%E2%80%8C%DA%AF%DB%8C%D8%B1%20%D8%AA%D9%84%DA%AF%D8%B1%D8%A7%D9%85">✉️ درخواست ساخت ربات برای فروشگاه من</a>
-      <p class="cta-note">پاسخ در همان روز کاری · این صفحه دموی زنده است و قیمت‌ها، نام فروشگاه‌ها و شماره کارت نمونه‌اند.</p>
+      <p class="cta-note">راه ارتباطی فعلی: ایمیل بالا یا همان چت مستقیم · پاسخ در همان روز کاری · نام فروشگاه و نوع کالا را بنویسید تا نسخهٔ آزمایشی برایتان ساخته شود.</p>
     </div>
   </div>
 </main>
 
 <footer class="site-footer">
-  این صفحه یک دموی زنده از «ربات سفارش‌گیر و لیست قیمت روز تلگرام» است. نسخهٔ نهایی برای فروشگاه شما با محصولات، قیمت‌ها و نام برند خودتان ساخته می‌شود.
+  این صفحه شبیه‌ساز تعاملی «ربات سفارش‌گیر و لیست قیمت روز تلگرام» است؛ قیمت‌ها، نام فروشگاه‌ها و شماره کارت داخل شبیه‌ساز نمونه‌اند. نسخهٔ نهایی با نام، کالاها و قیمت‌های فروشگاه شما ساخته می‌شود.
   <br>
   <a href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%B1%D8%A8%D8%A7%D8%AA%20%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%E2%80%8C%DA%AF%DB%8C%D8%B1%20%D8%AA%D9%84%DA%AF%D8%B1%D8%A7%D9%85">ehsaneramaroon@gmail.com</a>
 </footer>
@@ -493,6 +601,12 @@ ul{list-style:none}
   }
   function faDate() {
     try {
+      var parts = new Intl.DateTimeFormat('fa-IR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(new Date());
+      var map = {};
+      for (var i = 0; i < parts.length; i++) map[parts[i].type] = parts[i].value;
+      if (map.weekday && map.day && map.month && map.year) {
+        return map.weekday + ' ' + map.day + ' ' + map.month + ' ' + map.year;
+      }
       return new Intl.DateTimeFormat('fa-IR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
     } catch (e) {
       return 'امروز';
@@ -566,7 +680,6 @@ ul{list-style:none}
       ]
     }
   };
-  var CATALOG_KEYS = ['nuts', 'saffron', 'sweets', 'grocery', 'auto', 'lighting'];
   var TYPE_BUTTONS = [
     ['nuts', '🥜 خشکبار'], ['saffron', '💐 زعفران'],
     ['sweets', '🍬 قنادی'], ['grocery', '🛒 بقالی'],
@@ -580,9 +693,8 @@ ul{list-style:none}
     return String(raw).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 36);
   }
   var customShopName = cleanShopName(params.get('shop'));
-  var catKey = 'nuts';
   var typeParam = String(params.get('type') || '').trim().toLowerCase();
-  if (Object.prototype.hasOwnProperty.call(CATALOG, typeParam)) catKey = typeParam;
+  var catKey = Object.prototype.hasOwnProperty.call(CATALOG, typeParam) ? typeParam : 'nuts';
   var shopName = customShopName || CATALOG[catKey].title;
   var cart = {};
   var orderNo = 1047;
@@ -594,11 +706,82 @@ ul{list-style:none}
   var botNameEl = document.getElementById('botName');
   var botAvatarEl = document.getElementById('botAvatar');
   var toastEl = document.getElementById('toast');
-  var adminBody = document.getElementById('adminBody');
   var adminCard = document.getElementById('adminCard');
+  var dashBadge = document.getElementById('dashBadge');
+  var dashSub = document.getElementById('dashSub');
+  var ocNo = document.getElementById('ocNo');
+  var ocStatus = document.getElementById('ocStatus');
+  var ocCustomer = document.getElementById('ocCustomer');
+  var ocItems = document.getElementById('ocItems');
+  var ocTotal = document.getElementById('ocTotal');
+  var ocWhen = document.getElementById('ocWhen');
+  var ocActions = document.getElementById('ocActions');
   var msgInput = document.getElementById('msgInput');
   var sendBtn = document.getElementById('sendBtn');
   var attachBtn = document.getElementById('attachBtn');
+  var priceDemoBtn = document.getElementById('priceDemoBtn');
+  var priceDemoNote = document.getElementById('priceDemoNote');
+
+  /* ==================== merchant notification card ==================== */
+  var dashOrder = {
+    no: '۱۰۴۲',
+    customer: 'آقای رضایی — ارسال در مشهد',
+    items: '۲ کیلو پسته اکبری، ۱ کیلو بادام درختی',
+    total: '۲٬۲۶۰٬۰۰۰ تومان',
+    when: 'امروز · ۱۲:۴۰',
+    status: 'در انتظار تأیید'
+  };
+
+  function renderDash() {
+    ocNo.textContent = 'سفارش جدید ' + dashOrder.no;
+    ocStatus.textContent = dashOrder.status;
+    ocCustomer.textContent = dashOrder.customer;
+    ocItems.textContent = dashOrder.items;
+    ocTotal.textContent = dashOrder.total;
+    ocWhen.textContent = dashOrder.when;
+    var btns = ocActions.querySelectorAll('button.oc-act');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('done', btns[i].dataset.status === dashOrder.status);
+    }
+  }
+
+  function updateDashOrder(no, customer, items, total, when) {
+    dashOrder.no = no;
+    dashOrder.customer = customer;
+    dashOrder.items = items;
+    dashOrder.total = total;
+    dashOrder.when = when;
+    dashOrder.status = 'در انتظار تأیید';
+    if (dashBadge) dashBadge.textContent = 'سفارش تازه';
+    if (dashSub) dashSub.textContent = 'همین حالا از شبیه‌ساز ثبت شد؛ در نسخهٔ واقعی همین پیام در تلگرام فروشنده می‌آید.';
+    renderDash();
+    if (adminCard) {
+      adminCard.classList.remove('flash');
+      void adminCard.offsetWidth;
+      adminCard.classList.add('flash');
+    }
+  }
+
+  ocActions.addEventListener('click', function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('button.oc-act') : null;
+    if (!btn) return;
+    dashOrder.status = btn.dataset.status;
+    renderDash();
+    showToast('سفارش ' + dashOrder.no + ' ← ' + dashOrder.status + '؛ اطلاع‌رسانی برای مشتری رفت');
+  });
+
+  /* ==================== price update demo ==================== */
+  priceDemoBtn.addEventListener('click', function () {
+    var list = CATALOG.nuts.products;
+    var p = null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === 'n_pistachio') p = list[i];
+    if (!p) return;
+    p.price = 980000;
+    priceDemoBtn.disabled = true;
+    priceDemoBtn.textContent = 'قیمت پسته اکبری به ۹۸۰٬۰۰۰ تومان به‌روز شد';
+    if (priceDemoNote) priceDemoNote.textContent = 'حالا «لیست قیمت امروز» را در شبیه‌ساز باز کنید؛ قیمت جدید همان‌جا آمده است.';
+    showToast('✅ قیمت پسته اکبری ۹۸۰٬۰۰۰ تومان شد؛ لیست بعدی با قیمت جدید می‌آید');
+  });
 
   /* ==================== cart helpers ==================== */
   function currentProducts() { return CATALOG[catKey].products; }
@@ -676,14 +859,14 @@ ul{list-style:none}
   function syncHeader() {
     botNameEl.textContent = shopName;
     if (botAvatarEl) botAvatarEl.textContent = CATALOG[catKey].emoji;
-    document.title = shopName + ' | دموی ربات سفارش‌گیر تلگرام';
+    document.title = shopName + ' | شبیه‌ساز ربات سفارش‌گیر تلگرام';
   }
   var toastTimer = null;
   function showToast(text) {
     toastEl.textContent = text;
     toastEl.classList.add('show');
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2000);
   }
   function scrollChat() {
     chat.scrollTop = chat.scrollHeight;
@@ -965,7 +1148,7 @@ ul{list-style:none}
       ]);
 
       var adminLines = [];
-      adminLines.push('🔔 پیام مدیر فروشگاه (پیش‌نمایش)');
+      adminLines.push('🔔 همان لحظه در تلگرام فروشنده (سمت مدیر)');
       adminLines.push('سفارش جدید ' + faDigits(no));
       adminLines.push('👤 ' + info);
       adminLines.push('🛒 ' + itemsSummary);
@@ -973,23 +1156,8 @@ ul{list-style:none}
       adminLines.push('🕐 ' + dateTxt + ' · ' + timeTxt);
       addBot(adminLines, null, 'admin-preview');
 
-      updateAdminCard(no, info, itemsSummary, totalTxt, dateTxt + ' · ' + timeTxt);
+      updateDashOrder(faDigits(no), info, itemsSummary, totalTxt, dateTxt + ' · ' + timeTxt);
     }, 480);
-  }
-
-  function updateAdminCard(no, info, itemsSummary, totalTxt, whenTxt) {
-    if (!adminBody) return;
-    while (adminBody.firstChild) adminBody.removeChild(adminBody.firstChild);
-    adminBody.appendChild(el('div', 'ao-title', '🆕 سفارش جدید ' + faDigits(no)));
-    adminBody.appendChild(el('div', 'ao-line', '👤 ' + info));
-    adminBody.appendChild(el('div', 'ao-line', '🛒 ' + itemsSummary));
-    adminBody.appendChild(el('div', 'ao-line ao-total', '💰 ' + totalTxt));
-    adminBody.appendChild(el('div', 'ao-line ao-time', '🕐 ' + whenTxt));
-    if (adminCard) {
-      adminCard.classList.remove('flash');
-      void adminCard.offsetWidth;
-      adminCard.classList.add('flash');
-    }
   }
 
   function buildProformaText() {
@@ -1026,8 +1194,8 @@ ul{list-style:none}
   function sendSupport() {
     addBot([
       '📞 پشتیبانی ' + shopName,
-      '🕘 پاسخگویی هر روز، ۹ صبح تا ۹ شب',
-      '💬 تلگرام: @shop_support',
+      '🕘 پاسخ‌گویی هر روز، ۹ صبح تا ۹ شب',
+      '💬 تلگرام: @shop_support (نمونه در شبیه‌ساز)',
       '',
       'برای ثبت سفارش، از «📋 لیست قیمت امروز» شروع کنید.'
     ], [
@@ -1120,6 +1288,7 @@ ul{list-style:none}
   /* ==================== boot ==================== */
   function boot() {
     syncHeader();
+    renderDash();
     chat.appendChild(el('div', 'day-pill', 'امروز · ' + faDate()));
     sendMainMenu();
   }
