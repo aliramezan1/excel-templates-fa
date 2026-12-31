@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>کاتالوگ آنلاین QR — دموی فروشگاه روشنایی آرام</title>
-<meta name="description" content="دموی زندهٔ کاتالوگ آنلاین QR با جستجو، دسته‌بندی، پیش‌فاکتور آنلاین و خروجی PDF برای فروشگاه‌ها؛ ساخته‌شده برای فروش کاتالوگ QR اختصاصی.">
+<title>کاتالوگ آنلاین QR — روشنایی آرام</title>
+<meta name="description" content="کاتالوگ آنلاین QR با جستجو، دسته‌بندی، پیش‌فاکتور آنلاین، خروجی PDF و عکس PNG برای فروشگاه‌ها.">
 <meta name="theme-color" content="#faf6ef">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f1a14'/%3E%3Cpath d='M32 12v8M18 30a14 14 0 0 1 28 0H18Z' fill='none' stroke='%23f5c542' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M26 38a6 6 0 0 0 12 0' fill='none' stroke='%23f5c542' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="کاتالوگ آنلاین QR — دموی فروشگاه روشنایی آرام">
+<meta property="og:title" content="کاتالوگ آنلاین QR — روشنایی آرام">
 <meta property="og:description" content="مشتری با یک اسکن QR محصولات را می‌بیند، جستجو می‌کند و همان‌جا پیش‌فاکتور می‌گیرد.">
 <meta property="og:url" content="https://aliramezan1.github.io/excel-templates-fa/qr-catalog/">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -37,7 +37,8 @@
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
 [hidden]{display:none !important}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:44px}
+#order{scroll-margin-top:44px}
 body{
   font-family:Vazirmatn,"Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
   background:var(--bg);
@@ -55,26 +56,35 @@ ul{list-style:none}
 .container{width:100%;max-width:1200px;margin:0 auto;padding:0 16px}
 @media(min-width:640px){.container{padding:0 24px}}
 
-/* ---------- top demo strip ---------- */
+/* ---------- top conversion bar (sticky) ---------- */
 .demo-strip{
+  position:sticky;top:0;z-index:45;
+  height:36px;
   background:var(--ink);
   color:#e9dfce;
   font-size:11.5px;
-  text-align:center;
-  padding:7px 12px;
-  line-height:1.6;
+  line-height:1.5;
 }
-.demo-strip b{color:var(--gold-light);font-weight:700}
+.strip-inner{height:36px;display:flex;align-items:center;justify-content:center;gap:10px}
+.strip-note{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip-note b{color:var(--gold-light);font-weight:700;flex-shrink:0}
+.strip-long{display:none}
+@media(min-width:560px){.strip-long{display:inline}}
+.strip-cta{
+  flex-shrink:0;display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;
+  background:linear-gradient(180deg,#f6c76a,#e0a23c);color:#1f1a14;
+  font-weight:800;font-size:11px;text-decoration:none;white-space:nowrap;
+}
+.strip-cta:hover{filter:brightness(1.05)}
 
 /* ---------- header ---------- */
 .site-header{
-  position:sticky;top:0;z-index:40;
+  position:relative;z-index:40;
   background:rgba(250,246,239,.9);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
-.header-inner{height:60px;display:flex;align-items:center;gap:10px}
+.header-inner{height:56px;display:flex;align-items:center;gap:10px}
+@media(min-width:640px){.header-inner{height:60px}}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
 .brand-logo{
   width:36px;height:36px;border-radius:12px;flex-shrink:0;
@@ -85,7 +95,8 @@ ul{list-style:none}
 }
 .brand-logo svg{width:21px;height:21px}
 .brand-text{display:flex;flex-direction:column;line-height:1.35;min-width:0}
-.brand-name{font-weight:800;font-size:15px;white-space:nowrap}
+.brand-name{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+@media(min-width:640px){.brand-name{max-width:260px}}
 .brand-sub{font-size:10.5px;color:var(--muted);white-space:nowrap}
 .demo-badge{
   display:inline-flex;align-items:center;gap:4px;
@@ -112,7 +123,7 @@ ul{list-style:none}
 @media(max-width:420px){.brand-sub{display:none}.h-btn{padding:0 9px}}
 
 /* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;padding:26px 0 20px;
+.hero{position:relative;overflow:hidden;padding:14px 0 12px;
   background:linear-gradient(180deg,#fbf2e0 0%,#faf6ef 100%);}
 .hero::before{content:"";position:absolute;width:460px;height:460px;border-radius:50%;
   background:radial-gradient(circle,rgba(246,199,106,.42),rgba(246,199,106,0) 66%);
@@ -128,18 +139,16 @@ ul{list-style:none}
   padding:5px 12px;border-radius:999px;margin-bottom:12px;
 }
 .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(194,131,46,.18)}
-.hero h1{font-size:clamp(25px,5.2vw,42px);font-weight:800;line-height:1.4;letter-spacing:-.3px}
+.hero h1{font-size:clamp(20px,5vw,34px);font-weight:800;line-height:1.45;letter-spacing:-.3px}
 .hero h1 span{color:var(--gold-2)}
-.hero .lead{margin-top:10px;color:#5f5446;font-size:14px;max-width:620px}
-@media(min-width:640px){.hero .lead{font-size:15.5px}}
 
-.searchbar{position:relative;margin-top:18px;max-width:640px}
+.searchbar{position:relative;margin-top:12px;max-width:640px}
 .searchbar svg{
   position:absolute;top:50%;inset-inline-start:16px;transform:translateY(-50%);
   width:19px;height:19px;color:#9a8d7b;pointer-events:none;
 }
 .searchbar input{
-  width:100%;height:52px;border-radius:16px;
+  width:100%;height:46px;border-radius:15px;
   border:1px solid #e6dccb;background:#fff;
   padding-inline:46px 46px;
   font-size:14px;color:var(--ink);
@@ -166,13 +175,20 @@ ul{list-style:none}
 
 /* ---------- filters ---------- */
 .filters{
-  position:sticky;top:60px;z-index:30;
+  position:sticky;top:36px;z-index:30;
   background:rgba(250,246,239,.93);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
-  padding:10px 0;
-  margin-bottom:16px;
+  padding:9px 0;
+  margin-bottom:12px;
 }
+.pills-wrap{position:relative}
+.pills-wrap::after{
+  content:"";position:absolute;top:0;bottom:0;left:0;width:38px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(250,246,239,.98) 15%,rgba(250,246,239,0));
+  opacity:1;transition:opacity .2s;
+}
+.pills-wrap.at-end::after,.pills-wrap.no-overflow::after{opacity:0}
 .pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .pills::-webkit-scrollbar{display:none}
 .pill{
@@ -352,6 +368,7 @@ ul{list-style:none}
 }
 .input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(194,131,46,.15);background:#fff}
 .input.invalid{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+.input.ltr{direction:ltr;text-align:right}
 .field-error{margin-top:5px;font-size:11px;color:#b03325;font-weight:600}
 .row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
 .discount-chips{display:flex;gap:5px;margin-top:6px}
@@ -400,8 +417,8 @@ ul{list-style:none}
 /* desktop: quote panel becomes a sticky sidebar */
 @media(min-width:1024px){
   .quote-panel{
-    position:sticky;inset:auto;top:132px;
-    max-height:calc(100dvh - 148px);overflow-y:auto;overscroll-behavior:contain;
+    position:sticky;inset:auto;top:108px;
+    max-height:calc(100dvh - 124px);overflow-y:auto;overscroll-behavior:contain;
     border-radius:20px;border:1px solid var(--line);
     padding:18px;transform:none;transition:none;
     box-shadow:var(--shadow-md);
@@ -435,15 +452,17 @@ ul{list-style:none}
 .cta-card{
   background:linear-gradient(135deg,#241d15 0%,#33281a 60%,#3e2f1c 100%);
   color:#f4ecdf;border-radius:26px;padding:24px 18px;
-  display:grid;gap:22px;position:relative;overflow:hidden;
+  display:block;position:relative;overflow:hidden;
 }
+@media(min-width:640px){.cta-card{padding:30px 28px}}
+@media(min-width:860px){.cta-card{padding:34px 36px}}
 .cta-card::before{
   content:"";position:absolute;width:340px;height:340px;border-radius:50%;
   background:radial-gradient(circle,rgba(246,199,106,.28),rgba(246,199,106,0) 65%);
   top:-160px;inset-inline-start:-90px;
 }
 @media(min-width:860px){
-  .cta-card{grid-template-columns:minmax(0,1fr) 240px;align-items:center;padding:34px 36px}
+  .cta-text{max-width:760px}
 }
 .cta-text{position:relative;z-index:1}
 .cta-eyebrow{font-size:11.5px;font-weight:700;color:var(--gold-light);letter-spacing:.2px}
@@ -456,8 +475,36 @@ ul{list-style:none}
 .cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .cta-actions .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.18)}
 .cta-actions .btn.ghost:hover{background:rgba(255,255,255,.14)}
+.cta-anchor{
+  position:relative;z-index:1;margin-top:16px;padding:10px 13px;border-radius:12px;
+  background:rgba(255,255,255,.05);border:1px dashed rgba(246,199,106,.4);
+  font-size:11.5px;color:#e3d5be;line-height:1.8;
+}
+.cta-anchor b{color:var(--gold-light);font-weight:700}
+.pricing-grid{position:relative;z-index:1;display:grid;gap:12px;margin-top:14px}
+@media(min-width:860px){.pricing-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}}
+.tier{
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);
+  border-radius:18px;padding:16px 14px;display:flex;flex-direction:column;gap:0;
+}
+.tier.featured{
+  background:linear-gradient(180deg,rgba(246,199,106,.2),rgba(246,199,106,.05));
+  border-color:rgba(246,199,106,.6);box-shadow:0 18px 40px -26px rgba(0,0,0,.7);
+}
+.tier-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tier-name{font-size:14.5px;font-weight:800;color:#fff}
+.tier-tag{font-size:10px;font-weight:800;color:#1f1a14;background:linear-gradient(180deg,#f6c76a,#e0a23c);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.tier-price{margin-top:8px;font-size:21px;font-weight:800;color:var(--gold-light);line-height:1.4}
+.tier-price small{font-size:11px;font-weight:600;color:#d8c9ae;margin-inline-start:3px}
+.tier-lead{font-size:11px;color:#c6b79f;line-height:1.8;margin-top:2px}
+.tier ul{display:grid;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.14)}
+.tier li{display:flex;align-items:flex-start;gap:6px;font-size:11.5px;color:#e8ddcc;line-height:1.75}
+.tier li svg{width:13px;height:13px;color:var(--gold-light);flex-shrink:0;margin-top:4px}
+.cta-bottom{position:relative;z-index:1;display:grid;gap:18px;margin-top:18px}
+@media(min-width:860px){.cta-bottom{grid-template-columns:minmax(0,1fr) 240px;align-items:center}}
 .cta-mail{margin-top:14px;font-size:11.5px;color:#b9ab95}
 .cta-mail a{color:var(--gold-light);font-weight:600;text-decoration:none;border-bottom:1px dashed rgba(246,199,106,.5)}
+.footer-phone{margin-inline-start:6px;direction:ltr;unicode-bidi:embed;font-weight:600;color:var(--ink-2)}
 .cta-qr{
   position:relative;z-index:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
   border-radius:20px;padding:16px;text-align:center;justify-self:center;width:100%;max-width:240px;
@@ -521,23 +568,26 @@ body.modal-open,body.drawer-open{overflow:hidden}
 }
 @media(min-width:640px){.invoice-sheet{padding:30px 32px}}
 .inv-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.inv-brand{display:flex;align-items:center;gap:10px}
-.inv-brand .brand-logo{width:42px;height:42px;border-radius:13px}
-.inv-brand strong{display:block;font-size:15px;font-weight:800;line-height:1.5}
-.inv-brand span{display:block;font-size:10.5px;color:#8a7c6a}
+.inv-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.inv-brand .brand-logo{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;overflow:hidden}
+.inv-brand .brand-logo svg{width:24px;height:24px;display:block}
+.inv-brand strong{display:block;font-size:15px;font-weight:800;line-height:1.5;word-break:break-word}
+.inv-brand .inv-shop-sub{display:block;font-size:10.5px;color:#8a7c6a}
+.inv-brand .inv-shop-phone{margin-inline-start:5px;direction:ltr;unicode-bidi:embed}
 .inv-title{text-align:end}
 .inv-title h2{font-size:20px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
 .inv-title span{display:block;font-size:9.5px;letter-spacing:2.5px;color:#a89a86;font-weight:600;margin-top:2px}
 .inv-meta{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;
   background:#faf6ee;border:1px solid #efe6d6;border-radius:12px;
   padding:10px 12px;margin-top:16px;
 }
 .inv-meta-item span{display:block;font-size:9.5px;color:#8a7c6a;font-weight:600}
 .inv-meta-item b{display:block;font-size:12px;font-weight:700;margin-top:1px;word-break:break-word}
+.inv-meta-item b[dir="ltr"]{text-align:right}
 @media(max-width:480px){
   .inv-meta{grid-template-columns:1fr 1fr}
-  .inv-meta-item.inv-customer{grid-column:1/-1}
+  .inv-meta-item.inv-customer,.inv-meta-item.inv-phone{grid-column:1/-1}
 }
 .inv-table-wrap{margin-top:14px;overflow-x:auto}
 .inv-table{width:100%;border-collapse:collapse;font-size:11.5px}
@@ -549,6 +599,7 @@ body.modal-open,body.drawer-open{overflow:hidden}
 .inv-table th.c-row,.inv-table td.c-row{text-align:center;white-space:nowrap}
 .inv-table td.c-num{text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
 .inv-table th.c-num{text-align:left}
+.inv-table th.col-row{width:34px}.inv-table th.col-qty{width:52px}.inv-table th.col-unit{width:110px}.inv-table th.col-line{width:120px}
 .inv-table tbody tr:nth-child(even){background:#fcfaf5}
 .inv-table .inv-item-name{font-weight:600}
 .inv-table .inv-item-cat{display:block;font-size:9.5px;color:#a39684;font-weight:400}
@@ -579,17 +630,38 @@ body.modal-open,body.drawer-open{overflow:hidden}
   border-top:1px dashed #e6dccb;padding-top:9px;
 }
 @media screen and (max-width:560px){
-  .invoice-sheet{padding:16px 14px}
-  .inv-table{font-size:10.5px}
-  .inv-table th{font-size:9.5px;padding:7px 5px}
-  .inv-table td{padding:8px 5px}
-  .inv-table .col-unit{display:none}
+  .modal-card.invoice-card{padding:8px;border-radius:18px}
+  .invoice-sheet{padding:15px 11px}
+  .inv-table{table-layout:fixed;width:100%;font-size:9.6px}
+  .inv-table th{font-size:8.6px;padding:6px 3px;white-space:normal;line-height:1.35}
+  .inv-table td{padding:7px 3px;line-height:1.5;font-size:9.6px}
+  .inv-table th.col-row{width:22px}.inv-table th.col-qty{width:27px}.inv-table th.col-unit{width:70px}.inv-table th.col-line{width:78px}
   .inv-table .inv-item-cat{display:none}
   .inv-title h2{font-size:17px}
   .inv-brand strong{font-size:13.5px}
   .inv-summary-inner{max-width:none}
   .inv-meta{padding:9px 10px}
 }
+
+/* invoice toolbar */
+.inv-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%}
+.inv-toolbar .btn{width:100%;height:38px;padding:0 8px;font-size:11.5px;border-radius:11px;gap:5px}
+.inv-toolbar .btn svg{width:15px;height:15px}
+#share-btn{order:1}#png-btn{order:2}#print-btn{order:3}#invoice-back{order:4}
+@media(min-width:561px){
+  .inv-toolbar{display:flex;justify-content:flex-end;gap:8px}
+  .inv-toolbar .btn{width:auto;padding:0 14px;font-size:12.5px}
+  #invoice-back{order:0;margin-inline-end:auto}
+}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:95;
+  background:var(--ink);color:#f6efe4;font-size:12.5px;font-weight:600;
+  padding:10px 16px;border-radius:12px;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- animations ---------- */
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -627,20 +699,24 @@ body.modal-open,body.drawer-open{overflow:hidden}
 <body id="top">
 
 <div id="app">
-  <div class="demo-strip">این صفحه یک <b>نسخهٔ نمایشی</b> است — نام فروشگاه، محصولات و قیمت‌ها نمونه‌اند.</div>
+  <div class="demo-strip">
+    <div class="container strip-inner">
+      <span class="strip-note"><b>نسخهٔ دمو</b><span class="strip-long">— نمونهٔ فروشگاه روشنایی آرام، با نام فروشگاه شما هم ساخته می‌شود</span></span>
+      <a class="strip-cta" href="#order">پیش‌نمایش فروشگاه شما</a>
+    </div>
+  </div>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="روشنایی آرام — بالای صفحه">
+      <a class="brand" href="#top" id="brand-link" aria-label="روشنایی آرام — بالای صفحه">
         <span class="brand-logo" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3"/><path d="M5.5 11a6.5 6.5 0 0 1 13 0h-13Z"/><path d="M9.6 14.8a2.4 2.4 0 0 0 4.8 0"/><path d="M12 17.2V20"/></svg>
         </span>
         <span class="brand-text">
-          <span class="brand-name">روشنایی آرام</span>
+          <span class="brand-name" id="brand-name">روشنایی آرام</span>
           <span class="brand-sub">کاتالوگ آنلاین روشنایی و لوستر</span>
         </span>
       </a>
-      <span class="demo-badge">نسخهٔ دمو</span>
       <div class="header-actions">
         <button class="h-btn" id="header-qr" type="button" aria-label="نمایش QR کاتالوگ">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14h1v1h-1zM14 20h1v1h-1zM19.5 19.5h1.5V21h-1.5z"/></svg>
@@ -657,28 +733,21 @@ body.modal-open,body.drawer-open{overflow:hidden}
   <main>
     <section class="hero">
       <div class="container hero-inner">
-        <span class="eyebrow"><span class="dot"></span>کاتالوگ آنلاین QR — نمونهٔ زنده</span>
-        <h1>کاتالوگ روشنایی و لوستر، <span>در جیب مشتری شما</span></h1>
-        <p class="lead">مشتری با یک اسکن QR محصولات را می‌بیند، جستجو و فیلتر می‌کند و همان‌جا پیش‌فاکتور می‌گیرد. این نسخهٔ نمایشی فروشگاه «روشنایی آرام» است.</p>
+        <h1>کاتالوگ QR، <span>در جیب مشتری شما</span></h1>
 
         <div class="searchbar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" id="search" placeholder="جستجوی محصول… مثلاً لوستر، رومیزی، اسپات" aria-label="جستجوی محصول" autocomplete="off" inputmode="search">
+          <input type="search" id="search" placeholder="جستجوی لوستر، رومیزی..." aria-label="جستجوی محصول" autocomplete="off" inputmode="search">
           <button class="search-clear" id="search-clear" type="button" aria-label="پاک کردن جستجو" hidden>×</button>
-        </div>
-
-        <div class="hero-stats">
-          <span class="status-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>۸ محصول نمونه</span>
-          <span class="status-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>پیش‌فاکتور آنلاین + خروجی PDF</span>
-          <span class="status-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>QR اختصاصی</span>
-          <span class="status-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>موبایل‌پسند</span>
         </div>
       </div>
     </section>
 
     <div class="filters">
       <div class="container">
-        <div class="pills" id="pills" role="tablist" aria-label="دسته‌بندی محصولات"></div>
+        <div class="pills-wrap" id="pills-wrap">
+          <div class="pills" id="pills" role="tablist" aria-label="دسته‌بندی محصولات"></div>
+        </div>
       </div>
     </div>
 
@@ -724,8 +793,17 @@ body.modal-open,body.drawer-open{overflow:hidden}
             <p class="field-error" id="name-error" hidden>نام مشتری را وارد کنید.</p>
           </div>
           <div class="field">
+            <label for="customer-phone">شماره موبایل مشتری <span style="font-weight:500;color:var(--muted)">(اختیاری)</span></label>
+            <input class="input ltr" type="tel" id="customer-phone" placeholder="۰۹۱۵۱۲۳۴۵۶۷" autocomplete="tel" inputmode="tel" maxlength="20" dir="ltr">
+          </div>
+          <label class="switch-row" for="seller-toggle">
+            <input class="switch-input" type="checkbox" id="seller-toggle">
+            <span class="switch-ui" aria-hidden="true"></span>
+            <span class="switch-label">حالت فروشنده (اعمال تخفیف)</span>
+          </label>
+          <div class="field" id="discount-field" hidden>
             <label for="discount">تخفیف (٪)</label>
-            <input class="input" type="number" id="discount" value="0" min="0" max="90" step="1" inputmode="numeric">
+            <input class="input" type="text" id="discount" value="۰" inputmode="numeric" autocomplete="off" maxlength="3" style="font-variant-numeric:tabular-nums">
             <div class="discount-chips" aria-label="تخفیف سریع">
               <button type="button" data-discount="0">۰٪</button>
               <button type="button" data-discount="5">۵٪</button>
@@ -750,33 +828,80 @@ body.modal-open,body.drawer-open{overflow:hidden}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
           ساخت پیش‌فاکتور
         </button>
-        <p class="quote-note">پس از ساخت، می‌توانید پیش‌فاکتور را ببینید، چاپ کنید یا به‌صورت PDF ذخیره کنید.</p>
+        <p class="quote-note">پس از ساخت، می‌توانید پیش‌فاکتور را ببینید، متنش را کپی کنید، عکس بگیرید، چاپ کنید یا PDF ذخیره کنید.</p>
       </aside>
     </div>
 
-    <section class="container cta-wrap" id="order" aria-label="سفارش نسخهٔ اختصاصی">
+    <section class="container cta-wrap" id="order" aria-label="درخواست پیش‌نمایش فروشگاه">
       <div class="cta-card">
         <div class="cta-text">
           <span class="cta-eyebrow">کاتالوگ QR اختصاصی فروشگاه شما</span>
-          <h2>همین کاتالوگ را با اسم، لوگو و محصولات فروشگاه خودتان می‌خواهید؟</h2>
-          <p>لینک اختصاصی + QR آمادهٔ چاپ، تا ۱۵ محصول، جستجو و دسته‌بندی، پیش‌فاکتور آنلاین و خروجی PDF؛ تحویل ۲۴ تا ۴۸ ساعته. پلن پایه از ۲٬۴۹۰٬۰۰۰ تومان و پلن فروش (تا ۴۰ محصول) ۳٬۹۰۰٬۰۰۰ تومان.</p>
+          <h2>مشتری با اسکن QR روی ویترین، قیمت‌ها را می‌بیند و پیش‌فاکتور رسمی با نام و شمارهٔ فروشگاه شما را در واتساپ می‌برد</h2>
+          <p>یک‌بار پرداخت، بدون هزینهٔ سایت و اشتراک ماهانه، تحویل ۴۸ ساعته در مشهد. قیمت‌ها را خودتان در ۲ دقیقه با گوشی عوض می‌کنید.</p>
           <ul class="cta-list">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>پیش‌نمایش زنده قبل از تسویه نهایی</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>یک دور ویرایش رایگان + ۷ روز پشتیبانی</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>مالکیت فایل‌ها و راهنمای ویرایش تحویل خودتان</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>ارزان‌تر از یک نوبت چاپ کاتالوگ که با اولین تغییر قیمت باطل می‌شود</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>تغییر قیمت‌ها در ۲ دقیقه، بدون نیاز به برنامه‌نویس (اتصال به گوگل‌شیت)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>پیش‌نمایش اختصاصی با نام و شمارهٔ فروشگاه شما، قبل از پرداخت</li>
           </ul>
-          <div class="cta-actions">
-            <a class="btn gold" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%20%DA%A9%D8%A7%D8%AA%D8%A7%D9%84%D9%88%DA%AF%20QR%20%D8%A7%D8%AE%D8%AA%D8%B5%D8%A7%D8%B5%DB%8C%20%D9%81%D8%B1%D9%88%D8%B4%DA%AF%D8%A7%D9%87&body=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%0A%DB%8C%DA%A9%20%DA%A9%D8%A7%D8%AA%D8%A7%D9%84%D9%88%DA%AF%20QR%20%D8%A7%D8%AE%D8%AA%D8%B5%D8%A7%D8%B5%DB%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%81%D8%B1%D9%88%D8%B4%DA%AF%D8%A7%D9%87%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85.%0A%D9%86%D8%A7%D9%85%20%D9%81%D8%B1%D9%88%D8%B4%DA%AF%D8%A7%D9%87%3A%20%0A%D8%AF%D8%B3%D8%AA%D9%87%D9%94%20%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%3A%20%0A%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF%20%D8%AA%D9%82%D8%B1%DB%8C%D8%A8%DB%8C%20%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%3A%20%0A" id="cta-mail-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-              سفارش نسخهٔ اختصاصی فروشگاه شما
-            </a>
-            <a class="btn ghost" href="https://aliramezan1.github.io/excel-templates-fa/" target="_blank" rel="noopener">پلن‌ها و قیمت‌ها</a>
-          </div>
-          <p class="cta-mail">ایمیل سفارش: <a href="mailto:ehsaneramaroon@gmail.com" dir="ltr">ehsaneramaroon@gmail.com</a></p>
+          <div class="cta-anchor"><b>مقایسهٔ هزینه:</b> طراحی سایت اختصاصی ۱۵ تا ۲۵ میلیون تومان + تمدید سالانه — این کاتالوگ یک‌بار پرداخت است، بدون اشتراک ماهانه.</div>
         </div>
-        <div class="cta-qr">
-          <img src="assets/qr-code.png" alt="QR کد نسخهٔ زندهٔ کاتالوگ" width="190" height="190">
-          <p>این کاتالوگ را با دوربین گوشی اسکن کنید</p>
+
+        <div class="pricing-grid">
+          <article class="tier">
+            <div class="tier-head"><span class="tier-name">شروع سریع</span></div>
+            <div class="tier-price">۲٬۴۹۰٬۰۰۰ <small>تومان</small></div>
+            <p class="tier-lead">برای شروع سریع با کاتالوگ پایه</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>تا ۳۰ کالا</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>۲ نوبت آپدیت رایگان در ماه اول (سپس تعرفه‌ای)</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>لینک آمادهٔ کوتاه (بدون دامنهٔ اختصاصی)</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>پیش‌فاکتور: PDF + ارسال متن در واتساپ</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>تحویل ۴۸ ساعته + فایل آمادهٔ چاپ QR</li>
+            </ul>
+          </article>
+
+          <article class="tier featured">
+            <div class="tier-head"><span class="tier-name">حرفه‌ای و بی‌دردسر</span><span class="tier-tag">پیشنهاد ما</span></div>
+            <div class="tier-price">۳٬۹۰۰٬۰۰۰ <small>تومان</small></div>
+            <p class="tier-lead">آپدیت قیمت با گوشی + دامنهٔ اختصاصی + عکس فاکتور</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>تا ۱۲۰ کالا</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>اتصال به گوگل‌شیت (آپدیت آنی قیمت توسط خودتان با گوشی)</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>دامنهٔ اختصاصی .ir یک‌ساله به نام فروشگاه</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>PDF + خروجی عکس (PNG) + مهر و امضای دیجیتال + قفل تخفیف فروشنده</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>تحویل ۷۲ ساعته + فایل QR برای ویترین، کارت و استند</li>
+            </ul>
+          </article>
+
+          <article class="tier">
+            <div class="tier-head"><span class="tier-name">نمایشگاهی VIP</span></div>
+            <div class="tier-price">۶٬۹۰۰٬۰۰۰ <small>تومان</small></div>
+            <p class="tier-lead">برای نمایشگاه‌داران و فروشگاه‌های بزرگ</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>کالا نامحدود</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>اتصال به گوگل‌شیت + ۳ ماه پشتیبانی کامل</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>دامنهٔ .ir + لینک کوتاه اختصاصی</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>همهٔ امکانات + چند نرخ (نقدی / اقساطی)</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>تحویل در محل مشهد + ۲ عدد استند پلکسی QR + بهینه‌سازی عکس کالاها</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="cta-bottom">
+          <div>
+            <div class="cta-actions">
+              <a class="btn gold" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D9%BE%DB%8C%D8%B4%E2%80%8C%D9%86%D9%85%D8%A7%DB%8C%D8%B4%20%DA%A9%D8%A7%D8%AA%D8%A7%D9%84%D9%88%DA%AF%20QR&body=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%0A%DB%8C%DA%A9%20%DA%A9%D8%A7%D8%AA%D8%A7%D9%84%D9%88%DA%AF%20QR%20%D8%A7%D8%AE%D8%AA%D8%B5%D8%A7%D8%B5%DB%8C%20%D8%A8%D8%A7%20%D9%86%D8%A7%D9%85%20%D9%81%D8%B1%D9%88%D8%B4%DA%AF%D8%A7%D9%87%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85.%0A%D9%86%D8%A7%D9%85%20%D9%81%D8%B1%D9%88%D8%B4%DA%AF%D8%A7%D9%87%3A%20%0A%D8%AF%D8%B3%D8%AA%D9%87%E2%80%8C%D8%A8%D9%86%D8%AF%DB%8C%20%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%3A%20%0A%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF%20%D8%AA%D9%82%D8%B1%DB%8C%D8%A8%DB%8C%20%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%3A%20%0A" id="cta-mail-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+                درخواست پیش‌نمایش فروشگاه شما
+              </a>
+              <a class="btn ghost" href="https://aliramezan1.github.io/excel-templates-fa/" target="_blank" rel="noopener">پلن‌ها و قیمت‌ها</a>
+            </div>
+            <p class="cta-mail">ایمیل درخواست: <a href="mailto:ehsaneramaroon@gmail.com" dir="ltr">ehsaneramaroon@gmail.com</a> · تست حضوری در مشهد هماهنگ می‌شود</p>
+          </div>
+          <div class="cta-qr">
+            <img src="assets/qr-code.png" alt="QR کد نسخهٔ زندهٔ کاتالوگ" width="190" height="190">
+            <p>این کاتالوگ را با دوربین گوشی اسکن کنید</p>
+          </div>
         </div>
       </div>
     </section>
@@ -787,11 +912,11 @@ body.modal-open,body.drawer-open{overflow:hidden}
           <span class="brand-logo" style="width:28px;height:28px;border-radius:9px" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M12 2v3"/><path d="M5.5 11a6.5 6.5 0 0 1 13 0h-13Z"/><path d="M9.6 14.8a2.4 2.4 0 0 0 4.8 0"/><path d="M12 17.2V20"/></svg>
           </span>
-          روشنایی آرام — نسخهٔ نمایشی کاتالوگ QR
+          <span id="footer-brand-text">روشنایی آرام — کاتالوگ آنلاین QR</span>
         </div>
         <div class="footer-links">
           <a href="#top">بازگشت به بالا</a>
-          <a href="#order">سفارش نسخهٔ اختصاصی</a>
+          <a href="#order">درخواست پیش‌نمایش فروشگاه</a>
           <a href="https://aliramezan1.github.io/excel-templates-fa/" target="_blank" rel="noopener">صفحهٔ اصلی خدمات</a>
         </div>
       </div>
@@ -814,15 +939,14 @@ body.modal-open,body.drawer-open{overflow:hidden}
   <div class="modal-backdrop" data-close></div>
   <div class="modal-card qr-modal-card" role="dialog" aria-modal="true" aria-labelledby="qr-title">
     <button class="modal-x" type="button" data-close aria-label="بستن">×</button>
-    <span class="demo-badge">نسخهٔ دمو</span>
     <h3 id="qr-title">کاتالوگ را با یک اسکن ببینید</h3>
     <p class="qr-lead">این QR به نسخهٔ زندهٔ همین کاتالوگ اشاره می‌کند؛ می‌توانید آن را برای مشتری‌ها چاپ کنید.</p>
     <div class="qr-box"><img src="assets/qr-code.png" alt="QR کد نسخهٔ زندهٔ کاتالوگ" width="214" height="214"></div>
     <div class="qr-url" dir="ltr">https://aliramezan1.github.io/excel-templates-fa/qr-catalog/</div>
     <div class="qr-actions">
-      <a class="btn gold block" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%20%DA%A9%D8%A7%D8%AA%D8%A7%D9%84%D9%88%DA%AF%20QR%20%D8%A7%D8%AE%D8%AA%D8%B5%D8%A7%D8%B5%DB%8C%20%D9%81%D8%B1%D9%88%D8%B4%DA%AF%D8%A7%D9%87" data-autofocus>
+      <a class="btn gold block" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D9%BE%DB%8C%D8%B4%E2%80%8C%D9%86%D9%85%D8%A7%DB%8C%D8%B4%20%DA%A9%D8%A7%D8%AA%D8%A7%D9%84%D9%88%DA%AF%20QR" data-autofocus>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-        سفارش نسخهٔ اختصاصی فروشگاه شما
+        درخواست پیش‌نمایش فروشگاه شما
       </a>
       <a class="btn ghost block" href="assets/qr-code.png" download="qr-code-roshanayi-aram-demo.png">دانلود تصویر QR</a>
     </div>
@@ -835,22 +959,32 @@ body.modal-open,body.drawer-open{overflow:hidden}
   <div class="modal-backdrop" data-close></div>
   <div class="modal-card invoice-card" role="dialog" aria-modal="true" aria-labelledby="inv-title">
     <div class="modal-bar no-print">
-      <button class="btn ghost sm" id="invoice-back" type="button">بازگشت و ویرایش</button>
-      <button class="btn gold sm" id="print-btn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
-        چاپ / ذخیره PDF
-      </button>
+      <div class="inv-toolbar">
+        <button class="btn gold sm" id="share-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          کپی متن پیش‌فاکتور
+        </button>
+        <button class="btn dark sm" id="png-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 15-5-5L5 20"/></svg>
+          ذخیرهٔ عکس (PNG)
+        </button>
+        <button class="btn ghost sm" id="print-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+          چاپ / PDF
+        </button>
+        <button class="btn ghost sm" id="invoice-back" type="button">بازگشت و ویرایش</button>
+      </div>
     </div>
 
     <article class="invoice-sheet" id="invoice-sheet">
       <header class="inv-head">
         <div class="inv-brand">
           <span class="brand-logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px"><path d="M12 2v3"/><path d="M5.5 11a6.5 6.5 0 0 1 13 0h-13Z"/><path d="M9.6 14.8a2.4 2.4 0 0 0 4.8 0"/><path d="M12 17.2V20"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3"/><path d="M5.5 11a6.5 6.5 0 0 1 13 0h-13Z"/><path d="M9.6 14.8a2.4 2.4 0 0 0 4.8 0"/><path d="M12 17.2V20"/></svg>
           </span>
           <div>
-            <strong>فروشگاه روشنایی آرام</strong>
-            <span>روشنایی و لوستر — مشهد · نسخهٔ دمو</span>
+            <strong id="inv-shop-name">فروشگاه روشنایی آرام</strong>
+            <span class="inv-shop-sub"><span id="inv-shop-sub">روشنایی و لوستر — مشهد</span><span class="inv-shop-phone" id="inv-shop-phone-wrap" hidden> · تلفن: <span id="inv-shop-phone" dir="ltr"></span></span></span>
           </div>
         </div>
         <div class="inv-title">
@@ -863,17 +997,18 @@ body.modal-open,body.drawer-open{overflow:hidden}
         <div class="inv-meta-item"><span>شمارهٔ پیش‌فاکتور</span><b id="inv-no">—</b></div>
         <div class="inv-meta-item"><span>تاریخ صدور</span><b id="inv-date">—</b></div>
         <div class="inv-meta-item inv-customer"><span>مشتری گرامی</span><b id="inv-customer">—</b></div>
+        <div class="inv-meta-item inv-phone" id="inv-phone-item" hidden><span>شماره موبایل مشتری</span><b id="inv-phone" dir="ltr">—</b></div>
       </div>
 
       <div class="inv-table-wrap">
         <table class="inv-table">
           <thead>
             <tr>
-              <th class="c-row" style="width:34px">ردیف</th>
+              <th class="c-row col-row">ردیف</th>
               <th>شرح کالا</th>
-              <th class="c-row" style="width:52px">تعداد</th>
-              <th class="c-num col-unit" style="width:110px">قیمت واحد (تومان)</th>
-              <th class="c-num" style="width:120px">جمع (تومان)</th>
+              <th class="c-row col-qty">تعداد</th>
+              <th class="c-num col-unit">فی واحد (تومان)</th>
+              <th class="c-num col-line">جمع (تومان)</th>
             </tr>
           </thead>
           <tbody id="inv-rows"></tbody>
@@ -901,7 +1036,7 @@ body.modal-open,body.drawer-open{overflow:hidden}
         <div class="inv-sign"><span>مهر و امضای فروشگاه</span></div>
       </div>
 
-      <p class="inv-demo">این پیش‌فاکتور در نسخهٔ نمایشی کاتالوگ QR ساخته شده و فاقد اعتبار رسمی است.</p>
+      <p class="inv-demo">این پیش‌فاکتور نمونه است و فاقد اعتبار رسمی است.</p>
     </article>
   </div>
 </div>
@@ -910,6 +1045,12 @@ body.modal-open,body.drawer-open{overflow:hidden}
   <div style="padding:20px;text-align:center">برای استفاده از کاتالوگ تعاملی و ساخت پیش‌فاکتور، جاوااسکریپت مرورگر را فعال کنید.</div>
 </noscript>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*! html-to-image v1.11.13 (MIT) — bundled inline for offline PNG export */
+!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t="undefined"!=typeof globalThis?globalThis:t||self).htmlToImage={})}(this,(function(t){"use strict";function e(t,e,n,r){return new(n||(n=Promise))((function(i,o){function u(t){try{a(r.next(t))}catch(t){o(t)}}function c(t){try{a(r.throw(t))}catch(t){o(t)}}function a(t){var e;t.done?i(t.value):(e=t.value,e instanceof n?e:new n((function(t){t(e)}))).then(u,c)}a((r=r.apply(t,e||[])).next())}))}function n(t,e){var n,r,i,o,u={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]};return o={next:c(0),throw:c(1),return:c(2)},"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function c(c){return function(a){return function(c){if(n)throw new TypeError("Generator is already executing.");for(;o&&(o=0,c[0]&&(u=0)),u;)try{if(n=1,r&&(i=2&c[0]?r.return:c[0]?r.throw||((i=r.return)&&i.call(r),0):r.next)&&!(i=i.call(r,c[1])).done)return i;switch(r=0,i&&(c=[2&c[0],i.value]),c[0]){case 0:case 1:i=c;break;case 4:return u.label++,{value:c[1],done:!1};case 5:u.label++,r=c[1],c=[0];continue;case 7:c=u.ops.pop(),u.trys.pop();continue;default:if(!(i=u.trys,(i=i.length>0&&i[i.length-1])||6!==c[0]&&2!==c[0])){u=0;continue}if(3===c[0]&&(!i||c[1]>i[0]&&c[1]<i[3])){u.label=c[1];break}if(6===c[0]&&u.label<i[1]){u.label=i[1],i=c;break}if(i&&u.label<i[2]){u.label=i[2],u.ops.push(c);break}i[2]&&u.ops.pop(),u.trys.pop();continue}c=e.call(t,u)}catch(t){c=[6,t],r=0}finally{n=i=0}if(5&c[0])throw c[1];return{value:c[0]?c[1]:void 0,done:!0}}([c,a])}}}var r,i=(r=0,function(){return r+=1,"u".concat("0000".concat((Math.random()*Math.pow(36,4)<<0).toString(36)).slice(-4)).concat(r)});function o(t){for(var e=[],n=0,r=t.length;n<r;n++)e.push(t[n]);return e}var u=null;function c(t){return void 0===t&&(t={}),u||(u=t.includeStyleProperties?t.includeStyleProperties:o(window.getComputedStyle(document.documentElement)))}function a(t,e){var n=(t.ownerDocument.defaultView||window).getComputedStyle(t).getPropertyValue(e);return n?parseFloat(n.replace("px","")):0}function s(t,e){void 0===e&&(e={});var n,r,i,o=e.width||(r=a(n=t,"border-left-width"),i=a(n,"border-right-width"),n.clientWidth+r+i),u=e.height||function(t){var e=a(t,"border-top-width"),n=a(t,"border-bottom-width");return t.clientHeight+e+n}(t);return{width:o,height:u}}var l=16384;function f(t,e){return void 0===e&&(e={}),t.toBlob?new Promise((function(n){t.toBlob(n,e.type?e.type:"image/png",e.quality?e.quality:1)})):new Promise((function(n){for(var r=window.atob(t.toDataURL(e.type?e.type:void 0,e.quality?e.quality:void 0).split(",")[1]),i=r.length,o=new Uint8Array(i),u=0;u<i;u+=1)o[u]=r.charCodeAt(u);n(new Blob([o],{type:e.type?e.type:"image/png"}))}))}function h(t){return new Promise((function(e,n){var r=new Image;r.onload=function(){r.decode().then((function(){requestAnimationFrame((function(){return e(r)}))}))},r.onerror=n,r.crossOrigin="anonymous",r.decoding="async",r.src=t}))}function d(t){return e(this,void 0,void 0,(function(){return n(this,(function(e){return[2,Promise.resolve().then((function(){return(new XMLSerializer).serializeToString(t)})).then(encodeURIComponent).then((function(t){return"data:image/svg+xml;charset=utf-8,".concat(t)}))]}))}))}function v(t,r,i){return e(this,void 0,void 0,(function(){var e,o,u;return n(this,(function(n){return e="http://www.w3.org/2000/svg",o=document.createElementNS(e,"svg"),u=document.createElementNS(e,"foreignObject"),o.setAttribute("width","".concat(r)),o.setAttribute("height","".concat(i)),o.setAttribute("viewBox","0 0 ".concat(r," ").concat(i)),u.setAttribute("width","100%"),u.setAttribute("height","100%"),u.setAttribute("x","0"),u.setAttribute("y","0"),u.setAttribute("externalResourcesRequired","true"),o.appendChild(u),u.appendChild(t),[2,d(o)]}))}))}var p=function(t,e){if(t instanceof e)return!0;var n=Object.getPrototypeOf(t);return null!==n&&(n.constructor.name===e.name||p(n,e))};function g(t,e,n,r){var i=".".concat(t,":").concat(e),o=n.cssText?function(t){var e=t.getPropertyValue("content");return"".concat(t.cssText," content: '").concat(e.replace(/'|"/g,""),"';")}(n):function(t,e){return c(e).map((function(e){var n=t.getPropertyValue(e),r=t.getPropertyPriority(e);return"".concat(e,": ").concat(n).concat(r?" !important":"",";")})).join(" ")}(n,r);return document.createTextNode("".concat(i,"{").concat(o,"}"))}function m(t,e,n,r){var o=window.getComputedStyle(t,n),u=o.getPropertyValue("content");if(""!==u&&"none"!==u){var c=i();try{e.className="".concat(e.className," ").concat(c)}catch(t){return}var a=document.createElement("style");a.appendChild(g(c,n,o,r)),e.appendChild(a)}}var w="application/font-woff",y="image/jpeg",b={woff:w,woff2:w,ttf:"application/font-truetype",eot:"application/vnd.ms-fontobject",png:"image/png",jpg:y,jpeg:y,gif:"image/gif",tiff:"image/tiff",svg:"image/svg+xml",webp:"image/webp"};function S(t){var e=function(t){var e=/\.([^./]*?)$/g.exec(t);return e?e[1]:""}(t).toLowerCase();return b[e]||""}function E(t){return-1!==t.search(/^(data:)/)}function x(t,e){return"data:".concat(e,";base64,").concat(t)}function C(t,r,i){return e(this,void 0,void 0,(function(){var e,o;return n(this,(function(n){switch(n.label){case 0:return[4,fetch(t,r)];case 1:if(404===(e=n.sent()).status)throw new Error('Resource "'.concat(e.url,'" not found'));return[4,e.blob()];case 2:return o=n.sent(),[2,new Promise((function(t,n){var r=new FileReader;r.onerror=n,r.onloadend=function(){try{t(i({res:e,result:r.result}))}catch(t){n(t)}},r.readAsDataURL(o)}))]}}))}))}var P={};function R(t,r,i){return e(this,void 0,void 0,(function(){var e,o,u,c,a;return n(this,(function(n){switch(n.label){case 0:if(e=function(t,e,n){var r=t.replace(/\?.*/,"");return n&&(r=t),/ttf|otf|eot|woff2?/i.test(r)&&(r=r.replace(/.*\//,"")),e?"[".concat(e,"]").concat(r):r}(t,r,i.includeQueryParams),null!=P[e])return[2,P[e]];i.cacheBust&&(t+=(/\?/.test(t)?"&":"?")+(new Date).getTime()),n.label=1;case 1:return n.trys.push([1,3,,4]),[4,C(t,i.fetchRequestInit,(function(t){var e=t.res,n=t.result;return r||(r=e.headers.get("Content-Type")||""),function(t){return t.split(/,/)[1]}(n)}))];case 2:return u=n.sent(),o=x(u,r),[3,4];case 3:return c=n.sent(),o=i.imagePlaceholder||"",a="Failed to fetch resource: ".concat(t),c&&(a="string"==typeof c?c:c.message),a&&console.warn(a),[3,4];case 4:return P[e]=o,[2,o]}}))}))}function T(t){return e(this,void 0,void 0,(function(){var e;return n(this,(function(n){return"data:,"===(e=t.toDataURL())?[2,t.cloneNode(!1)]:[2,h(e)]}))}))}function A(t,r){return e(this,void 0,void 0,(function(){var e,i,o,u;return n(this,(function(n){switch(n.label){case 0:return t.currentSrc?(e=document.createElement("canvas"),i=e.getContext("2d"),e.width=t.clientWidth,e.height=t.clientHeight,null==i||i.drawImage(t,0,0,e.width,e.height),[2,h(e.toDataURL())]):(o=t.poster,u=S(o),[4,R(o,u,r)]);case 1:return[2,h(n.sent())]}}))}))}function k(t,r){var i;return e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return e.trys.push([0,3,,4]),(null===(i=null==t?void 0:t.contentDocument)||void 0===i?void 0:i.body)?[4,I(t.contentDocument.body,r,!0)]:[3,2];case 1:return[2,e.sent()];case 2:return[3,4];case 3:return e.sent(),[3,4];case 4:return[2,t.cloneNode(!1)]}}))}))}var L=function(t){return null!=t.tagName&&"SVG"===t.tagName.toUpperCase()};function N(t,e,n){return p(e,Element)&&(function(t,e,n){var r=e.style;if(r){var i=window.getComputedStyle(t);i.cssText?(r.cssText=i.cssText,r.transformOrigin=i.transformOrigin):c(n).forEach((function(n){var o=i.getPropertyValue(n);if("font-size"===n&&o.endsWith("px")){var u=Math.floor(parseFloat(o.substring(0,o.length-2)))-.1;o="".concat(u,"px")}p(t,HTMLIFrameElement)&&"display"===n&&"inline"===o&&(o="block"),"d"===n&&e.getAttribute("d")&&(o="path(".concat(e.getAttribute("d"),")")),r.setProperty(n,o,i.getPropertyPriority(n))}))}}(t,e,n),function(t,e,n){m(t,e,":before",n),m(t,e,":after",n)}(t,e,n),function(t,e){p(t,HTMLTextAreaElement)&&(e.innerHTML=t.value),p(t,HTMLInputElement)&&e.setAttribute("value",t.value)}(t,e),function(t,e){if(p(t,HTMLSelectElement)){var n=e,r=Array.from(n.children).find((function(e){return t.value===e.getAttribute("value")}));r&&r.setAttribute("selected","")}}(t,e)),e}function I(t,r,i){return e(this,void 0,void 0,(function(){return n(this,(function(u){return i||!r.filter||r.filter(t)?[2,Promise.resolve(t).then((function(t){return function(t,r){return e(this,void 0,void 0,(function(){return n(this,(function(e){return p(t,HTMLCanvasElement)?[2,T(t)]:p(t,HTMLVideoElement)?[2,A(t,r)]:p(t,HTMLIFrameElement)?[2,k(t,r)]:[2,t.cloneNode(L(t))]}))}))}(t,r)})).then((function(i){return function(t,r,i){var u,c;return e(this,void 0,void 0,(function(){var e;return n(this,(function(n){switch(n.label){case 0:return L(r)?[2,r]:(e=[],0===(e=null!=(a=t).tagName&&"SLOT"===a.tagName.toUpperCase()&&t.assignedNodes?o(t.assignedNodes()):p(t,HTMLIFrameElement)&&(null===(u=t.contentDocument)||void 0===u?void 0:u.body)?o(t.contentDocument.body.childNodes):o((null!==(c=t.shadowRoot)&&void 0!==c?c:t).childNodes)).length||p(t,HTMLVideoElement)?[2,r]:[4,e.reduce((function(t,e){return t.then((function(){return I(e,i)})).then((function(t){t&&r.appendChild(t)}))}),Promise.resolve())]);case 1:return n.sent(),[2,r]}var a}))}))}(t,i,r)})).then((function(e){return N(t,e,r)})).then((function(t){return function(t,r){return e(this,void 0,void 0,(function(){var e,i,o,u,c,a,s,l,f,h,d,v,p;return n(this,(function(n){switch(n.label){case 0:if(0===(e=t.querySelectorAll?t.querySelectorAll("use"):[]).length)return[2,t];i={},p=0,n.label=1;case 1:return p<e.length?(o=e[p],(u=o.getAttribute("xlink:href"))?(c=t.querySelector(u),a=document.querySelector(u),c||!a||i[u]?[3,3]:(s=i,l=u,[4,I(a,r,!0)])):[3,3]):[3,4];case 2:s[l]=n.sent(),n.label=3;case 3:return p++,[3,1];case 4:if((f=Object.values(i)).length){for(h="http://www.w3.org/1999/xhtml",(d=document.createElementNS(h,"svg")).setAttribute("xmlns",h),d.style.position="absolute",d.style.width="0",d.style.height="0",d.style.overflow="hidden",d.style.display="none",v=document.createElementNS(h,"defs"),d.appendChild(v),p=0;p<f.length;p++)v.appendChild(f[p]);t.appendChild(d)}return[2,t]}}))}))}(t,r)}))]:[2,null]}))}))}var D=/url\((['"]?)([^'"]+?)\1\)/g,H=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,M=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function F(t,r,i,o,u){return e(this,void 0,void 0,(function(){var e,c,a,s;return n(this,(function(n){switch(n.label){case 0:return n.trys.push([0,5,,6]),e=i?function(t,e){if(t.match(/^[a-z]+:\/\//i))return t;if(t.match(/^\/\//))return window.location.protocol+t;if(t.match(/^[a-z]+:/i))return t;var n=document.implementation.createHTMLDocument(),r=n.createElement("base"),i=n.createElement("a");return n.head.appendChild(r),n.body.appendChild(i),e&&(r.href=e),i.href=t,i.href}(r,i):r,c=S(r),a=void 0,u?[4,u(e)]:[3,2];case 1:return s=n.sent(),a=x(s,c),[3,4];case 2:return[4,R(e,c,o)];case 3:a=n.sent(),n.label=4;case 4:return[2,t.replace((l=r,f=l.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1"),new RegExp("(url\\(['\"]?)(".concat(f,")(['\"]?\\))"),"g")),"$1".concat(a,"$3"))];case 5:return n.sent(),[3,6];case 6:return[2,t]}var l,f}))}))}function V(t){return-1!==t.search(D)}function q(t,r,i){return e(this,void 0,void 0,(function(){var e,o;return n(this,(function(n){return V(t)?(e=function(t,e){var n=e.preferredFontFormat;return n?t.replace(M,(function(t){for(;;){var e=H.exec(t)||[],r=e[0],i=e[2];if(!i)return"";if(i===n)return"src: ".concat(r,";")}})):t}(t,i),o=function(t){var e=[];return t.replace(D,(function(t,n,r){return e.push(r),t})),e.filter((function(t){return!E(t)}))}(e),[2,o.reduce((function(t,e){return t.then((function(t){return F(t,e,r,i)}))}),Promise.resolve(e))]):[2,t]}))}))}function U(t,r,i){var o;return e(this,void 0,void 0,(function(){var e,u;return n(this,(function(n){switch(n.label){case 0:return(e=null===(o=r.style)||void 0===o?void 0:o.getPropertyValue(t))?[4,q(e,null,i)]:[3,2];case 1:return u=n.sent(),r.style.setProperty(t,u,r.style.getPropertyPriority(t)),[2,!0];case 2:return[2,!1]}}))}))}function j(t,r){return e(this,void 0,void 0,(function(){var e,i;return n(this,(function(n){switch(n.label){case 0:return[4,U("background",t,r)];case 1:return n.sent()?[3,3]:[4,U("background-image",t,r)];case 2:n.sent(),n.label=3;case 3:return[4,U("mask",t,r)];case 4:return(i=n.sent())?[3,6]:[4,U("-webkit-mask",t,r)];case 5:i=n.sent(),n.label=6;case 6:return(e=i)?[3,8]:[4,U("mask-image",t,r)];case 7:e=n.sent(),n.label=8;case 8:return e?[3,10]:[4,U("-webkit-mask-image",t,r)];case 9:n.sent(),n.label=10;case 10:return[2]}}))}))}function O(t,r){return e(this,void 0,void 0,(function(){var e,i,o;return n(this,(function(n){switch(n.label){case 0:return(e=p(t,HTMLImageElement))&&!E(t.src)||p(t,SVGImageElement)&&!E(t.href.baseVal)?[4,R(i=e?t.src:t.href.baseVal,S(i),r)]:[2];case 1:return o=n.sent(),[4,new Promise((function(n,i){t.onload=n,t.onerror=r.onImageErrorHandler?function(){for(var t=[],e=0;e<arguments.length;e++)t[e]=arguments[e];try{n(r.onImageErrorHandler.apply(r,t))}catch(t){i(t)}}:i;var u=t;u.decode&&(u.decode=n),"lazy"===u.loading&&(u.loading="eager"),e?(t.srcset="",t.src=o):t.href.baseVal=o}))];case 2:return n.sent(),[2]}}))}))}function B(t,r){return e(this,void 0,void 0,(function(){var e,i;return n(this,(function(n){switch(n.label){case 0:return e=o(t.childNodes),i=e.map((function(t){return z(t,r)})),[4,Promise.all(i).then((function(){return t}))];case 1:return n.sent(),[2]}}))}))}function z(t,r){return e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return p(t,Element)?[4,j(t,r)]:[3,4];case 1:return e.sent(),[4,O(t,r)];case 2:return e.sent(),[4,B(t,r)];case 3:e.sent(),e.label=4;case 4:return[2]}}))}))}var W={};function $(t){return e(this,void 0,void 0,(function(){var e,r;return n(this,(function(n){switch(n.label){case 0:return null!=(e=W[t])?[2,e]:[4,fetch(t)];case 1:return[4,n.sent().text()];case 2:return r=n.sent(),e={url:t,cssText:r},W[t]=e,[2,e]}}))}))}function G(t,r){return e(this,void 0,void 0,(function(){var i,o,u,c,a=this;return n(this,(function(s){return i=t.cssText,o=/url\(["']?([^"')]+)["']?\)/g,u=i.match(/url\([^)]+\)/g)||[],c=u.map((function(u){return e(a,void 0,void 0,(function(){var e;return n(this,(function(n){return(e=u.replace(o,"$1")).startsWith("https://")||(e=new URL(e,t.url).href),[2,C(e,r.fetchRequestInit,(function(t){var e=t.result;return i=i.replace(u,"url(".concat(e,")")),[u,e]}))]}))}))})),[2,Promise.all(c).then((function(){return i}))]}))}))}function _(t){if(null==t)return[];for(var e=[],n=t.replace(/(\/\*[\s\S]*?\*\/)/gi,""),r=new RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){if(null===(u=r.exec(n)))break;e.push(u[0])}n=n.replace(r,"");for(var i=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi,o=new RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){var u;if(null===(u=i.exec(n))){if(null===(u=o.exec(n)))break;i.lastIndex=o.lastIndex}else o.lastIndex=i.lastIndex;e.push(u[0])}return e}function J(t,r){return e(this,void 0,void 0,(function(){var e,i;return n(this,(function(n){return e=[],i=[],t.forEach((function(e){if("cssRules"in e)try{o(e.cssRules||[]).forEach((function(t,n){if(t.type===CSSRule.IMPORT_RULE){var o=n+1,u=$(t.href).then((function(t){return G(t,r)})).then((function(t){return _(t).forEach((function(t){try{e.insertRule(t,t.startsWith("@import")?o+=1:e.cssRules.length)}catch(e){console.error("Error inserting rule from remote css",{rule:t,error:e})}}))})).catch((function(t){console.error("Error loading remote css",t.toString())}));i.push(u)}}))}catch(o){var n=t.find((function(t){return null==t.href}))||document.styleSheets[0];null!=e.href&&i.push($(e.href).then((function(t){return G(t,r)})).then((function(t){return _(t).forEach((function(t){n.insertRule(t,n.cssRules.length)}))})).catch((function(t){console.error("Error loading remote stylesheet",t)}))),console.error("Error inlining remote css file",o)}})),[2,Promise.all(i).then((function(){return t.forEach((function(t){if("cssRules"in t)try{o(t.cssRules||[]).forEach((function(t){e.push(t)}))}catch(e){console.error("Error while reading CSS rules from ".concat(t.href),e)}})),e}))]}))}))}function Q(t){return t.filter((function(t){return t.type===CSSRule.FONT_FACE_RULE})).filter((function(t){return V(t.style.getPropertyValue("src"))}))}function X(t,r){return e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:if(null==t.ownerDocument)throw new Error("Provided element is not within a Document");return[4,J(o(t.ownerDocument.styleSheets),r)];case 1:return[2,Q(e.sent())]}}))}))}function K(t){return t.trim().replace(/["']/g,"")}function Y(t,r){return e(this,void 0,void 0,(function(){var e,i;return n(this,(function(n){switch(n.label){case 0:return[4,X(t,r)];case 1:return e=n.sent(),i=function(t){var e=new Set;return function t(n){(n.style.fontFamily||getComputedStyle(n).fontFamily).split(",").forEach((function(t){e.add(K(t))})),Array.from(n.children).forEach((function(e){e instanceof HTMLElement&&t(e)}))}(t),e}(t),[4,Promise.all(e.filter((function(t){return i.has(K(t.style.fontFamily))})).map((function(t){var e=t.parentStyleSheet?t.parentStyleSheet.href:null;return q(t.cssText,e,r)})))];case 2:return[2,n.sent().join("\n")]}}))}))}function Z(t,r){return e(this,void 0,void 0,(function(){var e,i,o,u,c;return n(this,(function(n){switch(n.label){case 0:return null==r.fontEmbedCSS?[3,1]:(i=r.fontEmbedCSS,[3,5]);case 1:return r.skipFonts?(o=null,[3,4]):[3,2];case 2:return[4,Y(t,r)];case 3:o=n.sent(),n.label=4;case 4:i=o,n.label=5;case 5:return(e=i)&&(u=document.createElement("style"),c=document.createTextNode(e),u.appendChild(c),t.firstChild?t.insertBefore(u,t.firstChild):t.appendChild(u)),[2]}}))}))}function tt(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){var e,i,o,u;return n(this,(function(n){switch(n.label){case 0:return e=s(t,r),i=e.width,o=e.height,[4,I(t,r,!0)];case 1:return[4,Z(u=n.sent(),r)];case 2:return n.sent(),[4,z(u,r)];case 3:return n.sent(),function(t,e){var n=t.style;e.backgroundColor&&(n.backgroundColor=e.backgroundColor),e.width&&(n.width="".concat(e.width,"px")),e.height&&(n.height="".concat(e.height,"px"));var r=e.style;null!=r&&Object.keys(r).forEach((function(t){n[t]=r[t]}))}(u,r),[4,v(u,i,o)];case 4:return[2,n.sent()]}}))}))}function et(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){var e,i,o,u,c,a,f,d,v;return n(this,(function(n){switch(n.label){case 0:return e=s(t,r),i=e.width,o=e.height,[4,tt(t,r)];case 1:return[4,h(n.sent())];case 2:return u=n.sent(),c=document.createElement("canvas"),a=c.getContext("2d"),f=r.pixelRatio||function(){var t,e;try{e=process}catch(t){}var n=e&&e.env?e.env.devicePixelRatio:null;return n&&(t=parseInt(n,10),Number.isNaN(t)&&(t=1)),t||window.devicePixelRatio||1}(),d=r.canvasWidth||i,v=r.canvasHeight||o,c.width=d*f,c.height=v*f,r.skipAutoScale||function(t){(t.width>l||t.height>l)&&(t.width>l&&t.height>l?t.width>t.height?(t.height*=l/t.width,t.width=l):(t.width*=l/t.height,t.height=l):t.width>l?(t.height*=l/t.width,t.width=l):(t.width*=l/t.height,t.height=l))}(c),c.style.width="".concat(d),c.style.height="".concat(v),r.backgroundColor&&(a.fillStyle=r.backgroundColor,a.fillRect(0,0,c.width,c.height)),a.drawImage(u,0,0,c.width,c.height),[2,c]}}))}))}t.getFontEmbedCSS=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){return n(this,(function(e){return[2,Y(t,r)]}))}))},t.toBlob=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return[4,et(t,r)];case 1:return[4,f(e.sent())];case 2:return[2,e.sent()]}}))}))},t.toCanvas=et,t.toJpeg=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return[4,et(t,r)];case 1:return[2,e.sent().toDataURL("image/jpeg",r.quality||1)]}}))}))},t.toPixelData=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){var e,i,o,u;return n(this,(function(n){switch(n.label){case 0:return e=s(t,r),i=e.width,o=e.height,[4,et(t,r)];case 1:return u=n.sent(),[2,u.getContext("2d").getImageData(0,0,i,o).data]}}))}))},t.toPng=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return[4,et(t,r)];case 1:return[2,e.sent().toDataURL()]}}))}))},t.toSvg=tt}));
+</script>
 <script>
 (function(){
   'use strict';
@@ -931,7 +1072,7 @@ body.modal-open,body.drawer-open{overflow:hidden}
     {id:'spot', label:'ریسه و اسپات'}
   ];
   var PRODUCTS = [
-    {id:'luster-modern', cat:'luster', name:'لوستر مدرن ۶ شعبه برنجی', price:4850000, badge:'پرفروش', img:'assets/luster-modern.webp', desc:'بدنهٔ برنجی و مشکی مات، ۶ سرپیچ E27، مناسب نشیمن و پذیرایی.'},
+    {id:'luster-modern', cat:'luster', name:'لوستر مدرن ۶ شعله برنجی', price:4850000, badge:'پرفروش', img:'assets/luster-modern.webp', desc:'بدنهٔ برنجی و مشکی مات، ۶ سرپیچ E27، مناسب نشیمن و پذیرایی.'},
     {id:'pendant-crystal', cat:'luster', name:'آویز کریستالی لوکس', price:6900000, badge:'لوکس', img:'assets/pendant-crystal.webp', desc:'کریستال‌های برش‌خورده با ارتفاع قابل تنظیم تا ۱۲۰ سانتی‌متر.'},
     {id:'floor-lamp', cat:'stand', name:'چراغ ایستادهٔ مینیمال', price:3450000, badge:'جدید', img:'assets/floor-lamp.webp', desc:'پایهٔ مشکی ۱۶۰ سانتی‌متری با حباب پارچه‌ای کرم و نور گرم.'},
     {id:'table-lamp', cat:'stand', name:'چراغ رومیزی سرامیکی', price:1290000, badge:'', img:'assets/table-lamp.webp', desc:'بدنهٔ سرامیک لعاب‌دار، نور گرم، مناسب اتاق خواب و میز کار.'},
@@ -943,8 +1084,9 @@ body.modal-open,body.drawer-open{overflow:hidden}
   var BY_ID = {};
   PRODUCTS.forEach(function(p){ BY_ID[p.id] = p; });
 
+  var DEFAULT_SHOP = 'روشنایی آرام';
   var STORAGE_KEY = 'qr-catalog-demo-v1';
-  var state = {category:'all', query:'', cart:{}, customer:'', discount:0, tax:false, invoiceNo:null, invoiceDate:null};
+  var state = {category:'all', query:'', cart:{}, customer:'', phone:'', discount:0, tax:false, sellerMode:false, invoiceNo:null, invoiceDate:null, shop:'', shopPhone:''};
 
   /* ---------- helpers ---------- */
   var FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
@@ -981,15 +1123,71 @@ body.modal-open,body.drawer-open{overflow:hidden}
   function money(n){
     return faNum(n) + ' تومان';
   }
+  function toEnDigits(s){
+    return String(s).replace(/[۰-۹]/g, function(d){ return String(FA_DIGITS.indexOf(d)); })
+      .replace(/[٠-٩]/g, function(d){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); });
+  }
+  function parseFaInt(s){
+    var d = toEnDigits(s).replace(/[^0-9]/g, '');
+    return d ? Number(d) : NaN;
+  }
+  function sanitizePhone(v){
+    return String(v == null ? '' : v)
+      .replace(/[^\d۰-۹+()\- ]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 20);
+  }
+  function cleanText(v, max){
+    return String(v == null ? '' : v)
+      .replace(/[\u0000-\u001f\u007f<>]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, max);
+  }
   function $(id){ return document.getElementById(id); }
   function isMobile(){ return window.matchMedia('(max-width: 1023px)').matches; }
+
+  /* ---------- live shop personalization (?shop=...&phone=...) ---------- */
+  function applyPersonalization(){
+    var shop = '', phone = '';
+    try {
+      var qs = new URLSearchParams(window.location.search);
+      shop = cleanText(qs.get('shop'), 40);
+      phone = sanitizePhone(qs.get('phone'));
+    } catch(e){ /* no query support — keep defaults */ }
+    state.shop = shop;
+    state.shopPhone = phone;
+    var headerName = shop || DEFAULT_SHOP;
+    var invName = shop || 'فروشگاه روشنایی آرام';
+    $('brand-name').textContent = headerName;
+    $('brand-link').setAttribute('aria-label', headerName + ' — بالای صفحه');
+    $('inv-shop-name').textContent = invName;
+    $('footer-brand-text').textContent = headerName + ' — کاتالوگ آنلاین QR';
+    document.title = 'کاتالوگ آنلاین QR — ' + headerName;
+    var ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', 'کاتالوگ آنلاین QR — ' + headerName);
+    $('inv-shop-phone-wrap').hidden = !phone;
+    $('inv-shop-phone').textContent = phone ? faDigits(phone) : '';
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function showToast(msg){
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2600);
+  }
 
   /* ---------- storage ---------- */
   function saveState(){
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        cart: state.cart, customer: state.customer,
-        discount: state.discount, tax: state.tax
+        cart: state.cart, customer: state.customer, phone: state.phone,
+        tax: state.tax
       }));
     } catch(e){ /* private mode or file:// — ignore */ }
   }
@@ -1006,8 +1204,7 @@ body.modal-open,body.drawer-open{overflow:hidden}
           });
         }
         if (typeof d.customer === 'string') state.customer = d.customer.slice(0, 60);
-        var disc = Number(d.discount);
-        if (isFinite(disc)) state.discount = Math.min(90, Math.max(0, Math.round(disc)));
+        if (typeof d.phone === 'string') state.phone = sanitizePhone(d.phone);
         state.tax = !!d.tax;
       }
     } catch(e){ /* corrupt or unavailable — start clean */ }
@@ -1046,6 +1243,16 @@ body.modal-open,body.drawer-open{overflow:hidden}
       b.textContent = c.label;
       wrap.appendChild(b);
     });
+    if (window.requestAnimationFrame) window.requestAnimationFrame(updatePillsFade);
+  }
+
+  function updatePillsFade(){
+    var wrap = $('pills-wrap'), pills = $('pills');
+    if (!wrap || !pills) return;
+    var overflow = pills.scrollWidth > pills.clientWidth + 2;
+    wrap.classList.toggle('no-overflow', !overflow);
+    var atEnd = !overflow || (Math.abs(pills.scrollLeft) + pills.clientWidth >= pills.scrollWidth - 2);
+    wrap.classList.toggle('at-end', atEnd);
   }
 
   /* ---------- render: products ---------- */
@@ -1183,8 +1390,11 @@ body.modal-open,body.drawer-open{overflow:hidden}
     // sync inputs (only when not focused, to avoid cursor jumps)
     var nameInput = $('customer-name');
     if (document.activeElement !== nameInput && nameInput.value !== state.customer) nameInput.value = state.customer;
+    var phoneInput = $('customer-phone');
+    if (phoneInput && document.activeElement !== phoneInput && phoneInput.value !== state.phone) phoneInput.value = state.phone;
     var discInput = $('discount');
-    if (document.activeElement !== discInput && String(state.discount) !== discInput.value) discInput.value = state.discount;
+    if (document.activeElement !== discInput && discInput.value !== faDigits(state.discount)) discInput.value = faDigits(state.discount);
+    $('discount-field').hidden = !state.sellerMode;
     $('tax-toggle').checked = !!state.tax;
   }
 
@@ -1254,6 +1464,9 @@ body.modal-open,body.drawer-open{overflow:hidden}
     nameInput.classList.remove('invalid');
     $('name-error').hidden = true;
     state.customer = name;
+    var phoneInput = $('customer-phone');
+    state.phone = sanitizePhone(phoneInput.value);
+    phoneInput.value = state.phone;
     if (!state.invoiceNo) state.invoiceNo = newInvoiceNo();
     if (!state.invoiceDate) state.invoiceDate = jalaliToday();
     saveState();
@@ -1268,6 +1481,9 @@ body.modal-open,body.drawer-open{overflow:hidden}
     $('inv-no').textContent = state.invoiceNo || '—';
     $('inv-date').textContent = state.invoiceDate || jalaliToday();
     $('inv-customer').textContent = state.customer || '—';
+    $('inv-phone-item').hidden = !state.phone;
+    $('inv-phone').textContent = state.phone ? faDigits(state.phone) : '—';
+    $('inv-shop-name').textContent = state.shop || 'فروشگاه روشنایی آرام';
 
     var tbody = $('inv-rows');
     tbody.innerHTML = '';
@@ -1315,6 +1531,95 @@ body.modal-open,body.drawer-open{overflow:hidden}
     $('inv-tax-row').hidden = !state.tax;
     $('inv-tax').textContent = money(t.tax);
     $('inv-total').textContent = money(t.total);
+  }
+
+  /* ---------- share / copy / PNG ---------- */
+  function invoiceShareText(){
+    var t = computeTotals();
+    var shop = state.shop || DEFAULT_SHOP;
+    var lines = [];
+    lines.push('پیش‌فاکتور ' + shop);
+    lines.push('شماره: ' + ($('inv-no').textContent || '—') + ' | تاریخ: ' + ($('inv-date').textContent || '—'));
+    lines.push('مشتری: ' + (state.customer || '—') + (state.phone ? ' | موبایل: ' + faDigits(state.phone) : ''));
+    lines.push('');
+    t.items.forEach(function(it, i){
+      lines.push(faDigits(i + 1) + '. ' + it.p.name + ' × ' + faDigits(it.qty) + ' = ' + money(it.line));
+    });
+    lines.push('');
+    lines.push('جمع کالاها: ' + money(t.subtotal));
+    if (t.discount > 0) lines.push('تخفیف (' + faDigits(t.pct) + '٪): ' + money(t.discount));
+    if (state.tax) lines.push('مالیات بر ارزش افزوده (۱۰٪): ' + money(t.tax));
+    lines.push('مبلغ قابل پرداخت: ' + money(t.total));
+    return lines.join('\n');
+  }
+  function legacyCopy(text){
+    return new Promise(function(resolve, reject){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy-failed'));
+      } catch(e){ reject(e); }
+    });
+  }
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).catch(function(){ return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  function shareInvoice(){
+    var text = invoiceShareText();
+    if (navigator.share){
+      navigator.share({ title: 'پیش‌فاکتور ' + (state.shop || DEFAULT_SHOP), text: text })
+        .then(function(){ showToast('پیش‌فاکتور آمادهٔ اشتراک‌گذاری شد'); })
+        .catch(function(err){
+          if (err && err.name === 'AbortError') return;
+          copyText(text)
+            .then(function(){ showToast('متن پیش‌فاکتور کپی شد'); })
+            .catch(function(){ showToast('کپی نشد؛ از دکمهٔ چاپ استفاده کنید'); });
+        });
+      return;
+    }
+    copyText(text)
+      .then(function(){ showToast('متن پیش‌فاکتور کپی شد'); })
+      .catch(function(){ showToast('کپی نشد؛ از دکمهٔ چاپ استفاده کنید'); });
+  }
+  function downloadInvoicePng(){
+    var sheet = $('invoice-sheet');
+    if (typeof htmlToImage === 'undefined' || !htmlToImage.toPng){
+      showToast('ابزار عکس‌سازی بارگذاری نشد؛ از چاپ / PDF استفاده کنید');
+      return;
+    }
+    var btn = $('png-btn');
+    if (btn.disabled) return;
+    var original = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = 'در حال ساخت عکس…';
+    htmlToImage.toPng(sheet, { pixelRatio: 2, backgroundColor: '#ffffff', cacheBust: false })
+      .then(function(dataUrl){
+        var a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = 'proforma-invoice.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('عکس پیش‌فاکتور ساخته و دانلود شد');
+      })
+      .catch(function(){
+        showToast('ساخت عکس ممکن نشد؛ از چاپ / PDF استفاده کنید');
+      })
+      .then(function(){
+        btn.disabled = false;
+        btn.innerHTML = original;
+      });
   }
 
   /* ---------- events ---------- */
@@ -1387,14 +1692,14 @@ body.modal-open,body.drawer-open{overflow:hidden}
       state.invoiceNo = null;
       state.invoiceDate = null;
       var discInput = $('discount');
-      discInput.value = '0';
+      discInput.value = '۰';
       $('tax-toggle').checked = false;
       saveState();
       PRODUCTS.forEach(function(p){ updateCardControls(p.id); });
       renderQuote();
     });
 
-    // customer name
+    // customer name & phone
     var nameInput = $('customer-name');
     nameInput.addEventListener('input', function(){
       state.customer = nameInput.value.slice(0, 60);
@@ -1404,24 +1709,43 @@ body.modal-open,body.drawer-open{overflow:hidden}
       }
       saveState();
     });
+    var phoneInput = $('customer-phone');
+    phoneInput.addEventListener('input', function(){
+      state.phone = sanitizePhone(phoneInput.value);
+      saveState();
+    });
+    phoneInput.addEventListener('blur', function(){
+      phoneInput.value = state.phone;
+    });
 
-    // discount
+    // seller mode toggle (discount is locked for regular customers)
+    var sellerToggle = $('seller-toggle');
+    sellerToggle.addEventListener('change', function(){
+      state.sellerMode = !!sellerToggle.checked;
+      if (!state.sellerMode) state.discount = 0;
+      $('discount-field').hidden = !state.sellerMode;
+      renderQuote();
+    });
+
+    // discount (Persian digits, only editable in seller mode)
     var discInput = $('discount');
     function applyDiscount(raw){
-      var v = Number(raw);
+      var v = parseFaInt(raw);
       if (!isFinite(v) || v < 0) v = 0;
       if (v > 90) v = 90;
       v = Math.round(v);
-      state.discount = v;
-      saveState();
+      state.discount = state.sellerMode ? v : 0;
       renderQuote();
     }
-    discInput.addEventListener('input', function(){ applyDiscount(discInput.value === '' ? 0 : discInput.value); });
-    discInput.addEventListener('blur', function(){ discInput.value = state.discount; });
+    discInput.addEventListener('input', function(){
+      applyDiscount(discInput.value === '' ? '0' : discInput.value);
+    });
+    discInput.addEventListener('blur', function(){ discInput.value = faDigits(state.discount); });
     document.querySelectorAll('[data-discount]').forEach(function(b){
       b.addEventListener('click', function(){
-        discInput.value = b.dataset.discount;
+        discInput.value = faDigits(b.dataset.discount);
         applyDiscount(b.dataset.discount);
+        discInput.value = faDigits(state.discount);
       });
     });
 
@@ -1438,6 +1762,11 @@ body.modal-open,body.drawer-open{overflow:hidden}
     // invoice modal controls
     $('invoice-back').addEventListener('click', function(){ closeModal('invoice-modal'); });
     $('print-btn').addEventListener('click', function(){ window.print(); });
+    $('share-btn').addEventListener('click', shareInvoice);
+    $('png-btn').addEventListener('click', downloadInvoicePng);
+
+    // category strip scroll hint
+    $('pills').addEventListener('scroll', updatePillsFade, {passive:true});
 
     // QR modal
     $('header-qr').addEventListener('click', function(){ openModal('qr-modal'); });
@@ -1475,19 +1804,25 @@ body.modal-open,body.drawer-open{overflow:hidden}
       var t = computeTotals();
       if (isMobile()) $('mobile-bar').classList.toggle('show', t.count > 0 && !isMobileDrawerOpen());
       else $('mobile-bar').classList.remove('show');
+      updatePillsFade();
     });
   }
 
   /* ---------- init ---------- */
   function init(){
+    applyPersonalization();
     loadState();
     renderPills();
     $('customer-name').value = state.customer;
-    $('discount').value = state.discount;
+    $('customer-phone').value = state.phone;
+    $('discount').value = faDigits(state.discount);
+    $('seller-toggle').checked = false;
+    $('discount-field').hidden = true;
     $('tax-toggle').checked = !!state.tax;
     renderProducts();
     renderQuote();
     bindEvents();
+    updatePillsFade();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
