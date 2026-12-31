@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>محاسبه‌گر قیمت — کابینت‌سازی آرین</title>
+<meta name="description" content="محاسبه‌گر اختصاصی اصناف فنی: کابینت، پرده، شیشه دوجداره و چاپ بنر — محاسبهٔ زندهٔ قیمت، ریز اقلام، پیش‌فاکتور قابل چاپ و متن قابل کپی.">
+<meta name="theme-color" content="#1e293b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e293b'/%3E%3Crect x='14' y='14' width='16' height='16' rx='3' fill='%23f59e0b'/%3E%3Crect x='34' y='14' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='14' y='34' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='34' y='34' width='16' height='16' rx='3' fill='%23f59e0b'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;background:#e6e1d8;color:#1c1917;font-size:14px;line-height:1.75;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,dl,dd{margin:0}
+.phone{max-width:480px;margin:0 auto;min-height:100vh;background:#f4f1ea;box-shadow:0 0 70px rgba(15,23,42,.14);position:relative;padding-bottom:104px;overflow:hidden}
+.hero{background:linear-gradient(155deg,#0f172a 0%,#1e293b 55%,#475569 100%);color:#fff;padding:16px 16px 24px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.3),transparent 66%);top:-130px;left:-70px;pointer-events:none}
+.brand-row{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.logo{width:44px;height:44px;border-radius:14px;background:rgba(245,158,11,.22);color:#fbbf24;display:grid;place-items:center;flex:none}
+.logo svg{width:24px;height:24px}
+.brand-text{flex:1;min-width:0}
+.brand-text h1{font-size:17px;font-weight:800;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-text p{font-size:11.5px;color:#cbd5e1;line-height:1.5}
+.mail-btn{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;flex:none;text-decoration:none}
+.mail-btn svg{width:19px;height:19px}
+.type-chips{display:flex;gap:6px;margin-top:14px;position:relative;z-index:1;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.type-chips::-webkit-scrollbar{display:none}
+.type-chip{border:0;background:rgba(255,255,255,.12);color:#e2e8f0;padding:5px 13px;border-radius:999px;font-size:11.5px;white-space:nowrap;flex:none;transition:.15s}
+.type-chip.active{background:#f59e0b;color:#1c1917;font-weight:800}
+main{padding:14px 14px 0}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(15,23,42,.05);border:1px solid #ebe5da;margin-bottom:14px}
+.preset-title{font-size:14.5px;font-weight:800;color:#1c1917;line-height:1.6}
+.preset-note{font-size:11.5px;color:#78716c;line-height:1.9;margin-top:3px}
+.sect-label{font-size:11.5px;font-weight:800;color:#92400e;margin:15px 0 8px;padding-top:12px;border-top:1px dashed #ece5d8}
+.dim-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dim-grid.cols3{grid-template-columns:repeat(3,1fr)}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:11px;font-weight:700;color:#44403c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field input{height:44px;border:1.5px solid #e0d8ca;border-radius:12px;padding:0 10px;background:#fbf9f5;outline:none;font-size:15px;font-weight:700;width:100%;text-align:center;transition:.15s}
+.field input[type="text"]:not(.num){text-align:right;font-weight:500;font-size:13px}
+.field input:focus{border-color:#d97706;background:#fff;box-shadow:0 0 0 4px rgba(217,119,6,.12)}
+.field input::placeholder{font-weight:400;color:#a8a29e}
+.tier-list{display:flex;flex-direction:column;gap:7px}
+.tier-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:10px 12px;border-radius:13px;border:1.5px solid #e6dfd2;background:#fbf9f5;transition:.15s}
+.tier-btn.selected{border-color:#d97706;background:#fff8ec;box-shadow:inset 0 0 0 1px #d97706}
+.radio{width:20px;height:20px;border-radius:50%;border:2px solid #d6cbb8;display:grid;place-items:center;flex:none;background:#fff}
+.tier-btn.selected .radio{border-color:#d97706}
+.tier-btn.selected .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:#d97706}
+.tier-main{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.6}
+.tier-name{font-size:12.5px;font-weight:700;color:#1c1917}
+.tier-desc{font-size:10.5px;color:#78716c}
+.tier-price{flex:none;font-size:11.5px;font-weight:800;color:#b45309;white-space:nowrap}
+.tier-price small{display:block;font-size:9px;font-weight:500;color:#a8a29e;text-align:left}
+.extra-row{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1.5px solid #ece5d8;border-radius:13px;background:#fdfbf7;margin-bottom:7px}
+.extra-main{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.65}
+.extra-name{font-size:12px;font-weight:700;color:#1e293b}
+.extra-price{font-size:10.5px;color:#78716c}
+.extra-hint{font-size:10px;color:#b45309;font-weight:600}
+.extra-qty{width:64px;height:40px;text-align:center;border:1.5px solid #e0d8ca;border-radius:11px;background:#fff;font-weight:800;font-size:14.5px;outline:none;flex:none}
+.extra-qty:focus{border-color:#d97706;box-shadow:0 0 0 4px rgba(217,119,6,.12)}
+.extra-unit{font-size:10.5px;color:#78716c;flex:none;width:30px;text-align:center}
+.field-error{color:#b91c1c;font-size:12px;margin-top:10px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:7px 11px}
+.result-card{background:linear-gradient(180deg,#fffdf8,#fff)}
+.card-title{font-size:13.5px;font-weight:800;color:#1c1917;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.card-title::before{content:"";width:4px;height:14px;border-radius:4px;background:#d97706;flex:none}
+.total-line{display:flex;align-items:baseline;justify-content:center;gap:6px;direction:ltr}
+.total-num{font-size:31px;font-weight:800;color:#92400e;line-height:1.4;letter-spacing:-.5px}
+.total-cur{font-size:13px;font-weight:700;color:#a16207}
+.rial-line{text-align:center;font-size:12.5px;color:#57534e;font-weight:600}
+.total-sub{text-align:center;font-size:10.5px;color:#78716c;margin:2px 0 10px;line-height:1.8}
+.bd-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px dashed #f0ebe1;font-size:12.5px}
+.bd-row:last-child{border-bottom:0}
+.bd-label{color:#1e293b;font-weight:600;min-width:0}
+.bd-sub{display:block;font-size:10.5px;color:#78716c;font-weight:400;line-height:1.7}
+.bd-val{font-weight:700;white-space:nowrap;color:#1e293b}
+.bd-row.is-subtotal{border-top:1px solid #e7e0d4;border-bottom:0;font-weight:800;margin-top:2px}
+.bd-row.is-subtotal .bd-val{font-weight:800}
+.bd-row.is-discount .bd-val{color:#b91c1c}
+.bd-row.is-round .bd-val{color:#57534e}
+.bd-empty{font-size:12px;color:#78716c;text-align:center;padding:14px 8px;background:#faf8f4;border-radius:12px;border:1px dashed #e0d8ca;margin-top:6px}
+.actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:0;border-radius:13px;padding:11px 16px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .1s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:16px;height:16px}
+.btn-primary{background:linear-gradient(135deg,#b45309,#f59e0b);color:#fff;box-shadow:0 6px 14px rgba(180,83,9,.28)}
+.btn-ghost{background:#faf1e3;color:#92400e}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.bottom-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(255,255,255,.97);border-top:1px solid #e7e0d4;padding:10px 14px;display:flex;align-items:center;gap:10px;z-index:60;box-shadow:0 -6px 22px rgba(15,23,42,.08)}
+.bb-info{flex:1;min-width:0;line-height:1.5}
+.bb-label{display:block;font-size:10px;color:#78716c}
+.bb-total{font-size:17px;font-weight:800;color:#92400e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bb-total small{font-size:11px;font-weight:600;color:#a16207}
+.bottom-bar .btn{flex:none;padding:10px 16px;font-size:12.5px}
+.page-foot{padding:8px 18px 0;font-size:10.5px;color:#a8a29e;text-align:center;line-height:1.9}
+.page-foot a{color:#78716c;text-decoration:none}
+/* proforma sheet */
+.proforma{max-width:720px;margin:16px auto 24px;background:#fff;border-radius:18px;padding:24px 26px;box-shadow:0 14px 40px rgba(15,23,42,.12);border:1px solid #ebe5da;color:#1c1917;font-size:12.5px}
+.pf-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:2px solid #92400e;padding-bottom:12px;margin-bottom:12px}
+.pf-shop{font-size:18px;font-weight:800;color:#1c1917;line-height:1.6}
+.pf-sub{font-size:11px;color:#78716c}
+.pf-meta{text-align:left;font-size:11.5px;color:#44403c;line-height:1.95;flex:none}
+.pf-doc{font-size:15px;font-weight:800;color:#92400e}
+.pf-cust{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:600;margin-bottom:10px;flex-wrap:wrap}
+.pf-table{width:100%;border-collapse:collapse;margin-bottom:10px}
+.pf-table th{font-size:10.5px;color:#78716c;font-weight:700;text-align:right;padding:6px 4px;border-bottom:1.5px solid #d6d3d1}
+.pf-table td{padding:7px 4px;border-bottom:1px solid #f0ece4;vertical-align:top;line-height:1.8}
+.pf-table th:nth-child(2),.pf-table td:nth-child(2){text-align:center}
+.pf-table th:nth-child(3),.pf-table td:nth-child(3),.pf-table th:nth-child(4),.pf-table td:nth-child(4){text-align:left;white-space:nowrap}
+.pf-table tr.pf-sub-row td{font-weight:700;border-top:1px solid #d6d3d1}
+.pf-table tr.pf-disc td{color:#b91c1c}
+.pf-table tr.pf-final td{font-weight:800;font-size:13.5px;color:#92400e;border-top:2px solid #92400e}
+.pf-totals{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#faf6ee;border:1px solid #eadfc8;border-radius:12px;padding:10px 14px;margin:10px 0;flex-wrap:wrap}
+.pf-total-main{font-size:15px;font-weight:800;color:#92400e}
+.pf-rial{font-size:12px;color:#57534e;font-weight:600}
+.pf-terms{font-size:10.5px;color:#57534e;line-height:1.95;margin-top:10px}
+.pf-foot{font-size:10.5px;color:#78716c;margin-top:10px;text-align:center;border-top:1px dashed #d6d3d1;padding-top:8px}
+.pf-empty{text-align:center;color:#78716c;font-size:12.5px;padding:24px 10px}
+.toast{position:fixed;bottom:84px;left:50%;transform:translate(-50%,16px);background:#0f172a;color:#fff;padding:9px 18px;border-radius:999px;font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 8px 24px rgba(15,23,42,.3);white-space:nowrap;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (min-width:520px){
+  .phone{margin:22px auto 0;min-height:0;border-radius:30px}
+  .bottom-bar{border-radius:24px 24px 0 0}
+}
+@media (max-width:519px){
+  .proforma{margin:14px 12px 96px;padding:18px 16px;border-radius:16px}
+  .pf-head{flex-direction:column;gap:6px}
+  .pf-meta{text-align:right}
+}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff !important}
+  body > *{display:none !important}
+  body > #printSheet{display:block !important;margin:0 !important;max-width:none !important;width:100% !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;padding:0 !important;font-size:11.5px}
+  #printSheet .pf-table tr{break-inside:avoid}
+  #printSheet .pf-totals{background:#f5f5f5 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="phone">
+  <header class="hero">
+    <div class="brand-row">
+      <div class="logo" id="logoBox" aria-hidden="true"></div>
+      <div class="brand-text">
+        <h1 id="shopName">کابینت‌سازی آرین</h1>
+        <p id="shopSub">محاسبه‌گر اختصاصی قیمت</p>
+      </div>
+      <a class="mail-btn" id="mailBtn" href="mailto:ehsaneramaroon@gmail.com" aria-label="ارتباط ایمیلی با فروشگاه">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+      </a>
+    </div>
+    <div class="type-chips" id="typeChips" role="group" aria-label="انتخاب صنف نمونه"></div>
+  </header>
+  <main>
+    <section class="card" aria-label="ورودی‌های محاسبه">
+      <h2 class="preset-title" id="presetTitle"></h2>
+      <p class="preset-note" id="presetNote"></p>
+
+      <h3 class="sect-label">ابعاد</h3>
+      <div class="dim-grid" id="dimsGrid">
+        <div class="field"><label id="wLabel" for="inpW">عرض (متر)</label><input id="inpW" class="num" type="text" inputmode="decimal" autocomplete="off"></div>
+        <div class="field"><label id="hLabel" for="inpH">ارتفاع (متر)</label><input id="inpH" class="num" type="text" inputmode="decimal" autocomplete="off"></div>
+        <div class="field" id="pleatField"><label for="inpPleat">ضریب چین‌خوابی</label><input id="inpPleat" class="num" type="text" inputmode="decimal" autocomplete="off"></div>
+      </div>
+
+      <h3 class="sect-label">متریال / جنس</h3>
+      <div id="tierList" class="tier-list" role="radiogroup" aria-label="انتخاب متریال"></div>
+
+      <h3 class="sect-label">پرت و اجرت نصب</h3>
+      <div class="dim-grid">
+        <div class="field"><label for="inpWaste">پرت و ضایعات (٪)</label><input id="inpWaste" class="num" type="text" inputmode="decimal" autocomplete="off"></div>
+        <div class="field"><label for="inpInstall">اجرت نصب (تومان/م²)</label><input id="inpInstall" class="num" type="text" inputmode="numeric" autocomplete="off"></div>
+      </div>
+
+      <h3 class="sect-label">افزودنی‌ها و یراق</h3>
+      <div id="extrasList"></div>
+
+      <h3 class="sect-label">اطلاعات پیش‌فاکتور</h3>
+      <div class="dim-grid">
+        <div class="field"><label for="inpCustomer">نام مشتری</label><input id="inpCustomer" type="text" maxlength="50" autocomplete="off" placeholder="مشتری محترم"></div>
+        <div class="field"><label for="inpDiscount">تخفیف (تومان)</label><input id="inpDiscount" class="num" type="text" inputmode="numeric" autocomplete="off"></div>
+      </div>
+      <p id="calcError" class="field-error" role="alert" hidden></p>
+    </section>
+
+    <section class="card result-card" aria-live="polite" aria-label="برآورد قیمت">
+      <h2 class="card-title">برآورد قیمت</h2>
+      <div class="total-line"><span class="total-num" id="totalToman">—</span><span class="total-cur">تومان</span></div>
+      <div class="rial-line" id="totalRial"></div>
+      <div class="total-sub" id="roundNote"></div>
+      <div id="breakdown"></div>
+    </section>
+
+    <section class="card" aria-label="عملیات">
+      <div class="actions-grid">
+        <button type="button" id="copyBtn" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+          کپی متن پیش‌فاکتور
+        </button>
+        <button type="button" id="printBtn" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg>
+          چاپ / ذخیره PDF
+        </button>
+      </div>
+    </section>
+    <div class="page-foot">پیش‌نمایش پیش‌فاکتور قابل چاپ در پایین صفحه · ارتباط: <a href="mailto:ehsaneramaroon@gmail.com">ehsaneramaroon@gmail.com</a></div>
+  </main>
+</div>
+
+<section id="printSheet" class="proforma" aria-label="پیش‌نمایش پیش‌فاکتور"></section>
+
+<div class="bottom-bar" id="bottomBar">
+  <div class="bb-info">
+    <span class="bb-label">جمع کل (تومان)</span>
+    <div class="bb-total" id="bbTotal">—</div>
+  </div>
+  <button type="button" id="barCopyBtn" class="btn btn-primary">کپی پیش‌فاکتور</button>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- helpers ---------- */
+const FA_D=['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+function faDigits(s){return String(s).replace(/[0-9]/g,d=>FA_D[+d]);}
+function normDigits(s){return String(s).replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)));}
+function fmtNum(n){const v=Math.round(Number(n)||0);return faDigits(v.toLocaleString('en-US').replace(/,/g,'٬'));}
+function fmtAny(n){const v=Math.round(Number(n)*100)/100;return faDigits(v.toLocaleString('en-US',{maximumFractionDigits:2}).replace(/,/g,'٬'));}
+function fmtToman(n){return fmtNum(n)+' تومان';}
+function pad2(n){return String(n).padStart(2,'0');}
+const $=(sel,root=document)=>root.querySelector(sel);
+
+function el(tag,props,...children){
+  const n=document.createElement(tag);
+  if(props){
+    for(const k in props){
+      const v=props[k];
+      if(v==null||v===false)continue;
+      if(k==='class')n.className=v;
+      else if(k==='text')n.textContent=v;
+      else if(k==='style')n.style.cssText=v;
+      else if(k.startsWith('on')&&typeof v==='function')n.addEventListener(k.slice(2),v);
+      else n.setAttribute(k,v===true?'':String(v));
+    }
+  }
+  for(const c of children.flat(Infinity)){
+    if(c==null||c===false)continue;
+    n.append(c.nodeType?c:document.createTextNode(String(c)));
+  }
+  return n;
+}
+const ICONS={
+  mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
+  cabinet:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M12 4v16M3 12h18M8 8v1M16 8v1M8 16v1M16 16v1"/>',
+  curtain:'<path d="M3 4h18M5 4c0 6 1 12 3 16M19 4c0 6-1 12-3 16M9 4c0 5 .5 11 1.5 16M15 4c0 5-.5 11-1.5 16"/>',
+  glass:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/>',
+  banner:'<path d="M5 3v18M5 4h13l-2.5 4L18 12H5"/>'
+};
+function icon(name){
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');
+  s.setAttribute('stroke-width','2');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');
+  s.setAttribute('aria-hidden','true');
+  s.innerHTML=ICONS[name]||'';
+  return s;
+}
+
+/* ---------- Jalali calendar ---------- */
+const J_MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const WD=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
+const BREAKS=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+function _div(a,b){return Math.trunc(a/b);}
+function _mod(a,b){return a-Math.trunc(a/b)*b;}
+function jalCal(jy,withoutLeap){
+  const bl=BREAKS.length,gy=jy+621;let leapJ=-14,jp=BREAKS[0],jm,jump=0,leap,leapG,march,n;
+  for(let i=1;i<bl;i+=1){jm=BREAKS[i];jump=jm-jp;if(jy<jm)break;leapJ+=_div(jump,33)*8+_div(_mod(jump,33),4);jp=jm;}
+  n=jy-jp;
+  leapJ=leapJ+_div(n,33)*8+_div(_mod(n,33)+3,4);
+  if(_mod(jump,33)===4&&jump-n===4)leapJ+=1;
+  leapG=_div(gy,4)-_div((_div(gy,100)+1)*3,4)-150;
+  march=20+leapJ-leapG;
+  if(!withoutLeap){if(jump-n<6)n=n-jump+_div(jump+4,33)*33;leap=_mod(_mod(n+1,33)-1,4);if(leap===-1)leap=4;}
+  return {leap:leap,gy:gy,march:march};
+}
+function g2d(gy,gm,gd){
+  let d=_div((gy+_div(gm-8,6)+100100)*1461,4)+_div(153*_mod(gm+9,12)+2,5)+gd-34840408;
+  d=d-_div(_div(gy+100100+_div(gm-8,6),100)*3,4)+752;
+  return d;
+}
+function d2g(jdn){
+  let j=4*jdn+139361631;
+  j=j+_div(_div(4*jdn+183187720,146097)*3,4)*4-3908;
+  const i=_div(_mod(j,1461),4)*5+308;
+  const gd=_div(_mod(i,153),5)+1;
+  const gm=_mod(_div(i,153),12)+1;
+  const gy=_div(j,1461)-100100+_div(8-gm,6);
+  return {gy:gy,gm:gm,gd:gd};
+}
+function d2j(jdn){
+  const gy=d2g(jdn).gy;let jy=gy-621;const r=jalCal(jy,false),jdn1f=g2d(gy,3,r.march);let k=jdn-jdn1f;
+  if(k>=0){if(k<=185)return {jy:jy,jm:1+_div(k,31),jd:_mod(k,31)+1};k-=186;}
+  else{jy-=1;k+=179;if(r.leap===1)k+=1;}
+  return {jy:jy,jm:7+_div(k,30),jd:_mod(k,30)+1};
+}
+function toJalali(date){return d2j(g2d(date.getFullYear(),date.getMonth()+1,date.getDate()));}
+function jDateStr(date,withWd){
+  const j=toJalali(date);
+  const s=faDigits(j.jd)+' '+J_MONTHS[j.jm-1]+' '+faDigits(j.jy);
+  return withWd===false?s:WD[date.getDay()]+' '+s;
+}
+
+/* ---------- parse numbers (accepts Persian or Latin digits) ---------- */
+function parseNum(raw){
+  let s=normDigits(String(raw==null?'':raw)).trim().replace(/[٬,\s]/g,'').replace(/٫/g,'.');
+  if(s==='')return NaN;
+  if(!/^\d+(\.\d+)?$/.test(s))return NaN;
+  return parseFloat(s);
+}
+
+/* ---------- presets ---------- */
+const PRESETS={
+  cabinet:{
+    label:'کابینت',chip:'کابینت',shop:'کابینت‌سازی آرین',icon:'cabinet',
+    title:'محاسبه‌گر کابینت MDF و هایگلاس',
+    note:'طول و ارتفاع کابینت را به متر وارد کنید؛ مساحت خودکار محاسبه می‌شود. نرخ هر متریال به‌ازای هر مترمربع است.',
+    wLabel:'طول کابینت (متر)',wDef:3.6,hDef:2.2,hMin:0.5,hMax:40,m2Label:'مترمربع',
+    tiers:[
+      {id:'melamine',name:'MDF روکش ملامینه',desc:'مقاوم و اقتصادی',price:880000},
+      {id:'membrane',name:'ممبران ترک (PVC)',desc:'ضدآب و قابل شست‌وشو',price:1080000},
+      {id:'highgloss',name:'هایگلاس براق',desc:'براق، شیک و ضدلک',price:1250000},
+      {id:'wood',name:'روکش چوب گردو',desc:'لوکس و خاص',price:1650000}
+    ],
+    defTier:'highgloss',
+    wasteDef:8,installDef:220000,
+    extras:[
+      {id:'hardware',name:'یراق‌آلات (لولا، ریل، دستگیره)',unit:'درب',unitPrice:420000,qtyDef:6},
+      {id:'light',name:'نور مخفی زیر کابینت',unit:'متر',unitPrice:260000,qtyDef:3},
+      {id:'organizer',name:'طبقه‌کش و جک بالابر',unit:'عدد',unitPrice:380000,qtyDef:0}
+    ]
+  },
+  curtain:{
+    label:'پرده',chip:'پرده',shop:'پرده‌سرای ماه',icon:'curtain',
+    title:'محاسبه‌گر پرده و دکوراسیون',
+    note:'عرض و ارتفاع پنجره را وارد کنید. ضریب چین‌خوابی (معمولاً ۲) فقط روی مقدار پارچه اعمال می‌شود.',
+    wLabel:'عرض پنجره (متر)',wDef:2.4,hDef:2.6,hMin:0.4,hMax:30,m2Label:'مترمربع',
+    pleat:true,pleatDef:2,
+    tiers:[
+      {id:'simple',name:'پارچه ساده (کتان/ژاکارد)',desc:'سبک و اقتصادی',price:380000},
+      {id:'crepe',name:'ترمه و کرپ مجلسی',desc:'ایستایی و پرتاب خوب',price:580000},
+      {id:'velvet',name:'مخمل درجه یک',desc:'فاخر و ضدنور',price:740000},
+      {id:'blackout',name:'کتان بلک‌اوت',desc:'کاملاً ضدنور',price:860000}
+    ],
+    defTier:'crepe',
+    wasteDef:12,installDef:150000,
+    extras:[
+      {id:'rail',name:'ریل آلومینیوم',unit:'متر',unitPrice:180000,qtyDef:3},
+      {id:'motor',name:'موتور پرده برقی',unit:'عدد',unitPrice:3200000,qtyDef:0},
+      {id:'hook',name:'نوار چین و اتصالات',unit:'پرده',unitPrice:120000,qtyDef:1}
+    ]
+  },
+  glass:{
+    label:'شیشه دوجداره',chip:'شیشه دوجداره',shop:'شیشه و پنجره نوین',icon:'glass',
+    title:'محاسبه‌گر شیشه دوجداره UPVC',
+    note:'عرض و ارتفاع پنجره را وارد کنید. محیط تقریبی فریم برابر است با ۲ × (عرض + ارتفاع).',
+    wLabel:'عرض پنجره (متر)',wDef:1.8,hDef:2.2,hMin:0.3,hMax:6,m2Label:'مترمربع',
+    tiers:[
+      {id:'d464',name:'دوجداره ۴-۶-۴ ساده',desc:'مناسب پنجره و نورگیر',price:1350000},
+      {id:'d4104',name:'دوجداره ۴-۱۰-۴ عایق صدا',desc:'کاهش سروصدا',price:1620000},
+      {id:'lam',name:'لمینت امنیتی ۴-۶-۴',desc:'ضدضربه و امن',price:2250000},
+      {id:'reflective',name:'رفلکتیو / کنترل حرارت',desc:'کاهش گرمای خورشید',price:2480000}
+    ],
+    defTier:'d4104',
+    wasteDef:5,installDef:240000,
+    extras:[
+      {id:'perimeter',name:'فریم UPVC (بر اساس محیط)',unit:'متر',unitPrice:420000,qtyDef:8,perimeter:true},
+      {id:'handle',name:'دستگیره و قفل چندنقطه‌ای',unit:'عدد',unitPrice:480000,qtyDef:1},
+      {id:'seal',name:'درزگیر و پوشش درز',unit:'مورد',unitPrice:180000,qtyDef:1}
+    ]
+  },
+  banner:{
+    label:'چاپ بنر',chip:'بنر',shop:'چاپخانه دیجیتال نشان',icon:'banner',
+    title:'محاسبه‌گر چاپ بنر و تبلیغات',
+    note:'عرض و ارتفاع بنر را به متر وارد کنید. محیط تقریبی برای پانچ و قاب برابر است با ۲ × (عرض + ارتفاع).',
+    wLabel:'عرض بنر (متر)',wDef:3,hDef:2,hMin:0.3,hMax:30,m2Label:'مترمربع',
+    tiers:[
+      {id:'shine',name:'بنر شاین ۲۶۰ گرمی',desc:'اقتصادی برای فضای داخلی',price:135000},
+      {id:'laminated',name:'بنر لمینت مات',desc:'ضدآب و ضدخش',price:195000},
+      {id:'foam',name:'فوم‌برد ۵ میلی‌متری',desc:'ضخیم و شیک',price:420000},
+      {id:'backlit',name:'بنر بک‌لایت',desc:'مخصوص تابلوهای نورانی',price:560000}
+    ],
+    defTier:'laminated',
+    wasteDef:10,installDef:70000,
+    extras:[
+      {id:'frame',name:'قاب فلزی و پانچ لبه (بر اساس محیط)',unit:'متر',unitPrice:45000,qtyDef:10,perimeter:true},
+      {id:'stand',name:'پایه استند / قاب ایستاده',unit:'عدد',unitPrice:780000,qtyDef:0}
+    ]
+  }
+};
+const TYPES=['cabinet','curtain','glass','banner'];
+const TYPE_ALIASES={'کابینت':'cabinet','cabinet':'cabinet','پرده':'curtain','curtain':'curtain','شیشه':'glass','شیشه دوجداره':'glass','glass':'glass','بنر':'banner','banner':'banner','چاپ بنر':'banner'};
+
+/* ---------- state ---------- */
+const params=new URLSearchParams(location.search);
+const customShop=(params.get('shop')||'').trim().slice(0,60);
+const rawType=(params.get('type')||'').trim().toLowerCase();
+let type=TYPE_ALIASES[rawType]||'cabinet';
+let shop=customShop||PRESETS[type].shop;
+let state={type:type,tier:null,waste:0,install:0,discount:0,extras:{}};
+let lastResult=null;
+const nowDate=new Date();
+const jNow=toJalali(nowDate);
+const quoteNo='PF-'+jNow.jy+pad2(jNow.jm)+pad2(jNow.jd)+'-'+(100+Math.floor(Math.random()*900));
+
+/* ---------- refs ---------- */
+const shopName=$('#shopName'),shopSub=$('#shopSub'),logoBox=$('#logoBox'),mailBtn=$('#mailBtn'),typeChips=$('#typeChips');
+const presetTitle=$('#presetTitle'),presetNote=$('#presetNote'),wLabel=$('#wLabel'),hLabel=$('#hLabel'),dimsGrid=$('#dimsGrid');
+const inpW=$('#inpW'),inpH=$('#inpH'),inpPleat=$('#inpPleat'),pleatField=$('#pleatField'),tierList=$('#tierList'),inpWaste=$('#inpWaste'),inpInstall=$('#inpInstall');
+const extrasList=$('#extrasList'),inpCustomer=$('#inpCustomer'),inpDiscount=$('#inpDiscount'),calcError=$('#calcError');
+const totalToman=$('#totalToman'),totalRial=$('#totalRial'),roundNote=$('#roundNote'),breakdown=$('#breakdown');
+const copyBtn=$('#copyBtn'),printBtn=$('#printBtn'),barCopyBtn=$('#barCopyBtn'),bbTotal=$('#bbTotal');
+const sheet=$('#printSheet'),toastEl=$('#toast');
+
+/* ---------- toast / clipboard ---------- */
+let toastTimer=null;
+function toast(msg){
+  toastEl.textContent=msg;toastEl.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2200);
+}
+async function copyText(text){
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return true;}}catch(e){}
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok;
+  }catch(e){return false;}
+}
+
+/* ---------- header ---------- */
+function updateUrl(){
+  const p=new URLSearchParams();
+  if(customShop)p.set('shop',customShop);
+  p.set('type',type);
+  try{history.replaceState(null,'',location.pathname+'?'+p.toString());}catch(e){}
+}
+function renderHeader(){
+  shopName.textContent=shop;
+  shopSub.textContent='محاسبه‌گر اختصاصی قیمت — '+PRESETS[type].label;
+  document.title='محاسبه‌گر قیمت — '+shop;
+  mailBtn.href='mailto:ehsaneramaroon@gmail.com?subject='+encodeURIComponent('استعلام قیمت — '+shop);
+  logoBox.replaceChildren(icon(PRESETS[type].icon));
+  typeChips.replaceChildren();
+  TYPES.forEach(t=>{
+    typeChips.append(el('button',{type:'button',class:'type-chip'+(t===type?' active':''),text:PRESETS[t].chip,'aria-pressed':t===type?'true':'false',onclick:()=>{if(t!==type)setType(t);}}));
+  });
+}
+function setType(t){
+  type=t;
+  shop=customShop||PRESETS[t].shop;
+  updateUrl();
+  renderHeader();
+  applyPreset();
+}
+
+/* ---------- render tiers / extras ---------- */
+function renderTiers(){
+  const P=PRESETS[type];
+  tierList.replaceChildren();
+  P.tiers.forEach(t=>{
+    const sel=state.tier===t.id;
+    tierList.append(el('button',{type:'button',class:'tier-btn'+(sel?' selected':''),role:'radio','aria-checked':sel?'true':'false',
+      onclick:()=>{if(state.tier!==t.id){state.tier=t.id;renderTiers();recalc();}}
+    },
+      el('span',{class:'radio','aria-hidden':'true'}),
+      el('span',{class:'tier-main'},el('span',{class:'tier-name',text:t.name}),el('span',{class:'tier-desc',text:t.desc})),
+      el('span',{class:'tier-price'},fmtNum(t.price)+' تومان',el('small',{text:'هر '+P.m2Label}))
+    ));
+  });
+}
+function renderExtras(){
+  const P=PRESETS[type];
+  extrasList.replaceChildren();
+  P.extras.forEach(ex=>{
+    const main=el('div',{class:'extra-main'},
+      el('span',{class:'extra-name',text:ex.name}),
+      el('span',{class:'extra-price',text:fmtNum(ex.unitPrice)+' تومان به ازای هر '+ex.unit})
+    );
+    if(ex.perimeter){
+      main.append(el('span',{class:'extra-hint',id:'exhint-'+ex.id,text:'محیط تقریبی: —'}));
+    }
+    extrasList.append(el('div',{class:'extra-row'},
+      main,
+      el('input',{class:'extra-qty','data-ex':ex.id,id:'ex-'+ex.id,type:'text',inputmode:'decimal',autocomplete:'off',value:String(ex.qtyDef),'aria-label':'تعداد '+ex.name,oninput:()=>recalc()}),
+      el('span',{class:'extra-unit',text:ex.unit})
+    ));
+  });
+}
+function applyPreset(){
+  const P=PRESETS[type];
+  presetTitle.textContent=P.title;
+  presetNote.textContent=P.note;
+  wLabel.textContent=P.wLabel;
+  hLabel.textContent='ارتفاع (متر)';
+  inpW.value=String(P.wDef);
+  inpH.value=String(P.hDef);
+  pleatField.hidden=!P.pleat;
+  dimsGrid.classList.toggle('cols3',!!P.pleat);
+  inpPleat.value=String(P.pleatDef||2);
+  inpWaste.value=String(P.wasteDef);
+  inpInstall.value=String(P.installDef);
+  inpDiscount.value='0';
+  inpCustomer.value='';
+  state={type:type,tier:P.defTier,waste:P.wasteDef,install:P.installDef,discount:0,extras:{}};
+  renderTiers();
+  renderExtras();
+  recalc();
+}
+
+/* ---------- calculation ---------- */
+function compute(w,h,pleat,waste,installRate,discount,extraQty){
+  const P=PRESETS[type];
+  const area=w*h;
+  const matArea=area*pleat;
+  const tier=P.tiers.find(t=>t.id===state.tier)||P.tiers[0];
+  const base=matArea*tier.price;
+  const wastage=base*waste/100;
+  const install=area*installRate;
+  const extraRows=[];
+  let extrasTotal=0;
+  P.extras.forEach(ex=>{
+    const qty=extraQty[ex.id];
+    if(isFinite(qty)&&qty>0){
+      const amt=qty*ex.unitPrice;
+      extrasTotal+=amt;
+      extraRows.push({ex:ex,qty:qty,amt:amt});
+    }
+  });
+  const subtotal=base+wastage+install+extrasTotal;
+  const disc=Math.min(Math.max(0,discount),subtotal);
+  const rawTotal=Math.max(0,subtotal-disc);
+  const roundedTotal=Math.round(rawTotal/10000)*10000;
+  const roundDiff=roundedTotal-rawTotal;
+  return {P:P,w:w,h:h,pleat:pleat,area:area,matArea:matArea,tier:tier,waste:waste,installRate:installRate,base:base,wastage:wastage,install:install,extraRows:extraRows,extrasTotal:extrasTotal,subtotal:subtotal,discount:disc,rawTotal:rawTotal,roundedTotal:roundedTotal,roundDiff:roundDiff,rial:roundedTotal*10};
+}
+
+let invalidShown=false;
+function recalc(){
+  const P=PRESETS[type];
+  const w=parseNum(inpW.value),h=parseNum(inpH.value);
+  const pleatRaw=parseNum(inpPleat.value);
+  const pleat=P.pleat?pleatRaw:1;
+  const wasteRaw=parseNum(inpWaste.value);
+  const installRaw=parseNum(inpInstall.value);
+  const discountRaw=parseNum(inpDiscount.value);
+  const extraQty={};
+  P.extras.forEach(ex=>{
+    const inp=document.getElementById('ex-'+ex.id);
+    extraQty[ex.id]=inp?parseNum(inp.value):NaN;
+  });
+  // perimeter hints
+  P.extras.forEach(ex=>{
+    if(ex.perimeter){
+      const hint=document.getElementById('exhint-'+ex.id);
+      if(hint)hint.textContent='محیط تقریبی: '+((isFinite(w)&&isFinite(h)&&w>0&&h>0)?(fmtAny(2*(w+h))+' '+ex.unit):'—');
+    }
+  });
+  let err='';
+  if(!(isFinite(w)&&w>0&&w<=100)||!(isFinite(h)&&h>0&&h<=100)){err='عرض و ارتفاع را به متر و بزرگ‌تر از صفر وارد کنید (حداکثر ۱۰۰ متر).';}
+  else if(P.pleat&&!(isFinite(pleatRaw)&&pleatRaw>=1&&pleatRaw<=3)){err='ضریب چین‌خوابی باید بین ۱ تا ۳ باشد.';}
+  else if(!(isFinite(wasteRaw)&&wasteRaw>=0&&wasteRaw<=50)){err='درصد پرت باید بین ۰ تا ۵۰ باشد.';}
+  else if(!(isFinite(installRaw)&&installRaw>=0)){err='اجرت نصب را به تومان و نامنفی وارد کنید.';}
+  else if(!(isFinite(discountRaw)&&discountRaw>=0)){err='تخفیف را به تومان و نامنفی وارد کنید.';}
+  else{
+    for(const ex of P.extras){
+      if(!(isFinite(extraQty[ex.id])&&extraQty[ex.id]>=0)){err='تعداد «'+ex.name+'» را به عدد نامنفی وارد کنید.';break;}
+    }
+  }
+  calcError.hidden=!err;
+  calcError.textContent=err;
+  if(err){renderInvalid();return;}
+  const r=compute(w,h,pleat,wasteRaw,installRaw,discountRaw,extraQty);
+  lastResult=r;
+  renderResult(r);
+  renderProforma(r);
+}
+
+/* ---------- render result ---------- */
+function bdRow(label,sub,value,cls){
+  return el('div',{class:'bd-row'+(cls?' '+cls:'')},
+    el('div',{class:'bd-label'},label,sub?el('span',{class:'bd-sub',text:sub}):null),
+    el('div',{class:'bd-val',text:value})
+  );
+}
+function renderInvalid(){
+  lastResult=null;
+  totalToman.textContent='—';
+  totalRial.textContent='';
+  roundNote.textContent='';
+  breakdown.replaceChildren(el('div',{class:'bd-empty',text:'برای دیدن برآورد، مقادیر را کامل و درست وارد کنید.'}));
+  bbTotal.textContent='—';
+  copyBtn.disabled=true;printBtn.disabled=true;barCopyBtn.disabled=true;
+  sheet.replaceChildren(el('div',{class:'pf-empty',text:'برای مشاهدهٔ پیش‌فاکتور، ابعاد و مقادیر را درست وارد کنید.'}));
+}
+function renderResult(r){
+  const P=r.P;
+  totalToman.textContent=fmtNum(r.roundedTotal);
+  totalRial.textContent='معادل '+fmtNum(r.rial)+' ریال';
+  let rn='رُند به نزدیک‌ترین ۱۰٬۰۰۰ تومان';
+  if(Math.abs(r.roundDiff)>0.5){
+    rn+=' (اختلاف '+(r.roundDiff>0?'+':'−')+fmtToman(Math.abs(r.roundDiff))+' نسبت به جمع اجزا)';
+  }else{
+    rn+=' · بدون تغییر';
+  }
+  roundNote.textContent=rn;
+  const rows=[];
+  const dimTxt=fmtAny(r.w)+' × '+fmtAny(r.h)+' متر = '+fmtAny(r.area)+' '+P.m2Label;
+  rows.push(bdRow('متریال — '+r.tier.name,
+    (r.pleat>1?('پارچه: '+fmtAny(r.area)+' × '+faDigits(r.pleat)+' = '+fmtAny(r.matArea)+' '+P.m2Label+' · '):(dimTxt+' · '))+'نرخ '+fmtNum(r.tier.price)+' تومان',
+    fmtToman(r.base)));
+  if(r.wastage>0){
+    rows.push(bdRow('پرت و ضایعات ('+faDigits(r.waste)+'٪)','روی مبلغ متریال',fmtToman(r.wastage)));
+  }
+  if(r.install>0){
+    rows.push(bdRow('اجرت نصب',fmtAny(r.area)+' '+P.m2Label+' × '+fmtNum(r.installRate)+' تومان',fmtToman(r.install)));
+  }
+  r.extraRows.forEach(row=>{
+    rows.push(bdRow(row.ex.name,fmtAny(row.qty)+' '+row.ex.unit+' × '+fmtNum(row.ex.unitPrice)+' تومان',fmtToman(row.amt)));
+  });
+  rows.push(bdRow('جمع اجزا','',fmtToman(r.subtotal),'is-subtotal'));
+  if(r.discount>0)rows.push(bdRow('تخفیف','',('− '+fmtToman(r.discount)),'is-discount'));
+  if(Math.abs(r.roundDiff)>0.5)rows.push(bdRow('رُند قیمت','',(r.roundDiff>0?'+ ':'− ')+fmtToman(Math.abs(r.roundDiff)),'is-round'));
+  breakdown.replaceChildren(...rows);
+  bbTotal.replaceChildren(fmtNum(r.roundedTotal),el('small',{text:' تومان'}));
+  copyBtn.disabled=false;printBtn.disabled=false;barCopyBtn.disabled=false;
+}
+
+/* ---------- proforma ---------- */
+function renderProforma(r){
+  const P=r.P;
+  const customer=(inpCustomer.value.trim()||'مشتری محترم');
+  const dateStr=jDateStr(new Date());
+  const head=el('div',{class:'pf-head'},
+    el('div',null,
+      el('div',{class:'pf-shop',text:shop}),
+      el('div',{class:'pf-sub',text:P.title})
+    ),
+    el('div',{class:'pf-meta'},
+      el('div',{class:'pf-doc',text:'پیش‌فاکتور فروش'}),
+      el('div',{text:'شماره: '+quoteNo}),
+      el('div',{text:'تاریخ: '+dateStr})
+    )
+  );
+  const cust=el('div',{class:'pf-cust'},
+    el('span',{text:'مشتری: '+customer}),
+    el('span',{text:'اعتبار پیش‌فاکتور: ۷ روز'})
+  );
+  const tbody=el('tbody');
+  tbody.append(el('tr',null,
+    el('td',{text:r.tier.name}),
+    el('td',{text:fmtAny(r.matArea)+' '+P.m2Label+(r.pleat>1?(' (ضریب '+faDigits(r.pleat)+')'):'')}),
+    el('td',{text:fmtNum(r.tier.price)+' / م²'}),
+    el('td',{text:fmtNum(r.base)})
+  ));
+  if(r.wastage>0){
+    tbody.append(el('tr',null,
+      el('td',{text:'پرت و ضایعات'}),
+      el('td',{text:faDigits(r.waste)+'٪'}),
+      el('td',{text:'—'}),
+      el('td',{text:fmtNum(r.wastage)})
+    ));
+  }
+  if(r.install>0){
+    tbody.append(el('tr',null,
+      el('td',{text:'اجرت نصب'}),
+      el('td',{text:fmtAny(r.area)+' '+P.m2Label}),
+      el('td',{text:fmtNum(r.installRate)+' / م²'}),
+      el('td',{text:fmtNum(r.install)})
+    ));
+  }
+  r.extraRows.forEach(row=>{
+    tbody.append(el('tr',null,
+      el('td',{text:row.ex.name}),
+      el('td',{text:fmtAny(row.qty)+' '+row.ex.unit}),
+      el('td',{text:fmtNum(row.ex.unitPrice)}),
+      el('td',{text:fmtNum(row.amt)})
+    ));
+  });
+  if(r.discount>0||Math.abs(r.roundDiff)>0.5){
+    tbody.append(el('tr',{class:'pf-sub-row'},
+      el('td',{colspan:'3',text:'جمع اجزا'}),
+      el('td',{text:fmtNum(r.subtotal)})
+    ));
+  }
+  if(r.discount>0){
+    tbody.append(el('tr',{class:'pf-disc'},
+      el('td',{colspan:'3',text:'تخفیف'}),
+      el('td',{text:'− '+fmtNum(r.discount)})
+    ));
+  }
+  if(Math.abs(r.roundDiff)>0.5){
+    tbody.append(el('tr',null,
+      el('td',{colspan:'3',text:'رُند قیمت'}),
+      el('td',{text:(r.roundDiff>0?'+ ':'− ')+fmtNum(Math.abs(r.roundDiff))})
+    ));
+  }
+  tbody.append(el('tr',{class:'pf-final'},
+    el('td',{colspan:'3',text:'جمع کل'}),
+    el('td',{text:fmtNum(r.roundedTotal)})
+  ));
+  const table=el('table',{class:'pf-table'},
+    el('thead',null,el('tr',null,el('th',{text:'شرح'}),el('th',{text:'مقدار'}),el('th',{text:'نرخ واحد (تومان)'}),el('th',{text:'مبلغ (تومان)'}))),
+    tbody
+  );
+  const totals=el('div',{class:'pf-totals'},
+    el('span',{class:'pf-total-main',text:'جمع کل: '+fmtToman(r.roundedTotal)}),
+    el('span',{class:'pf-rial',text:'معادل '+fmtNum(r.rial)+' ریال'})
+  );
+  const terms=el('div',{class:'pf-terms'},
+    el('strong',{text:'شرایط: '}),
+    'این پیش‌فاکتور بر اساس نرخ روز محاسبه شده و تا ۷ روز اعتبار دارد. شروع کار پس از تأیید و پرداخت بیعانهٔ ۵۰٪ انجام می‌شود. قیمت‌ها با تغییر نرخ مواد اولیه ممکن است به‌روزرسانی شود. ابعاد نهایی پس از بازدید یا اندازه‌گیری دقیق تثبیت می‌شود.'
+  );
+  const foot=el('div',{class:'pf-foot',text:'ارتباط: ehsaneramaroon@gmail.com · این پیش‌فاکتور به‌صورت خودکار توسط '+shop+' تولید شده است.'});
+  sheet.replaceChildren(head,cust,table,totals,terms,foot);
+}
+
+/* ---------- quote text ---------- */
+function buildQuoteText(r){
+  const customer=(inpCustomer.value.trim()||'مشتری محترم');
+  const lines=[];
+  lines.push('پیش‌فاکتور '+shop+' — '+jDateStr(new Date()));
+  lines.push('شماره: '+quoteNo+' | مشتری: '+customer);
+  lines.push('ابعاد: '+fmtAny(r.w)+' × '+fmtAny(r.h)+' متر = '+fmtAny(r.area)+' '+r.P.m2Label+(r.pleat>1?(' (پارچه با ضریب چین '+faDigits(r.pleat)+': '+fmtAny(r.matArea)+' '+r.P.m2Label+')'):''));
+  lines.push('— متریال '+r.tier.name+': '+fmtAny(r.matArea)+' '+r.P.m2Label+' × '+fmtNum(r.tier.price)+' = '+fmtToman(r.base));
+  if(r.wastage>0)lines.push('— پرت و ضایعات '+faDigits(r.waste)+'٪: '+fmtToman(r.wastage));
+  if(r.install>0)lines.push('— اجرت نصب: '+fmtAny(r.area)+' '+r.P.m2Label+' × '+fmtNum(r.installRate)+' = '+fmtToman(r.install));
+  r.extraRows.forEach(row=>{
+    lines.push('— '+row.ex.name+': '+fmtAny(row.qty)+' '+row.ex.unit+' × '+fmtNum(row.ex.unitPrice)+' = '+fmtToman(row.amt));
+  });
+  if(r.discount>0||Math.abs(r.roundDiff)>0.5)lines.push('جمع اجزا: '+fmtToman(r.subtotal));
+  if(r.discount>0)lines.push('تخفیف: −'+fmtToman(r.discount));
+  if(Math.abs(r.roundDiff)>0.5)lines.push('رُند قیمت: '+(r.roundDiff>0?'+':'−')+fmtToman(Math.abs(r.roundDiff)));
+  lines.push('جمع کل: '+fmtToman(r.roundedTotal)+' (معادل '+fmtNum(r.rial)+' ریال)');
+  lines.push('اعتبار پیش‌فاکتور: ۷ روز · ارتباط: ehsaneramaroon@gmail.com');
+  return lines.join('\n');
+}
+async function doCopy(){
+  if(!lastResult){toast('ابتدا ابعاد را درست وارد کنید');return;}
+  const ok=await copyText(buildQuoteText(lastResult));
+  toast(ok?'متن پیش‌فاکتور کپی شد':'کپی نشد؛ متن را از پیش‌نمایش انتخاب کنید');
+}
+
+/* ---------- events ---------- */
+[inpW,inpH,inpPleat,inpWaste,inpInstall,inpDiscount,inpCustomer].forEach(inp=>{
+  inp.addEventListener('input',recalc);
+});
+copyBtn.addEventListener('click',doCopy);
+barCopyBtn.addEventListener('click',doCopy);
+printBtn.addEventListener('click',()=>{if(!lastResult){toast('ابتدا ابعاد را درست وارد کنید');return;}try{window.print();}catch(e){toast('چاپ در این محیط ممکن نیست');}});
+
+/* ---------- init ---------- */
+renderHeader();
+updateUrl();
+applyPreset();
+
+})();
+</script>
+</body>
+</html>

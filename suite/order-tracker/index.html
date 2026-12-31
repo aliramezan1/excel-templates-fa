@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>پیگیری سفارش — موبایل‌سنتر آریا</title>
+<meta name="description" content="پنل پیگیری وضعیت سفارش و تعمیرگاه: جست‌وجو با کد پیگیری، مراحل پیشرفت، ریز هزینه‌ها و پنل مدیریت.">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4ed8'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M32 23v10l6 4' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;background:#dbe4f0;color:#0f172a;font-size:14px;line-height:1.75;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,dl,dd{margin:0}
+.phone{max-width:480px;margin:0 auto;min-height:100vh;background:#f2f5fb;box-shadow:0 0 70px rgba(15,23,42,.14);position:relative;padding-bottom:20px;overflow:hidden}
+.hero{background:linear-gradient(155deg,#172554 0%,#1d4ed8 55%,#3b82f6 100%);color:#fff;padding:16px 16px 30px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.2),transparent 66%);top:-130px;left:-70px;pointer-events:none}
+.brand-row{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.logo{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.17);display:grid;place-items:center;flex:none}
+.logo svg{width:24px;height:24px}
+.brand-text{flex:1;min-width:0}
+.brand-text h1{font-size:17px;font-weight:800;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-text p{font-size:11.5px;opacity:.82;line-height:1.5}
+.mail-btn{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.15);display:grid;place-items:center;color:#fff;flex:none;text-decoration:none}
+.mail-btn svg{width:19px;height:19px}
+.type-chips{display:flex;gap:6px;margin-top:14px;position:relative;z-index:1;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.type-chips::-webkit-scrollbar{display:none}
+.type-chip{border:0;background:rgba(255,255,255,.14);color:#e0e7ff;padding:5px 13px;border-radius:999px;font-size:11.5px;white-space:nowrap;flex:none;transition:background .15s}
+.type-chip.active{background:#fff;color:#1d4ed8;font-weight:700}
+main{padding:0 14px}
+.tabs-wrap{margin:-20px 2px 14px;position:relative;z-index:2;display:flex;background:#fff;border-radius:16px;padding:4px;box-shadow:0 8px 22px rgba(15,23,42,.1);border:1px solid #e8edf6}
+.tab-btn{flex:1;border:0;background:transparent;padding:9px 6px;border-radius:12px;font-weight:600;font-size:13px;color:#64748b;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
+.tab-btn svg{width:16px;height:16px}
+.tab-btn.active{background:#1d4ed8;color:#fff;box-shadow:0 4px 12px rgba(29,78,216,.3)}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(15,23,42,.05);border:1px solid #e8edf6;margin-bottom:14px}
+.field-label{display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:7px}
+.lookup-row{display:flex;gap:8px}
+.code-input{flex:1;min-width:0;height:48px;border:1.5px solid #d6deeb;border-radius:13px;padding:0 14px;font-size:19px;font-weight:800;letter-spacing:1px;text-align:center;background:#f8fafc;outline:none;transition:.15s}
+.code-input:focus{border-color:#2563eb;background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+.btn{border:0;border-radius:13px;padding:11px 18px;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .1s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:17px;height:17px}
+.btn-primary{background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;box-shadow:0 6px 14px rgba(37,99,235,.28)}
+.btn-ghost{background:#eef3fd;color:#1d4ed8}
+.btn-block{width:100%;height:46px;margin-top:12px}
+.quick-row{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.quick-label{font-size:11.5px;color:#64748b}
+.quick-chips{display:flex;gap:6px;flex-wrap:wrap}
+.code-chip{border:1px solid #d6deeb;background:#f8fafc;border-radius:999px;padding:3px 13px;font-size:12px;font-weight:700;color:#1d4ed8;transition:.15s}
+.code-chip:hover{background:#eef3fd;border-color:#bfd3fb}
+.field-error{color:#b91c1c;font-size:12px;margin-top:9px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:7px 11px}
+.empty-card{text-align:center;padding:30px 22px;color:#64748b}
+.empty-icon{width:58px;height:58px;border-radius:50%;background:#eef3fd;color:#2563eb;display:grid;place-items:center;margin:0 auto 12px}
+.empty-icon svg{width:26px;height:26px}
+.empty-card strong{display:block;color:#1e293b;font-size:14px;margin-bottom:4px}
+.empty-card p{font-size:12.5px;line-height:1.9}
+.result-card{padding:0;overflow:hidden}
+.ticket-top{display:flex;align-items:flex-start;gap:10px;padding:16px 16px 12px}
+.ticket-main{flex:1;min-width:0}
+.code-pill{display:inline-block;font-size:10.5px;font-weight:700;color:#1d4ed8;background:#e8efff;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.ticket-title{font-size:16px;font-weight:800;line-height:1.55}
+.ticket-sub{font-size:11.5px;color:#64748b;margin-top:2px}
+.status-badge{font-size:10.5px;font-weight:800;border-radius:999px;padding:4px 11px;white-space:nowrap;flex:none;margin-top:2px}
+.status-badge.ready{background:#dcfce7;color:#166534;animation:pulse 1.9s infinite}
+.status-badge.progress{background:#dbeafe;color:#1e40af}
+.status-badge.new{background:#fef3c7;color:#92400e}
+.status-badge.done{background:#e2e8f0;color:#475569}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.ready-banner{margin:0 14px 12px;background:linear-gradient(135deg,#dcfce7,#f0fdf4);border:1px solid #bbf7d0;border-radius:14px;padding:11px 12px;display:flex;gap:10px;align-items:center}
+.ready-icon{width:36px;height:36px;border-radius:12px;background:#16a34a;color:#fff;display:grid;place-items:center;flex:none}
+.ready-icon svg{width:20px;height:20px}
+.ready-text strong{display:block;font-size:13px;color:#166534}
+.ready-text p{font-size:11.5px;color:#15803d;line-height:1.8}
+.done-banner{margin:0 14px 12px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:14px;padding:11px 12px;display:flex;gap:10px;align-items:center;color:#475569}
+.done-banner > svg{width:22px;height:22px;color:#64748b;flex:none}
+.done-banner strong{display:block;font-size:12.5px}
+.done-banner p{font-size:11.5px}
+.progress-wrap{padding:2px 16px 14px;border-bottom:1px dashed #e2e8f0}
+.progress-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11px;color:#64748b;margin-bottom:11px}
+.progress-head strong{color:#1d4ed8;font-weight:800}
+.stepper{display:flex}
+.step{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:0}
+.step::before{content:"";position:absolute;top:11px;left:50%;width:100%;height:3px;background:#e2e8f0;z-index:0}
+.step:first-child::before{display:none}
+.step.done::before,.step.current::before{background:#2563eb}
+.step .dot{width:24px;height:24px;border-radius:50%;background:#eef2f7;border:2px solid #d6deeb;display:grid;place-items:center;position:relative;z-index:1;color:#94a3b8;font-size:10px;font-weight:700;line-height:1}
+.step.done .dot{background:#2563eb;border-color:#2563eb;color:#fff}
+.step.current .dot{background:#fff;border-color:#2563eb;color:#1d4ed8;box-shadow:0 0 0 4px rgba(37,99,235,.14)}
+.result-card.ok .step.current .dot{border-color:#16a34a;color:#15803d;box-shadow:0 0 0 4px rgba(22,163,74,.15)}
+.step .s-label{font-size:9px;color:#94a3b8;line-height:1.35}
+.step.done .s-label{color:#475569}
+.step.current .s-label{color:#1d4ed8;font-weight:800}
+.result-card.ok .step.current .s-label{color:#15803d}
+.sect{padding:13px 16px;border-bottom:1px dashed #e2e8f0}
+.sect:last-child{border-bottom:0}
+.sect-title{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#334155;margin-bottom:9px}
+.sect-title::before{content:"";width:4px;height:14px;border-radius:4px;background:#2563eb;flex:none}
+.mini-tag{font-size:9.5px;font-weight:700;color:#92400e;background:#fef3c7;border-radius:999px;padding:1px 8px;margin-inline-start:2px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:12.5px}
+.kv dt{color:#64748b}
+.kv dd{font-weight:600;color:#1e293b}
+.tl{list-style:none;margin:0;padding:0}
+.tl-item{position:relative;padding:0 22px 13px 0}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;right:6px;top:15px;bottom:-3px;width:2px;background:#e2e8f0}
+.tl-item:last-child::before{display:none}
+.tl-item::after{content:"";position:absolute;right:1px;top:5px;width:12px;height:12px;border-radius:50%;background:#2563eb;border:2px solid #fff;box-shadow:0 0 0 2px #bfdbfe}
+.tl-item.latest::after{background:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.22)}
+.result-card.ok .tl-item.latest::after{background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.22)}
+.tl-time{font-size:10.5px;color:#64748b}
+.tl-title{font-size:12.5px;font-weight:700;color:#1e293b}
+.tl-note{font-size:11.5px;color:#475569;line-height:1.85}
+.next-step{font-size:11.5px;color:#64748b;margin-top:9px;background:#f8fafc;border:1px dashed #d6deeb;border-radius:10px;padding:6px 11px}
+.cost-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.cost-table td{padding:5px 0;vertical-align:top}
+.cost-table td:first-child{color:#475569;padding-inline-end:10px}
+.cost-table td:last-child{text-align:left;font-weight:700;white-space:nowrap}
+.cost-table tr.cost-total td{border-top:1px solid #e2e8f0;padding-top:9px;font-weight:800;font-size:13.5px;color:#0f172a}
+.cost-table tr.cost-paid td{color:#64748b;font-weight:600}
+.cost-table tr.cost-rest td{color:#1d4ed8;font-weight:800}
+.support-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.support-text{font-size:11.5px;color:#64748b}
+.mail-link{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#1d4ed8;background:#eef3fd;border-radius:11px;padding:7px 12px;text-decoration:none}
+.mail-link svg{width:15px;height:15px}
+.card-title{font-size:14px;font-weight:800;color:#0f172a;margin-bottom:3px}
+.card-hint{font-size:11.5px;color:#64748b;margin-bottom:11px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field-full{grid-column:1/-1}
+.field label{font-size:11.5px;font-weight:700;color:#334155}
+.field input,.field select,.field textarea{height:42px;border:1.5px solid #d6deeb;border-radius:12px;padding:0 12px;background:#f8fafc;outline:none;font-size:13px;width:100%;transition:.15s}
+.field textarea{height:auto;padding:9px 12px;resize:vertical;line-height:1.8}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#2563eb;background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.1)}
+.success-box{margin-top:13px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:12px 13px}
+.success-head{font-size:12.5px;font-weight:700;color:#166534}
+.success-code{font-size:24px;font-weight:800;color:#065f46;letter-spacing:1px;line-height:1.5}
+.success-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.success-actions .btn{padding:8px 13px;font-size:12px}
+.order-list{display:flex;flex-direction:column;gap:8px}
+.order-row{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:10px 12px;transition:.15s}
+.order-row.selected{border-color:#2563eb;background:#eef4ff}
+.order-code{font-weight:800;font-size:11.5px;color:#1d4ed8;background:#e2ecff;border-radius:8px;padding:2px 8px;flex:none}
+.order-info{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.55;overflow:hidden}
+.order-name{display:block;font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.order-sub{display:block;font-size:11px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.order-status{font-size:9.5px;font-weight:800;border-radius:999px;padding:2px 8px;flex:none;white-space:nowrap}
+.order-status.ready{background:#dcfce7;color:#166534}
+.order-status.progress{background:#dbeafe;color:#1e40af}
+.order-status.new{background:#fef3c7;color:#92400e}
+.order-status.done{background:#e2e8f0;color:#475569}
+.update-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.update-head strong{font-size:13px}
+.update-head span{font-size:11.5px;color:#64748b}
+.sms-box{width:100%;min-height:104px;border-radius:12px;border:1.5px dashed #c7d2fe;background:#f5f8ff;padding:10px 12px;font-size:12px;line-height:1.9;resize:none;white-space:pre-wrap}
+.sms-actions{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.sms-actions .btn{padding:8px 13px;font-size:12px}
+.sub-label{font-size:11.5px;font-weight:700;color:#334155;margin:13px 0 6px;display:block}
+.reset-row{text-align:center;padding:2px 0 8px}
+.link-btn{border:0;background:transparent;color:#64748b;font-size:11.5px;text-decoration:underline;text-underline-offset:3px;padding:6px 8px}
+.page-foot{padding:6px 18px 0;font-size:10.5px;color:#94a3b8;text-align:center;line-height:1.9}
+.page-foot a{color:#64748b;text-decoration:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#0f172a;color:#fff;padding:9px 18px;border-radius:999px;font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 8px 24px rgba(15,23,42,.3);white-space:nowrap;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (min-width:520px){.phone{margin:22px auto;min-height:calc(100vh - 44px);border-radius:30px}}
+.print-only{display:none}
+@media print{
+  @page{size:A5;margin:14mm}
+  body{background:#fff !important}
+  body > *{display:none !important}
+  body > #printArea{display:block !important;padding:0;font-size:15px;line-height:2.2;color:#111;background:#fff}
+  body > #printArea .pa-title{font-size:13px;font-weight:800;color:#1d4ed8;border-bottom:1.5px solid #1d4ed8;padding-bottom:8px;margin-bottom:12px}
+  body > #printArea .pa-body{white-space:pre-wrap}
+  body > #printArea .pa-foot{margin-top:18px;font-size:11px;color:#555;border-top:1px dashed #999;padding-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="phone">
+  <header class="hero">
+    <div class="brand-row">
+      <div class="logo" id="logoBox" aria-hidden="true"></div>
+      <div class="brand-text">
+        <h1 id="shopName">موبایل‌سنتر آریا</h1>
+        <p id="shopSub">پنل پیگیری سفارش و تعمیرگاه</p>
+      </div>
+      <a class="mail-btn" id="mailBtn" href="mailto:ehsaneramaroon@gmail.com" aria-label="ارتباط ایمیلی با فروشگاه">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+      </a>
+    </div>
+    <div class="type-chips" id="typeChips" role="group" aria-label="انتخاب صنف نمونه"></div>
+  </header>
+  <main>
+    <div class="tabs-wrap" role="tablist" aria-label="بخش‌های پنل">
+      <button type="button" class="tab-btn active" id="tabCustomer" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        پیگیری سفارش
+      </button>
+      <button type="button" class="tab-btn" id="tabAdmin" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2.5"/></svg>
+        پنل مدیریت
+      </button>
+    </div>
+
+    <section id="customerView" class="view" aria-label="پیگیری سفارش مشتری">
+      <div class="card lookup-card">
+        <label class="field-label" for="codeInput">کد پیگیری سفارش</label>
+        <div class="lookup-row">
+          <input id="codeInput" class="code-input" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="مثلاً ۱۰۴۲" aria-describedby="lookupError">
+          <button type="button" id="trackBtn" class="btn btn-primary">پیگیری</button>
+        </div>
+        <div class="quick-row">
+          <span class="quick-label">کدهای نمونه:</span>
+          <div id="quickChips" class="quick-chips"></div>
+        </div>
+        <p id="lookupError" class="field-error" role="alert" hidden></p>
+      </div>
+      <div id="resultArea"></div>
+      <div id="emptyArea" class="card empty-card" hidden>
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </div>
+        <strong>کد پیگیری را وارد کنید</strong>
+        <p>کد پیگیری روی رسید یا پیامک شما درج شده است. برای امتحان، یکی از کدهای نمونه (۱۰۴۲، ۱۰۴۳ یا ۱۰۴۴) را بزنید.</p>
+      </div>
+    </section>
+
+    <section id="adminView" class="view" aria-label="پنل مدیریت سفارش‌ها" hidden>
+      <div class="card">
+        <h2 class="card-title">افزودن سفارش جدید</h2>
+        <p class="card-hint">پس از ثبت، کد پیگیری به‌صورت خودکار ساخته می‌شود.</p>
+        <form id="newOrderForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="newCustomer">نام مشتری</label><input id="newCustomer" type="text" maxlength="60" autocomplete="off" placeholder="مثلاً علی رضایی"></div>
+            <div class="field"><label for="newItem">کالا / دستگاه</label><input id="newItem" type="text" maxlength="80" autocomplete="off" placeholder="مثلاً آیفون ۱۴"></div>
+            <div class="field field-full"><label for="newTitle">شرح سفارش / مشکل</label><input id="newTitle" type="text" maxlength="90" autocomplete="off" placeholder="مثلاً تعویض باتری"></div>
+            <div class="field"><label for="newParts">قطعات / اقلام (تومان)</label><input id="newParts" type="text" inputmode="numeric" autocomplete="off" placeholder="۰"></div>
+            <div class="field"><label for="newFee">اجرت (تومان)</label><input id="newFee" type="text" inputmode="numeric" autocomplete="off" placeholder="۰"></div>
+            <div class="field"><label for="newDeposit">بیعانه پرداختی (تومان)</label><input id="newDeposit" type="text" inputmode="numeric" autocomplete="off" placeholder="۰"></div>
+          </div>
+          <p id="newOrderError" class="field-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block">ثبت سفارش و ساخت کد پیگیری</button>
+        </form>
+        <div id="newOrderResult" class="success-box" hidden></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">سفارش‌های <span id="adminListTitle"></span></h2>
+        <p class="card-hint">روی هر سفارش بزنید تا وضعیت آن را به‌روزرسانی کنید.</p>
+        <div id="adminOrderList" class="order-list"></div>
+      </div>
+
+      <div class="card" id="updateCard">
+        <h2 class="card-title">به‌روزرسانی وضعیت</h2>
+        <div id="updateBody"></div>
+      </div>
+
+      <div class="reset-row"><button type="button" id="resetBtn" class="link-btn">بازگردانی سفارش‌های نمونهٔ این صنف</button></div>
+    </section>
+  </main>
+  <footer class="page-foot">نسخهٔ نمایشی پنل پیگیری سفارش · ارتباط: <a href="mailto:ehsaneramaroon@gmail.com">ehsaneramaroon@gmail.com</a></footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="printArea" class="print-only" aria-hidden="true"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- helpers ---------- */
+const FA_D=['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+function faDigits(s){return String(s).replace(/[0-9]/g,d=>FA_D[+d]);}
+function normDigits(s){return String(s).replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)));}
+function fmtNum(n){const v=Math.round(Number(n)||0);return faDigits(v.toLocaleString('en-US').replace(/,/g,'٬'));}
+function fmtToman(n){return fmtNum(n)+' تومان';}
+function pad2(n){return String(n).padStart(2,'0');}
+const $=(sel,root=document)=>root.querySelector(sel);
+
+function el(tag,props,...children){
+  const n=document.createElement(tag);
+  if(props){
+    for(const k in props){
+      const v=props[k];
+      if(v==null||v===false)continue;
+      if(k==='class')n.className=v;
+      else if(k==='text')n.textContent=v;
+      else if(k==='style')n.style.cssText=v;
+      else if(k.startsWith('on')&&typeof v==='function')n.addEventListener(k.slice(2),v);
+      else n.setAttribute(k,v===true?'':String(v));
+    }
+  }
+  for(const c of children.flat(Infinity)){
+    if(c==null||c===false)continue;
+    n.append(c.nodeType?c:document.createTextNode(String(c)));
+  }
+  return n;
+}
+const ICONS={
+  check:'<path d="m5 12 4.5 4.5L19 7"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
+  device:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  printer:'<path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="9" rx="2"/><path d="M7 14h10v7H7z"/>',
+  scissors:'<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 8l12 10M8 16 20 6"/>',
+  droplet:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/>'
+};
+function icon(name){
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');
+  s.setAttribute('stroke-width','2.2');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');
+  s.setAttribute('aria-hidden','true');
+  s.innerHTML=ICONS[name]||'';
+  return s;
+}
+
+/* ---------- Jalali calendar (jalaali algorithm) ---------- */
+const J_MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const WD=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
+const BREAKS=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+function _div(a,b){return Math.trunc(a/b);}
+function _mod(a,b){return a-Math.trunc(a/b)*b;}
+function jalCal(jy,withoutLeap){
+  const bl=BREAKS.length,gy=jy+621;let leapJ=-14,jp=BREAKS[0],jm,jump=0,leap,leapG,march,n;
+  for(let i=1;i<bl;i+=1){jm=BREAKS[i];jump=jm-jp;if(jy<jm)break;leapJ+=_div(jump,33)*8+_div(_mod(jump,33),4);jp=jm;}
+  n=jy-jp;
+  leapJ=leapJ+_div(n,33)*8+_div(_mod(n,33)+3,4);
+  if(_mod(jump,33)===4&&jump-n===4)leapJ+=1;
+  leapG=_div(gy,4)-_div((_div(gy,100)+1)*3,4)-150;
+  march=20+leapJ-leapG;
+  if(!withoutLeap){if(jump-n<6)n=n-jump+_div(jump+4,33)*33;leap=_mod(_mod(n+1,33)-1,4);if(leap===-1)leap=4;}
+  return {leap:leap,gy:gy,march:march};
+}
+function g2d(gy,gm,gd){
+  let d=_div((gy+_div(gm-8,6)+100100)*1461,4)+_div(153*_mod(gm+9,12)+2,5)+gd-34840408;
+  d=d-_div(_div(gy+100100+_div(gm-8,6),100)*3,4)+752;
+  return d;
+}
+function d2g(jdn){
+  let j=4*jdn+139361631;
+  j=j+_div(_div(4*jdn+183187720,146097)*3,4)*4-3908;
+  const i=_div(_mod(j,1461),4)*5+308;
+  const gd=_div(_mod(i,153),5)+1;
+  const gm=_mod(_div(i,153),12)+1;
+  const gy=_div(j,1461)-100100+_div(8-gm,6);
+  return {gy:gy,gm:gm,gd:gd};
+}
+function d2j(jdn){
+  const gy=d2g(jdn).gy;let jy=gy-621;const r=jalCal(jy,false),jdn1f=g2d(gy,3,r.march);let k=jdn-jdn1f;
+  if(k>=0){if(k<=185)return {jy:jy,jm:1+_div(k,31),jd:_mod(k,31)+1};k-=186;}
+  else{jy-=1;k+=179;if(r.leap===1)k+=1;}
+  return {jy:jy,jm:7+_div(k,30),jd:_mod(k,30)+1};
+}
+function toJalali(date){return d2j(g2d(date.getFullYear(),date.getMonth()+1,date.getDate()));}
+function jDateStr(date,withWd){
+  const j=toJalali(date);
+  const s=faDigits(j.jd)+' '+J_MONTHS[j.jm-1]+' '+faDigits(j.jy);
+  return withWd===false?s:WD[date.getDay()]+' '+s;
+}
+function jDateTimeStr(date){return jDateStr(date)+' — ساعت '+faDigits(pad2(date.getHours())+':'+pad2(date.getMinutes()));}
+function dayStart(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();}
+function dueText(d){
+  const diff=Math.round((dayStart(d)-dayStart(new Date()))/864e5);
+  const w=diff===0?'امروز':diff===1?'فردا':diff>1?faDigits(diff)+' روز دیگر':faDigits(-diff)+' روز پیش';
+  return w+' — '+jDateStr(d,false);
+}
+
+/* ---------- presets ---------- */
+const PRESETS={
+  mobile:{
+    label:'تعمیرگاه موبایل', chip:'موبایل', shop:'موبایل‌سنتر آریا', icon:'device',
+    hours:'شنبه تا پنجشنبه ۱۰ تا ۲۱', readyIndex:3,
+    steps:[
+      {label:'پذیرش و ثبت سفارش',short:'پذیرش',sms:'سفارش شما ثبت شد و در صف بررسی قرار گرفت.'},
+      {label:'عیب‌یابی و تأیید هزینه',short:'عیب‌یابی',sms:'عیب‌یابی انجام شد؛ لطفاً هزینهٔ پیشنهادی را تأیید کنید.'},
+      {label:'در حال تعمیر',short:'تعمیر',sms:'دستگاه شما در حال تعمیر است. پس از آماده شدن اطلاع می‌دهیم.'},
+      {label:'آماده تحویل',short:'آماده تحویل',sms:'دستگاه شما آماده تحویل است. لطفاً با همراه داشتن کد پیگیری مراجعه کنید.'},
+      {label:'تحویل شد',short:'تحویل',sms:'دستگاه شما تحویل داده شد. از اعتماد شما سپاسگزاریم.'}
+    ],
+    seeds:function(H){
+      return [
+        {code:'1042',customer:'رضا محمدی',item:'آیفون ۱۳ — ۱۲۸ گیگابایت',title:'تعویض گلس و باتری',step:3,deposit:500000,due:null,estimate:false,
+          costs:[{label:'گلس اورجینال',amount:850000},{label:'باتری',amount:1200000},{label:'اجرت تعمیر',amount:400000}],
+          timeline:[
+            {step:0,at:H(52),note:'دستگاه تحویل گرفته شد؛ تست اولیه و ثبت خرابی انجام شد.'},
+            {step:1,at:H(46),note:'عیب‌یابی: شکستگی گلس و افت سلامت باتری به ۷۹٪. هزینه تأیید شد.'},
+            {step:2,at:H(24),note:'گلس و باتری تعویض شد؛ تست شارژ، تاچ و دوربین موفق بود.'},
+            {step:3,at:H(3),note:'دستگاه تمیزکاری و جمع‌بندی شد و آماده تحویل است.'}
+          ]},
+        {code:'1043',customer:'سارا کاظمی',item:'سامسونگ گلکسی A54',title:'تعمیر سوکت شارژ',step:2,deposit:200000,due:H(-26),estimate:false,
+          costs:[{label:'سوکت شارژ',amount:350000},{label:'اجرت تعمیر',amount:300000}],
+          timeline:[
+            {step:0,at:H(30),note:'گوشی با مشکل شارژ نشدن تحویل گرفته شد.'},
+            {step:1,at:H(26),note:'عیب‌یابی: سوکت شارژ لق شده است. مبلغ ۶۵۰٬۰۰۰ تومان توسط مشتری تأیید شد.'},
+            {step:2,at:H(5),note:'در حال تعویض سوکت؛ تحویل فردا صبح.'}
+          ]},
+        {code:'1044',customer:'امیر حسینی',item:'شیائومی ردمی نوت ۱۲',title:'تعویض تاچ و LCD',step:1,deposit:0,due:H(-48),estimate:true,
+          costs:[{label:'تاچ و LCD (اصلی)',amount:1850000},{label:'اجرت تعمیر',amount:500000}],
+          timeline:[
+            {step:0,at:H(8),note:'گوشی با نمایشگر شکسته تحویل گرفته شد.'},
+            {step:1,at:H(6),note:'عیب‌یابی انجام شد؛ برآورد اولیه ۲٬۳۵۰٬۰۰۰ تومان است و منتظر تأیید مشتری هستیم.'}
+          ]}
+      ];
+    }
+  },
+  print:{
+    label:'چاپخانه', chip:'چاپخانه', shop:'چاپ و تبلیغات مهر', icon:'printer',
+    hours:'شنبه تا چهارشنبه ۹ تا ۱۸', readyIndex:4,
+    steps:[
+      {label:'ثبت سفارش',short:'ثبت',sms:'سفارش چاپ شما ثبت شد.'},
+      {label:'تأیید طرح',short:'تأیید طرح',sms:'طرح نهایی آماده است؛ لطفاً آن را تأیید کنید.'},
+      {label:'چاپ',short:'چاپ',sms:'سفارش شما در مرحلهٔ چاپ قرار گرفت.'},
+      {label:'برش و صحافی',short:'صحافی',sms:'چاپ انجام شد و سفارش در مرحلهٔ برش و صحافی است.'},
+      {label:'آماده تحویل',short:'آماده تحویل',sms:'سفارش چاپ شما آماده تحویل است. لطفاً با کد پیگیری مراجعه کنید.'},
+      {label:'تحویل شد',short:'تحویل',sms:'سفارش شما تحویل داده شد. از همکاری شما سپاسگزاریم.'}
+    ],
+    seeds:function(H){
+      return [
+        {code:'1042',customer:'فروشگاه لوازم خانگی برنا',item:'کارت ویزیت لمینت مات — ۱٬۰۰۰ عدد',title:'کارت ویزیت دوررنگ با لمینت مات',step:4,deposit:1000000,due:null,estimate:false,
+          costs:[{label:'چاپ کارت ویزیت ۱٬۰۰۰ عدد',amount:1450000},{label:'لمینت مات',amount:350000},{label:'طراحی و صفحه‌آرایی',amount:300000}],
+          timeline:[
+            {step:0,at:H(74),note:'سفارش ثبت شد؛ فایل و توضیحات چاپ دریافت شد.'},
+            {step:1,at:H(66),note:'طرح نهایی ارسال و توسط مشتری تأیید شد.'},
+            {step:2,at:H(40),note:'چاپ افست روی گلاسهٔ ۳۰۰ گرم انجام شد.'},
+            {step:3,at:H(20),note:'برش و لمینت مات انجام شد؛ بسته‌بندی در ۱۰ بستهٔ ۱۰۰ عددی.'},
+            {step:4,at:H(4),note:'سفارش در پیشخوان آمادهٔ تحویل است.'}
+          ]},
+        {code:'1043',customer:'کافه رز',item:'بنر شاین ۳×۲ متر',title:'بنر مناسبتی با پانچ و تقویت لبه',step:2,deposit:400000,due:H(-30),estimate:false,
+          costs:[{label:'بنر شاین ۲۶۰ گرمی (۶ مترمربع)',amount:870000},{label:'پانچ و تقویت لبه',amount:80000}],
+          timeline:[
+            {step:0,at:H(28),note:'فایل و اندازهٔ نهایی ثبت شد.'},
+            {step:1,at:H(22),note:'طرح تطبیق رنگ شد و تأیید مشتری گرفته شد.'},
+            {step:2,at:H(3),note:'در حال چاپ؛ امروز برش و تحویل می‌شود.'}
+          ]},
+        {code:'1044',customer:'باشگاه ورزشی پویا',item:'تراکت A5 دورو — ۲٬۰۰۰ عدد',title:'تراکت معرفی باشگاه',step:1,deposit:0,due:H(-50),estimate:true,
+          costs:[{label:'چاپ تراکت ۲٬۰۰۰ عدد دورو',amount:1680000},{label:'طراحی',amount:400000}],
+          timeline:[
+            {step:0,at:H(10),note:'سفارش ثبت شد؛ متن و تصاویر از باشگاه دریافت شد.'},
+            {step:1,at:H(7),note:'نمونهٔ طرح آماده و برای تأیید ارسال شده است.'}
+          ]}
+      ];
+    }
+  },
+  tailor:{
+    label:'خیاطی', chip:'خیاطی', shop:'خیاطی رعنا', icon:'scissors',
+    hours:'شنبه تا پنجشنبه ۱۰ تا ۱۹', readyIndex:4,
+    steps:[
+      {label:'اندازه‌گیری و ثبت',short:'اندازه',sms:'اندازه‌ها ثبت شد و سفارش شما وارد صف دوخت شد.'},
+      {label:'برش پارچه',short:'برش',sms:'پارچهٔ سفارش شما برش خورد.'},
+      {label:'دوزندگی',short:'دوزندگی',sms:'سفارش شما در حال دوزندگی است.'},
+      {label:'اتو و کنترل کیفیت',short:'کنترل',sms:'دوزندگی تمام شد و سفارش در مرحلهٔ کنترل نهایی است.'},
+      {label:'آماده تحویل',short:'آماده تحویل',sms:'سفارش خیاطی شما آماده تحویل است. لطفاً با کد پیگیری مراجعه کنید.'},
+      {label:'تحویل شد',short:'تحویل',sms:'سفارش شما تحویل داده شد. از اعتماد شما سپاسگزاریم.'}
+    ],
+    seeds:function(H){
+      return [
+        {code:'1042',customer:'مریم صادقی',item:'کت و شلوار مجلسی — پارچه کتان',title:'دوخت کت و شلوار مجلسی',step:4,deposit:1000000,due:null,estimate:false,
+          costs:[{label:'دست‌مزد دوخت',amount:1800000},{label:'پارچه کتان (۲.۵ متر)',amount:950000},{label:'آستر و یراق',amount:280000}],
+          timeline:[
+            {step:0,at:H(120),note:'اندازه‌ها گرفته و مدل لباس تأیید شد.'},
+            {step:1,at:H(96),note:'الگو کشیده و پارچه برش خورد.'},
+            {step:2,at:H(60),note:'دوخت کت و شلوار انجام شد.'},
+            {step:3,at:H(30),note:'اتوکشی و کنترل کیفیت نهایی انجام شد.'},
+            {step:4,at:H(5),note:'سفارش تا شده و در پوشش پارچه‌ای آمادهٔ تحویل است.'}
+          ]},
+        {code:'1043',customer:'حسین نوری',item:'پیراهن مردانه آستین بلند',title:'دوخت پیراهن یقه‌دار',step:2,deposit:0,due:H(-26),estimate:false,
+          costs:[{label:'دست‌مزد دوخت',amount:650000},{label:'پارچه (۱.۶ متر)',amount:420000}],
+          timeline:[
+            {step:0,at:H(30),note:'اندازه‌گیری و انتخاب مدل یقه انجام شد.'},
+            {step:1,at:H(24),note:'پارچه برش خورد.'},
+            {step:2,at:H(4),note:'در حال دوخت؛ آماده برای پرو.'}
+          ]},
+        {code:'1044',customer:'نگار احمدی',item:'مانتو تابستانی — کتان',title:'دوخت مانتو جلوباز',step:1,deposit:300000,due:H(-52),estimate:false,
+          costs:[{label:'دست‌مزد دوخت',amount:1150000},{label:'پارچه کتان (۲ متر)',amount:580000}],
+          timeline:[
+            {step:0,at:H(9),note:'مشتری مراجعه کرد؛ مدل و اندازه‌ها ثبت شد.'},
+            {step:1,at:H(6),note:'الگو آماده و پارچه برش خورد.'}
+          ]}
+      ];
+    }
+  },
+  laundry:{
+    label:'قالیشویی', chip:'قالیشویی', shop:'قالیشویی پارس', icon:'droplet',
+    hours:'شنبه تا پنجشنبه ۸ تا ۲۰', readyIndex:4,
+    steps:[
+      {label:'تحویل به قالیشویی',short:'تحویل',sms:'فرش شما تحویل گرفته شد و ثبت گردید.'},
+      {label:'شست‌وشوی تخصصی',short:'شست‌وشو',sms:'فرش شما در حال شست‌وشوی تخصصی است.'},
+      {label:'لکه‌گیری و رفو',short:'لکه‌گیری',sms:'شست‌وشو انجام شد و فرش در مرحلهٔ لکه‌گیری و رفو است.'},
+      {label:'خشک‌کن و بسته‌بندی',short:'خشک‌کن',sms:'فرش شما خشک شده و آمادهٔ بسته‌بندی است.'},
+      {label:'آماده تحویل',short:'آماده تحویل',sms:'فرش شما آماده تحویل است. لطفاً با کد پیگیری مراجعه کنید.'},
+      {label:'تحویل شد',short:'تحویل',sms:'فرش شما تحویل داده شد. از اعتماد شما سپاسگزاریم.'}
+    ],
+    seeds:function(H){
+      return [
+        {code:'1042',customer:'خانواده توکلی',item:'فرش ۱۲ متری — طرح افشان',title:'شست‌وشوی تخصصی و رفو',step:4,deposit:0,due:null,estimate:false,
+          costs:[{label:'شست‌وشوی ابری (۱۲ مترمربع)',amount:1020000},{label:'رفو و لکه‌گیری',amount:250000},{label:'حمل و تحویل درب منزل',amount:80000}],
+          timeline:[
+            {step:0,at:H(96),note:'فرش از درب منزل تحویل گرفته شد.'},
+            {step:1,at:H(80),note:'شست‌وشوی ابری با شامپو خنثی انجام شد.'},
+            {step:2,at:H(52),note:'لکه‌گیری و رفو حاشیه انجام شد.'},
+            {step:3,at:H(28),note:'خشک‌کن کنترل‌شده و بسته‌بندی نایلونی انجام شد.'},
+            {step:4,at:H(2),note:'فرش به انبار آمادهٔ تحویل منتقل شد.'}
+          ]},
+        {code:'1043',customer:'آپارتمان گلستان',item:'قالیچه ۶ متری + موکت ۹ متری',title:'شست‌وشو و رفع بوی رطوبت',step:2,deposit:200000,due:H(-30),estimate:false,
+          costs:[{label:'شست‌وشوی قالیچه (۶ مترمربع)',amount:510000},{label:'شست‌وشوی موکت (۹ مترمربع)',amount:630000},{label:'رفع بوی رطوبت',amount:180000}],
+          timeline:[
+            {step:0,at:H(32),note:'فرش و موکت تحویل گرفته شد.'},
+            {step:1,at:H(21),note:'شست‌وشو انجام شد.'},
+            {step:2,at:H(3),note:'در حال لکه‌گیری و رفع بوی رطوبت.'}
+          ]},
+        {code:'1044',customer:'مهدی رستمی',item:'فرش ۹ متری دست‌باف',title:'شست‌وشوی دست‌باف و رفو',step:1,deposit:0,due:H(-54),estimate:true,
+          costs:[{label:'شست‌وشوی دست‌باف (۹ مترمربع)',amount:1170000},{label:'رفو (برآورد اولیه)',amount:300000}],
+          timeline:[
+            {step:0,at:H(12),note:'فرش تحویل گرفته شد؛ در دو نقطه نیاز به رفو دارد.'},
+            {step:1,at:H(8),note:'در حال شست‌وشوی تخصصی دست‌باف؛ برآورد نهایی رفو پس از خشک شدن اعلام می‌شود.'}
+          ]}
+      ];
+    }
+  }
+};
+const TYPES=['mobile','print','tailor','laundry'];
+const TYPE_ALIASES={'موبایل':'mobile','mobile':'mobile','چاپ':'print','چاپخانه':'print','print':'print','خیاطی':'tailor','tailor':'tailor','قالیشویی':'laundry','laundry':'laundry'};
+
+/* ---------- state & storage ---------- */
+const STORE_KEY='suite10_order_tracker_v1';
+let store={};
+try{const raw=localStorage.getItem(STORE_KEY);if(raw){const o=JSON.parse(raw);if(o&&typeof o==='object'&&!Array.isArray(o))store=o;}}catch(e){store={};}
+function saveStore(){try{localStorage.setItem(STORE_KEY,JSON.stringify(store));}catch(e){}}
+function seedType(type){
+  const now=Date.now();
+  const H=h=>new Date(now-h*3600e3).toISOString();
+  const orders=PRESETS[type].seeds(H);
+  orders.forEach(o=>{o.createdAt=o.timeline[0].at;});
+  return orders;
+}
+TYPES.forEach(t=>{if(!Array.isArray(store[t])||store[t].length===0)store[t]=seedType(t);});
+saveStore();
+
+const params=new URLSearchParams(location.search);
+const customShop=(params.get('shop')||'').trim().slice(0,60);
+const rawType=(params.get('type')||'').trim().toLowerCase();
+let type=TYPE_ALIASES[rawType]||'mobile';
+let shop=customShop||PRESETS[type].shop;
+let currentTab='customer';
+let adminSelected=null;
+let shownCode=null;
+
+/* ---------- dom refs ---------- */
+const shopName=$('#shopName'),shopSub=$('#shopSub'),logoBox=$('#logoBox'),mailBtn=$('#mailBtn'),typeChips=$('#typeChips');
+const tabCustomer=$('#tabCustomer'),tabAdmin=$('#tabAdmin'),customerView=$('#customerView'),adminView=$('#adminView');
+const codeInput=$('#codeInput'),trackBtn=$('#trackBtn'),quickChips=$('#quickChips'),lookupError=$('#lookupError'),resultArea=$('#resultArea'),emptyArea=$('#emptyArea');
+const newOrderForm=$('#newOrderForm'),newOrderError=$('#newOrderError'),newOrderResult=$('#newOrderResult');
+const adminListTitle=$('#adminListTitle'),adminOrderList=$('#adminOrderList'),updateBody=$('#updateBody');
+const resetBtn=$('#resetBtn'),toastEl=$('#toast');
+
+/* ---------- toast ---------- */
+let toastTimer=null;
+function toast(msg){
+  toastEl.textContent=msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2200);
+}
+
+/* ---------- clipboard ---------- */
+async function copyText(text){
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return true;}
+  }catch(e){}
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    const ok=document.execCommand('copy');ta.remove();return ok;
+  }catch(e){return false;}
+}
+
+/* ---------- header ---------- */
+function updateUrl(){
+  const p=new URLSearchParams();
+  if(customShop)p.set('shop',customShop);
+  p.set('type',type);
+  try{history.replaceState(null,'',location.pathname+'?'+p.toString());}catch(e){}
+}
+function renderHeader(){
+  shopName.textContent=shop;
+  shopSub.textContent='پنل پیگیری سفارش — '+PRESETS[type].label;
+  document.title='پیگیری سفارش — '+shop;
+  mailBtn.href='mailto:ehsaneramaroon@gmail.com?subject='+encodeURIComponent('پیگیری سفارش — '+shop);
+  logoBox.replaceChildren(icon(PRESETS[type].icon));
+  typeChips.replaceChildren();
+  TYPES.forEach(t=>{
+    typeChips.append(el('button',{
+      type:'button',class:'type-chip'+(t===type?' active':''),text:PRESETS[t].chip,
+      'aria-pressed':t===type?'true':'false',
+      onclick:()=>{if(t!==type)setType(t);}
+    }));
+  });
+}
+function setType(t){
+  type=t;
+  shop=customShop||PRESETS[t].shop;
+  adminSelected=null;
+  shownCode=null;
+  updateUrl();
+  renderHeader();
+  renderQuickChips();
+  newOrderForm.reset();newOrderError.hidden=true;newOrderResult.hidden=true;
+  doTrack('1042',true);
+  if(currentTab==='admin')renderAdmin();
+}
+
+/* ---------- customer view ---------- */
+function renderQuickChips(){
+  quickChips.replaceChildren();
+  store[type].map(o=>o.code).sort((a,b)=>Number(a)-Number(b)).slice(0,4).forEach(code=>{
+    quickChips.append(el('button',{type:'button',class:'code-chip',text:faDigits(code),onclick:()=>{codeInput.value=faDigits(code);doTrack(code,false);}}));
+  });
+}
+function normalizeCode(raw){
+  const s=normDigits(String(raw||'')).replace(/[\s\-_]/g,'').replace(/^0+/,'');
+  if(!/^\d{1,9}$/.test(s))return null;
+  return s;
+}
+function showLookupError(msg){
+  if(!msg){lookupError.hidden=true;lookupError.textContent='';return;}
+  lookupError.textContent=msg;lookupError.hidden=false;
+}
+function doTrack(rawCode,silent){
+  const code=normalizeCode(rawCode);
+  if(!code){
+    showLookupError('لطفاً کد پیگیری را درست وارد کنید (مثلاً ۱۰۴۲).');
+    return;
+  }
+  const order=store[type].find(o=>o.code===code);
+  if(!order){
+    showLookupError('سفارشی با کد «'+faDigits(code)+'» در '+PRESETS[type].label+' پیدا نشد. کدهای نمونه را امتحان کنید.');
+    resultArea.replaceChildren();
+    emptyArea.hidden=false;
+    shownCode=null;
+    return;
+  }
+  showLookupError('');
+  emptyArea.hidden=true;
+  shownCode=code;
+  codeInput.value=faDigits(code);
+  resultArea.replaceChildren(buildOrderCard(order));
+  if(!silent){
+    try{resultArea.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
+  }
+}
+function buildOrderCard(order){
+  const P=PRESETS[type],steps=P.steps,n=steps.length;
+  const isReady=order.step===P.readyIndex,isDone=order.step===n-1;
+  const kind=isDone?'done':isReady?'ready':order.step===0?'new':'progress';
+  const total=order.costs.reduce((s,c)=>s+(Number(c.amount)||0),0);
+  const deposit=Number(order.deposit)||0;
+  const rest=Math.max(0,total-deposit);
+  const card=el('article',{class:'card result-card'+(isReady?' ok':'')});
+
+  card.append(el('div',{class:'ticket-top'},
+    el('div',{class:'ticket-main'},
+      el('span',{class:'code-pill',text:'کد پیگیری '+faDigits(order.code)}),
+      el('h2',{class:'ticket-title',text:order.title}),
+      el('p',{class:'ticket-sub',text:order.item+' — '+order.customer})
+    ),
+    el('span',{class:'status-badge '+kind,text:steps[order.step].label})
+  ));
+
+  if(isReady){
+    card.append(el('div',{class:'ready-banner'},
+      el('div',{class:'ready-icon'},icon('check')),
+      el('div',{class:'ready-text'},
+        el('strong',{text:'سفارش آماده تحویل است'}),
+        el('p',{text:'برای دریافت، کد پیگیری '+faDigits(order.code)+' را به '+shop+' نشان دهید.'})
+      )
+    ));
+  }else if(isDone){
+    card.append(el('div',{class:'done-banner'},
+      icon('check'),
+      el('div',null,
+        el('strong',{text:'این سفارش تحویل شده است'}),
+        el('p',{text:'از اینکه '+shop+' را انتخاب کردید سپاسگزاریم.'})
+      )
+    ));
+  }
+
+  const stepper=el('div',{class:'stepper',role:'list','aria-label':'مراحل پیشرفت سفارش'});
+  steps.forEach((s,i)=>{
+    const cls=i<order.step?'done':i===order.step?'current':'';
+    stepper.append(el('div',{class:'step '+cls,role:'listitem','aria-current':i===order.step?'step':null},
+      el('span',{class:'dot','aria-hidden':'true',text:i<order.step?'✓':faDigits(i+1)}),
+      el('span',{class:'s-label',text:s.short})
+    ));
+  });
+  card.append(el('div',{class:'progress-wrap'},
+    el('div',{class:'progress-head'},
+      el('span',{text:'پیشرفت سفارش'}),
+      el('span',null,el('strong',{text:faDigits(order.step+1)+' از '+faDigits(n)}),' — '+steps[order.step].label)
+    ),
+    stepper
+  ));
+
+  const dl=el('dl',{class:'kv'});
+  function kv(k,v){dl.append(el('dt',{text:k}),el('dd',{text:v}));}
+  kv('مشتری',order.customer);
+  kv('کالا / شرح',order.item);
+  kv('تاریخ پذیرش',jDateTimeStr(new Date(order.createdAt)));
+  if(isReady)kv('تحویل','آماده تحویل — امروز');
+  else if(isDone)kv('تحویل','تحویل شده');
+  else if(order.due)kv('تحویل تخمینی',dueText(new Date(order.due)));
+  kv('ساعت کاری',P.hours);
+  card.append(el('div',{class:'sect'},el('h3',{class:'sect-title',text:'جزئیات سفارش'}),dl));
+
+  const tl=el('ol',{class:'tl'});
+  const events=order.timeline.slice().sort((a,b)=>new Date(a.at)-new Date(b.at));
+  events.forEach((ev,ix)=>{
+    tl.append(el('li',{class:'tl-item'+(ix===events.length-1?' latest':'')},
+      el('div',{class:'tl-time',text:jDateTimeStr(new Date(ev.at))}),
+      el('div',{class:'tl-title',text:steps[ev.step]?steps[ev.step].label:''}),
+      ev.note?el('div',{class:'tl-note',text:ev.note}):null
+    ));
+  });
+  card.append(el('div',{class:'sect'},
+    el('h3',{class:'sect-title',text:'روند سفارش'}),
+    tl,
+    order.step<n-1?el('p',{class:'next-step',text:'مرحلهٔ بعد: '+steps[order.step+1].label}):null
+  ));
+
+  const tbody=el('tbody');
+  if(order.costs.length===0){
+    tbody.append(el('tr',null,el('td',{text:'بدون هزینه'}),el('td',{text:fmtToman(0)})));
+  }
+  order.costs.forEach(c=>{
+    tbody.append(el('tr',null,el('td',{text:c.label||'هزینه'}),el('td',{text:fmtToman(c.amount)})));
+  });
+  tbody.append(el('tr',{class:'cost-total'},el('td',{text:'جمع کل'}),el('td',{text:fmtToman(total)})));
+  if(isDone){
+    tbody.append(el('tr',{class:'cost-paid'},el('td',{text:'وضعیت پرداخت'}),el('td',{text:'تسویه‌شده'})));
+  }else if(deposit>0){
+    tbody.append(el('tr',{class:'cost-paid'},el('td',{text:'بیعانه پرداختی'}),el('td',{text:'− '+fmtToman(deposit)})));
+    tbody.append(el('tr',{class:'cost-rest'},el('td',{text:'مانده قابل پرداخت'}),el('td',{text:fmtToman(rest)})));
+  }
+  card.append(el('div',{class:'sect'},
+    el('h3',{class:'sect-title'},'جزئیات هزینه',order.estimate?el('span',{class:'mini-tag',text:'تخمین اولیه'}):null),
+    el('table',{class:'cost-table'},tbody)
+  ));
+
+  const mailHref='mailto:ehsaneramaroon@gmail.com?subject='+encodeURIComponent('پیگیری سفارش '+order.code+' — '+shop);
+  card.append(el('div',{class:'sect support-row'},
+    el('span',{class:'support-text',text:'سؤال یا ابهامی دارید؟'}),
+    el('a',{class:'mail-link',href:mailHref},icon('mail'),'ایمیل به '+shop)
+  ));
+  return card;
+}
+
+codeInput.addEventListener('input',()=>showLookupError(''));
+codeInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doTrack(codeInput.value,false);}});
+trackBtn.addEventListener('click',()=>doTrack(codeInput.value,false));
+
+/* ---------- admin view ---------- */
+function parseMoney(raw){
+  const s=normDigits(String(raw||'')).replace(/[٬,\s]/g,'');
+  if(s==='')return 0;
+  if(!/^\d+$/.test(s))return NaN;
+  const n=parseInt(s,10);
+  return Number.isSafeInteger(n)?n:NaN;
+}
+function nextCode(){
+  let max=1041;
+  store[type].forEach(o=>{const n=parseInt(o.code,10);if(n>max)max=n;});
+  return String(max+1);
+}
+function buildSms(order,stepIdx){
+  const s=PRESETS[type].steps[stepIdx];
+  const P=PRESETS[type];
+  return 'سلام '+order.customer+' عزیز\n'+
+    'وضعیت سفارش «'+order.title+'» با کد پیگیری '+faDigits(order.code)+' در '+shop+':\n'+
+    s.label+'\n'+s.sms+'\n'+
+    'ساعت کاری: '+P.hours;
+}
+function statusKind(order){
+  const P=PRESETS[type],n=P.steps.length;
+  return order.step===n-1?'done':order.step===P.readyIndex?'ready':order.step===0?'new':'progress';
+}
+function renderAdminList(){
+  adminListTitle.textContent=PRESETS[type].label;
+  adminOrderList.replaceChildren();
+  const list=store[type].slice().sort((a,b)=>Number(b.code)-Number(a.code));
+  if(list.length===0){
+    adminOrderList.append(el('p',{class:'card-hint',text:'هنوز سفارشی ثبت نشده است.'}));
+    return;
+  }
+  list.forEach(o=>{
+    adminOrderList.append(el('button',{
+      type:'button',class:'order-row'+(o.code===adminSelected?' selected':''),
+      onclick:()=>{adminSelected=o.code;renderAdminList();renderUpdateCard();}
+    },
+      el('span',{class:'order-code',text:faDigits(o.code)}),
+      el('span',{class:'order-info'},
+        el('span',{class:'order-name',text:o.customer+' — '+o.title}),
+        el('span',{class:'order-sub',text:o.item})
+      ),
+      el('span',{class:'order-status '+statusKind(o),text:PRESETS[type].steps[o.step].label})
+    ));
+  });
+}
+function renderUpdateCard(){
+  updateBody.replaceChildren();
+  const orders=store[type];
+  if(!adminSelected||!orders.some(o=>o.code===adminSelected)){
+    adminSelected=orders.length?orders.slice().sort((a,b)=>Number(b.code)-Number(a.code))[0].code:null;
+  }
+  const order=orders.find(o=>o.code===adminSelected);
+  if(!order){
+    updateBody.append(el('p',{class:'card-hint',text:'برای به‌روزرسانی، ابتدا یک سفارش ثبت کنید.'}));
+    return;
+  }
+  const P=PRESETS[type];
+  updateBody.append(el('div',{class:'update-head'},
+    el('span',{class:'order-code',text:'کد '+faDigits(order.code)}),
+    el('strong',{text:order.customer}),
+    el('span',{text:'— '+order.title})
+  ));
+
+  const sel=el('select',{id:'statusSelect','aria-label':'وضعیت جدید'});
+  P.steps.forEach((s,i)=>sel.append(el('option',{value:String(i),text:s.label})));
+  sel.value=String(order.step);
+  const noteInput=el('input',{id:'statusNote',type:'text',maxlength:'110',autocomplete:'off',placeholder:'مثلاً قطعه تعویض شد و آماده تست است'});
+  const errP=el('p',{class:'field-error',role:'alert',hidden:true});
+
+  const smsBox=el('textarea',{class:'sms-box',id:'smsBox',readonly:true,'aria-label':'متن پیامک مشتری'});
+  function refreshSms(){smsBox.value=buildSms(order,parseInt(sel.value,10)||0);}
+  sel.addEventListener('change',refreshSms);
+  refreshSms();
+
+  const saveBtn=el('button',{type:'button',class:'btn btn-primary btn-block',onclick:()=>{
+    const newStep=parseInt(sel.value,10);
+    const note=noteInput.value.trim();
+    if(newStep===order.step&&!note){
+      errP.textContent='وضعیت تغییری نکرده است؛ یک وضعیت دیگر انتخاب کنید یا توضیحی بنویسید.';
+      errP.hidden=false;return;
+    }
+    errP.hidden=true;
+    order.step=newStep;
+    order.timeline.push({step:newStep,at:new Date().toISOString(),note:note||P.steps[newStep].sms});
+    if(newStep===P.readyIndex)order.due=null;
+    saveStore();
+    adminSelected=order.code;
+    renderAdminList();
+    renderUpdateCard();
+    if(shownCode)doTrack(shownCode,true);
+    toast('وضعیت سفارش '+faDigits(order.code)+' به‌روزرسانی شد');
+  }},'ثبت وضعیت جدید');
+
+  updateBody.append(
+    el('div',{class:'field'},el('label',{for:'statusSelect',text:'وضعیت جدید'}),sel),
+    el('div',{class:'field',style:'margin-top:10px'},el('label',{for:'statusNote',text:'توضیح برای مشتری (اختیاری)'}),noteInput),
+    errP,
+    saveBtn,
+    el('label',{class:'sub-label',for:'smsBox',text:'متن پیامک آماده برای مشتری'}),
+    smsBox,
+    el('div',{class:'sms-actions'},
+      el('button',{type:'button',class:'btn btn-ghost',onclick:async()=>{
+        const ok=await copyText(smsBox.value);
+        toast(ok?'متن پیامک کپی شد':'کپی نشد؛ متن را دستی انتخاب کنید');
+      }},'کپی متن پیامک'),
+      el('button',{type:'button',class:'btn btn-ghost',onclick:()=>{
+        const pa=$('#printArea');
+        pa.replaceChildren(
+          el('div',{class:'pa-title',text:'متن پیامک مشتری — '+shop+' · کد پیگیری '+faDigits(order.code)}),
+          el('div',{class:'pa-body',text:smsBox.value}),
+          el('div',{class:'pa-foot',text:'ارتباط: ehsaneramaroon@gmail.com'})
+        );
+        try{window.print();}catch(e){toast('چاپ در این محیط ممکن نیست');}
+      }},'چاپ پیامک')
+    )
+  );
+}
+function renderAdmin(){
+  renderAdminList();
+  renderUpdateCard();
+}
+
+/* new order */
+newOrderForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  newOrderError.hidden=true;newOrderResult.hidden=true;
+  const customer=$('#newCustomer').value.trim();
+  const item=$('#newItem').value.trim();
+  const title=$('#newTitle').value.trim();
+  const parts=parseMoney($('#newParts').value);
+  const fee=parseMoney($('#newFee').value);
+  const deposit=parseMoney($('#newDeposit').value);
+  function fail(msg){newOrderError.textContent=msg;newOrderError.hidden=false;}
+  if(!customer){fail('نام مشتری را وارد کنید.');$('#newCustomer').focus();return;}
+  if(!item){fail('نام کالا یا دستگاه را وارد کنید.');$('#newItem').focus();return;}
+  if(!title){fail('شرح سفارش یا مشکل را وارد کنید.');$('#newTitle').focus();return;}
+  if(isNaN(parts)||isNaN(fee)||isNaN(deposit)){fail('مبالغ باید فقط عدد باشند (به تومان).');return;}
+  const costs=[];
+  if(parts>0)costs.push({label:'قطعات / اقلام',amount:parts});
+  if(fee>0)costs.push({label:'اجرت',amount:fee});
+  const total=parts+fee;
+  if(deposit>total&&total>0){fail('بیعانه نمی‌تواند بیشتر از جمع هزینه باشد.');return;}
+  const now=new Date().toISOString();
+  const order={
+    code:nextCode(),customer:customer,item:item,title:title,step:0,deposit:Math.min(deposit,total||deposit),
+    due:new Date(Date.now()+48*3600e3).toISOString(),estimate:false,costs:costs,createdAt:now,
+    timeline:[{step:0,at:now,note:'سفارش در پذیرش ثبت شد.'}]
+  };
+  store[type].push(order);
+  saveStore();
+  adminSelected=order.code;
+  newOrderForm.reset();
+  renderQuickChips();
+  renderAdminList();
+  renderUpdateCard();
+  newOrderResult.hidden=false;
+  newOrderResult.replaceChildren(
+    el('div',{class:'success-head',text:'سفارش ثبت شد — کد پیگیری مشتری:'}),
+    el('div',{class:'success-code',text:faDigits(order.code)}),
+    el('div',{class:'success-actions'},
+      el('button',{type:'button',class:'btn btn-ghost',onclick:async()=>{
+        const ok=await copyText(order.code);toast(ok?'کد پیگیری کپی شد':'کپی نشد');
+      }},'کپی کد'),
+      el('button',{type:'button',class:'btn btn-ghost',onclick:async()=>{
+        const ok=await copyText(buildSms(order,0));toast(ok?'متن پیامک کپی شد':'کپی نشد');
+      }},'کپی متن پیامک')
+    )
+  );
+  newOrderResult.scrollIntoView({behavior:'smooth',block:'nearest'});
+  toast('سفارش جدید با کد '+faDigits(order.code)+' ثبت شد');
+});
+['newParts','newFee','newDeposit'].forEach(id=>{
+  const inp=$('#'+id);
+  inp.addEventListener('input',()=>{newOrderError.hidden=true;});
+});
+
+resetBtn.addEventListener('click',()=>{
+  const label=PRESETS[type].label;
+  if(!window.confirm('سفارش‌های نمونهٔ «'+label+'» به حالت اولیه برمی‌گردد. ادامه می‌دهید؟'))return;
+  store[type]=seedType(type);
+  saveStore();
+  adminSelected=null;
+  newOrderResult.hidden=true;
+  renderQuickChips();
+  renderAdmin();
+  doTrack('1042',true);
+  toast('داده‌های نمونه بازگردانی شد');
+});
+
+/* tabs */
+function setTab(tab){
+  currentTab=tab;
+  const isC=tab==='customer';
+  tabCustomer.classList.toggle('active',isC);
+  tabAdmin.classList.toggle('active',!isC);
+  tabCustomer.setAttribute('aria-selected',isC?'true':'false');
+  tabAdmin.setAttribute('aria-selected',!isC?'true':'false');
+  customerView.hidden=!isC;
+  adminView.hidden=isC;
+  if(!isC)renderAdmin();
+  else if(shownCode)doTrack(shownCode,true);
+}
+tabCustomer.addEventListener('click',()=>setTab('customer'));
+tabAdmin.addEventListener('click',()=>setTab('admin'));
+
+/* init */
+renderHeader();
+renderQuickChips();
+updateUrl();
+doTrack('1042',true);
+setTab('customer');
+
+})();
+</script>
+</body>
+</html>

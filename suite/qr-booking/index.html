@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رزرو نوبت — کلینیک سلامت مهر</title>
+<meta name="description" content="سیستم رزرو نوبت سبک با کد QR برای کلینیک، آرایشگاه و کارواش: انتخاب خدمت، روز و ساعت، بلیت QR و صف نوبت‌های مدیریت.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M20 20h8v8h8v-8h8v8h-8v8h8v8h-8v-8h-8v8h-8v-8h8v-8h-8z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;background:#d9e9e6;color:#0f172a;font-size:14px;line-height:1.75;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,dl,dd{margin:0}
+.phone{max-width:480px;margin:0 auto;min-height:100vh;background:#eef6f4;box-shadow:0 0 70px rgba(15,23,42,.14);position:relative;padding-bottom:20px;overflow:hidden}
+.hero{background:linear-gradient(155deg,#0b3b38 0%,#0f766e 55%,#14b8a6 100%);color:#fff;padding:16px 16px 30px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.2),transparent 66%);top:-130px;left:-70px;pointer-events:none}
+.brand-row{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.logo{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.17);display:grid;place-items:center;flex:none}
+.logo svg{width:24px;height:24px}
+.brand-text{flex:1;min-width:0}
+.brand-text h1{font-size:17px;font-weight:800;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-text p{font-size:11.5px;opacity:.82;line-height:1.5}
+.mail-btn{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.15);display:grid;place-items:center;color:#fff;flex:none;text-decoration:none}
+.mail-btn svg{width:19px;height:19px}
+.type-chips{display:flex;gap:6px;margin-top:14px;position:relative;z-index:1;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.type-chips::-webkit-scrollbar{display:none}
+.type-chip{border:0;background:rgba(255,255,255,.14);color:#d7f3ef;padding:5px 14px;border-radius:999px;font-size:11.5px;white-space:nowrap;flex:none;transition:.15s}
+.type-chip.active{background:#fff;color:#0f766e;font-weight:700}
+main{padding:0 14px}
+.tabs-wrap{margin:-20px 2px 14px;position:relative;z-index:2;display:flex;background:#fff;border-radius:16px;padding:4px;box-shadow:0 8px 22px rgba(15,23,42,.1);border:1px solid #e3efed}
+.tab-btn{flex:1;border:0;background:transparent;padding:9px 6px;border-radius:12px;font-weight:600;font-size:13px;color:#64748b;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
+.tab-btn svg{width:16px;height:16px}
+.tab-btn.active{background:#0f766e;color:#fff;box-shadow:0 4px 12px rgba(15,118,110,.3)}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(15,23,42,.05);border:1px solid #e3efed;margin-bottom:14px}
+.step-title{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:#0f172a;margin-bottom:11px}
+.step-num{width:24px;height:24px;border-radius:8px;background:#d9f5f0;color:#0f766e;display:grid;place-items:center;font-size:11.5px;font-weight:800;flex:none}
+.card-title{font-size:14px;font-weight:800;color:#0f172a;margin-bottom:3px}
+.card-hint{font-size:11.5px;color:#64748b;margin-bottom:11px;line-height:1.8}
+/* services */
+.service-list{display:flex;flex-direction:column;gap:8px}
+.service-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:11px 12px;border-radius:14px;border:1.5px solid #d6e6e3;background:#f8fcfb;transition:.15s}
+.service-btn.selected{border-color:#0f766e;background:#ecfdf9;box-shadow:inset 0 0 0 1px #0f766e}
+.radio{width:20px;height:20px;border-radius:50%;border:2px solid #b6cfcb;display:grid;place-items:center;flex:none;background:#fff}
+.service-btn.selected .radio{border-color:#0f766e}
+.service-btn.selected .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:#0f766e}
+.service-main{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.6}
+.service-name{font-size:12.5px;font-weight:700;color:#0f172a}
+.service-desc{font-size:10.5px;color:#64748b}
+.service-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;line-height:1.6}
+.service-price{font-size:12px;font-weight:800;color:#0f766e;white-space:nowrap}
+.service-dur{font-size:10px;color:#64748b}
+/* date strip */
+.date-strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.date-strip::-webkit-scrollbar{display:none}
+.date-btn{flex:none;min-width:62px;padding:8px 6px;border-radius:14px;border:1.5px solid #d6e6e3;background:#fff;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.5;transition:.15s}
+.date-btn .wd{font-size:9.5px;color:#64748b;white-space:nowrap}
+.date-btn .day{font-size:18px;font-weight:800;color:#0f3d3a}
+.date-btn .mon{font-size:9.5px;color:#64748b;white-space:nowrap}
+.date-btn.selected{background:#0f766e;border-color:#0f766e;box-shadow:0 5px 12px rgba(15,118,110,.28)}
+.date-btn.selected .wd,.date-btn.selected .mon{color:#ccfbf1}
+.date-btn.selected .day{color:#fff}
+.date-btn:disabled{opacity:.62;background:#f1f5f9;border-color:#e2e8f0;cursor:not-allowed}
+.date-btn .closed-tag{color:#b91c1c;font-weight:700}
+/* slots */
+.slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{padding:8px 4px;border-radius:12px;border:1.5px solid #cfe5e1;background:#f6fbfa;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.5;transition:.15s}
+.slot-time{font-size:13.5px;font-weight:800;color:#0f3d3a}
+.slot-note{font-size:9px;font-weight:600;color:#94a3b8}
+.slot.selected{background:#0f766e;border-color:#0f766e;box-shadow:0 5px 12px rgba(15,118,110,.25)}
+.slot.selected .slot-time{color:#fff}
+.slot.selected .slot-note{color:#ccfbf1}
+.slot.off,.slot:disabled{cursor:not-allowed;background:#f1f5f9;border-color:#e2e8f0}
+.slot.off .slot-time,.slot:disabled .slot-time{color:#94a3b8;text-decoration:line-through;font-weight:700}
+.slot.off .slot-note,.slot:disabled .slot-note{color:#94a3b8}
+.slot-empty{grid-column:1/-1;font-size:12px;color:#64748b;text-align:center;padding:14px 8px;background:#f8fafc;border-radius:12px;border:1px dashed #d6deeb}
+.slot-legend{display:flex;gap:14px;margin-top:10px;font-size:10.5px;color:#64748b;flex-wrap:wrap}
+.slot-legend span{display:inline-flex;align-items:center;gap:5px}
+.lg{width:11px;height:11px;border-radius:4px;display:inline-block;border:1.5px solid #cfe5e1;background:#f6fbfa}
+.lg.full{background:#f1f5f9;border-color:#e2e8f0}
+.lg.blk{background:#fee2e2;border-color:#fca5a5}
+/* fields */
+.field{display:flex;flex-direction:column;gap:5px;min-width:0;margin-bottom:10px}
+.field label{font-size:11.5px;font-weight:700;color:#334155}
+.field input{height:42px;border:1.5px solid #d6e6e3;border-radius:12px;padding:0 12px;background:#f8fcfb;outline:none;font-size:13px;width:100%;transition:.15s}
+.field input:focus{border-color:#0f766e;background:#fff;box-shadow:0 0 0 4px rgba(15,118,110,.1)}
+.field-error{color:#b91c1c;font-size:12px;margin:2px 0 8px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:7px 11px}
+.btn{border:0;border-radius:13px;padding:11px 16px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .1s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:17px;height:17px}
+.btn-primary{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;box-shadow:0 6px 14px rgba(15,118,110,.3)}
+.btn-ghost{background:#e7f5f2;color:#0f766e}
+.btn-block{width:100%;height:46px;margin-top:4px}
+.btn:disabled{cursor:not-allowed;box-shadow:none}
+.summary-box{background:#f0fdfa;border:1px dashed #99f6e4;border-radius:14px;padding:10px 12px;margin:4px 0 12px;font-size:12px;color:#0f3d3a}
+.sum-row{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.sum-k{color:#5b8b86}
+.sum-v{font-weight:600;text-align:left}
+.sum-row.strong .sum-v{font-weight:800;color:#0f766e}
+/* ticket */
+.ticket-card{overflow:hidden}
+.ticket-head{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 4px 4px;gap:4px}
+.ticket-ok{width:52px;height:52px;border-radius:50%;background:#dcfce7;color:#16a34a;display:grid;place-items:center;margin-bottom:4px}
+.ticket-ok svg{width:27px;height:27px}
+.ticket-title{font-size:17px;font-weight:800}
+.ticket-sub{font-size:11.5px;color:#64748b}
+.ticket-code{font-size:15px;font-weight:800;color:#0f766e;background:#e7f5f2;border:1px dashed #99f6e4;border-radius:10px;padding:2px 14px;letter-spacing:1px;margin-top:4px;direction:ltr}
+.qr-box{margin:12px auto 6px;width:216px;max-width:68%;aspect-ratio:1;background:#fff;border:1.5px solid #d6e6e3;border-radius:18px;padding:10px;display:grid;place-items:center;box-shadow:0 6px 18px rgba(15,23,42,.06)}
+.qr-box svg{width:100%;height:100%;display:block}
+.qr-caption{text-align:center;font-size:11.5px;color:#64748b;margin-bottom:6px}
+.sect{padding:12px 0;border-top:1px dashed #e2e8f0}
+.sect:first-child{border-top:0;padding-top:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:12.5px}
+.kv dt{color:#64748b}
+.kv dd{font-weight:600;color:#1e293b}
+.ticket-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ticket-foot{display:flex;flex-direction:column;gap:9px;align-items:stretch}
+.ticket-note{font-size:11.5px;color:#64748b;line-height:1.9;text-align:center}
+.mail-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:11.5px;font-weight:700;color:#0f766e;background:#e7f5f2;border-radius:11px;padding:8px 12px;text-decoration:none}
+.mail-link svg{width:15px;height:15px}
+/* admin */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid #e3efed;border-radius:16px;padding:9px 6px;text-align:center;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+.stat b{display:block;font-size:19px;font-weight:800;line-height:1.5}
+.stat span{font-size:10.5px;color:#64748b}
+.stat.teal b{color:#0f766e}
+.stat.green b{color:#16a34a}
+.stat.red b{color:#dc2626}
+.queue-empty{font-size:12px;color:#64748b;text-align:center;padding:16px 8px;background:#f8fafc;border-radius:12px;border:1px dashed #d6deeb}
+.q-item{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed #e2e8f0}
+.q-item:last-child{border-bottom:0;padding-bottom:2px}
+.q-item:first-child{padding-top:2px}
+.q-item.cancelled{opacity:.62}
+.q-time{flex:none;width:58px;text-align:center;background:#f0fdfa;border:1px solid #ccfbf1;border-radius:12px;padding:4px 0;line-height:1.4}
+.q-t{display:block;font-size:13.5px;font-weight:800;color:#0f3d3a}
+.q-d{display:block;font-size:9px;color:#64748b}
+.q-main{flex:1;min-width:0}
+.q-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.q-name{font-size:12.5px;font-weight:700}
+.q-code{font-size:9.5px;font-weight:700;color:#0f766e;background:#e7f5f2;border-radius:6px;padding:1px 6px;direction:ltr}
+.q-status{font-size:9.5px;font-weight:800;border-radius:999px;padding:1px 8px;margin-inline-start:auto}
+.q-status.booked{background:#dbeafe;color:#1e40af}
+.q-status.done{background:#dcfce7;color:#166534}
+.q-status.cancelled{background:#fee2e2;color:#b91c1c}
+.q-svc{font-size:11px;color:#475569;line-height:1.7}
+.q-note{font-size:10.5px;color:#64748b}
+.q-actions{display:flex;gap:6px;margin-top:7px}
+.mini-btn{border:0;border-radius:9px;padding:5px 11px;font-size:11px;font-weight:700}
+.mini-btn.ok{background:#dcfce7;color:#166534}
+.mini-btn.cancel{background:#fee2e2;color:#b91c1c}
+.admin-slot.free{background:#fff;border-color:#cfe5e1}
+.admin-slot.blocked{background:#fef2f2;border-color:#fca5a5}
+.admin-slot.blocked .slot-time{color:#b91c1c}
+.admin-slot.blocked .slot-note{color:#dc2626}
+.admin-slot.booked{background:#f1f5f9;border-color:#e2e8f0}
+.admin-slot.booked .slot-time{color:#64748b}
+.reset-row{text-align:center;padding:2px 0 8px}
+.link-btn{border:0;background:transparent;color:#64748b;font-size:11.5px;text-decoration:underline;text-underline-offset:3px;padding:6px 8px}
+.page-foot{padding:6px 18px 0;font-size:10.5px;color:#8aa5a1;text-align:center;line-height:1.9}
+.page-foot a{color:#64748b;text-decoration:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#0f172a;color:#fff;padding:9px 18px;border-radius:999px;font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 8px 24px rgba(15,23,42,.3);white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (min-width:520px){.phone{margin:22px auto;min-height:calc(100vh - 44px);border-radius:30px}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <header class="hero">
+    <div class="brand-row">
+      <div class="logo" id="logoBox" aria-hidden="true"></div>
+      <div class="brand-text">
+        <h1 id="shopName">کلینیک سلامت مهر</h1>
+        <p id="shopSub">سیستم رزرو نوبت با کد QR</p>
+      </div>
+      <a class="mail-btn" id="mailBtn" href="mailto:ehsaneramaroon@gmail.com" aria-label="ارتباط ایمیلی با مجموعه">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+      </a>
+    </div>
+    <div class="type-chips" id="typeChips" role="group" aria-label="انتخاب صنف نمونه"></div>
+  </header>
+  <main>
+    <div class="tabs-wrap" role="tablist" aria-label="بخش‌های سامانه">
+      <button type="button" class="tab-btn active" id="tabCustomer" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        رزرو نوبت
+      </button>
+      <button type="button" class="tab-btn" id="tabAdmin" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2.5"/></svg>
+        مدیریت نوبت‌ها
+      </button>
+    </div>
+
+    <section id="customerView" class="view" aria-label="رزرو نوبت مشتری">
+      <div id="ticketArea" hidden></div>
+      <div id="bookingFlow">
+        <div class="card">
+          <h2 class="step-title"><span class="step-num">۱</span> انتخاب خدمت</h2>
+          <div id="serviceList" class="service-list"></div>
+        </div>
+        <div class="card">
+          <h2 class="step-title"><span class="step-num">۲</span> انتخاب روز</h2>
+          <div id="dateStrip" class="date-strip"></div>
+        </div>
+        <div class="card">
+          <h2 class="step-title"><span class="step-num">۳</span> انتخاب ساعت</h2>
+          <div id="slotGrid" class="slot-grid"></div>
+          <div class="slot-legend">
+            <span><i class="lg"></i>آزاد و قابل انتخاب</span>
+            <span><i class="lg full"></i>پر شده / گذشته / مسدود</span>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="step-title"><span class="step-num">۴</span> مشخصات شما</h2>
+          <div class="field"><label for="custName">نام و نام خانوادگی</label><input id="custName" type="text" maxlength="50" autocomplete="name" placeholder="مثلاً نرگس رضایی"></div>
+          <div class="field"><label for="custNote">توضیح کوتاه (اختیاری)</label><input id="custNote" type="text" maxlength="70" autocomplete="off" placeholder="مثلاً برای چه کسی است"></div>
+          <p id="flowError" class="field-error" role="alert" hidden></p>
+          <div id="flowSummary" class="summary-box"></div>
+          <button type="button" id="confirmBtn" class="btn btn-primary btn-block">تأیید و دریافت بلیت QR</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="adminView" class="view" aria-label="مدیریت نوبت‌ها" hidden>
+      <div class="card">
+        <h2 class="card-title">صف نوبت‌های روز</h2>
+        <p class="card-hint">روز را انتخاب کنید تا نوبت‌ها و ساعت‌های آن را ببینید.</p>
+        <div id="adminDates" class="date-strip"></div>
+      </div>
+      <div class="stats-row" id="adminStats"></div>
+      <div class="card">
+        <h2 class="card-title">نوبت‌های این روز</h2>
+        <div id="adminQueue" class="queue"></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">مدیریت ساعت‌ها</h2>
+        <p class="card-hint">روی ساعت آزاد بزنید تا مسدود شود (مثلاً استراحت یا مرخصی) و روی ساعت مسدود بزنید تا آزاد شود.</p>
+        <div id="adminSlots" class="slot-grid"></div>
+        <div class="slot-legend">
+          <span><i class="lg"></i>آزاد (با لمس مسدود می‌شود)</span>
+          <span><i class="lg blk"></i>مسدود</span>
+          <span><i class="lg full"></i>رزرو شده</span>
+        </div>
+      </div>
+      <div class="reset-row"><button type="button" id="resetAdmin" class="link-btn">بازگردانی نوبت‌های نمونهٔ این صنف</button></div>
+    </section>
+  </main>
+  <footer class="page-foot">نسخهٔ نمایشی سیستم رزرو نوبت · ارتباط: <a href="mailto:ehsaneramaroon@gmail.com">ehsaneramaroon@gmail.com</a></footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- helpers ---------- */
+const FA_D=['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+function faDigits(s){return String(s).replace(/[0-9]/g,d=>FA_D[+d]);}
+function normDigits(s){return String(s).replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)));}
+function fmtNum(n){const v=Math.round(Number(n)||0);return faDigits(v.toLocaleString('en-US').replace(/,/g,'٬'));}
+function fmtToman(n){return fmtNum(n)+' تومان';}
+function pad2(n){return String(n).padStart(2,'0');}
+const $=(sel,root=document)=>root.querySelector(sel);
+
+function el(tag,props,...children){
+  const n=document.createElement(tag);
+  if(props){
+    for(const k in props){
+      const v=props[k];
+      if(v==null||v===false)continue;
+      if(k==='class')n.className=v;
+      else if(k==='text')n.textContent=v;
+      else if(k==='style')n.style.cssText=v;
+      else if(k.startsWith('on')&&typeof v==='function')n.addEventListener(k.slice(2),v);
+      else n.setAttribute(k,v===true?'':String(v));
+    }
+  }
+  for(const c of children.flat(Infinity)){
+    if(c==null||c===false)continue;
+    n.append(c.nodeType?c:document.createTextNode(String(c)));
+  }
+  return n;
+}
+const ICONS={
+  check:'<path d="m5 12 4.5 4.5L19 7"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
+  plus:'<path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"/>',
+  scissors:'<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 8l12 10M8 16 20 6"/>',
+  car:'<path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11"/><rect x="3" y="11" width="18" height="6" rx="2"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>'
+};
+function icon(name){
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');
+  s.setAttribute('stroke-width','2.2');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');
+  s.setAttribute('aria-hidden','true');
+  s.innerHTML=ICONS[name]||'';
+  return s;
+}
+
+/* ---------- Jalali calendar ---------- */
+const J_MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const WD=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
+const BREAKS=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+function _div(a,b){return Math.trunc(a/b);}
+function _mod(a,b){return a-Math.trunc(a/b)*b;}
+function jalCal(jy,withoutLeap){
+  const bl=BREAKS.length,gy=jy+621;let leapJ=-14,jp=BREAKS[0],jm,jump=0,leap,leapG,march,n;
+  for(let i=1;i<bl;i+=1){jm=BREAKS[i];jump=jm-jp;if(jy<jm)break;leapJ+=_div(jump,33)*8+_div(_mod(jump,33),4);jp=jm;}
+  n=jy-jp;
+  leapJ=leapJ+_div(n,33)*8+_div(_mod(n,33)+3,4);
+  if(_mod(jump,33)===4&&jump-n===4)leapJ+=1;
+  leapG=_div(gy,4)-_div((_div(gy,100)+1)*3,4)-150;
+  march=20+leapJ-leapG;
+  if(!withoutLeap){if(jump-n<6)n=n-jump+_div(jump+4,33)*33;leap=_mod(_mod(n+1,33)-1,4);if(leap===-1)leap=4;}
+  return {leap:leap,gy:gy,march:march};
+}
+function g2d(gy,gm,gd){
+  let d=_div((gy+_div(gm-8,6)+100100)*1461,4)+_div(153*_mod(gm+9,12)+2,5)+gd-34840408;
+  d=d-_div(_div(gy+100100+_div(gm-8,6),100)*3,4)+752;
+  return d;
+}
+function d2g(jdn){
+  let j=4*jdn+139361631;
+  j=j+_div(_div(4*jdn+183187720,146097)*3,4)*4-3908;
+  const i=_div(_mod(j,1461),4)*5+308;
+  const gd=_div(_mod(i,153),5)+1;
+  const gm=_mod(_div(i,153),12)+1;
+  const gy=_div(j,1461)-100100+_div(8-gm,6);
+  return {gy:gy,gm:gm,gd:gd};
+}
+function d2j(jdn){
+  const gy=d2g(jdn).gy;let jy=gy-621;const r=jalCal(jy,false),jdn1f=g2d(gy,3,r.march);let k=jdn-jdn1f;
+  if(k>=0){if(k<=185)return {jy:jy,jm:1+_div(k,31),jd:_mod(k,31)+1};k-=186;}
+  else{jy-=1;k+=179;if(r.leap===1)k+=1;}
+  return {jy:jy,jm:7+_div(k,30),jd:_mod(k,30)+1};
+}
+function toJalali(date){return d2j(g2d(date.getFullYear(),date.getMonth()+1,date.getDate()));}
+function jDateStr(date,withWd){
+  const j=toJalali(date);
+  const s=faDigits(j.jd)+' '+J_MONTHS[j.jm-1]+' '+faDigits(j.jy);
+  return withWd===false?s:WD[date.getDay()]+' '+s;
+}
+function jDateCompact(date){const j=toJalali(date);return j.jy+'/'+pad2(j.jm)+'/'+pad2(j.jd);}
+function dateKey(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());}
+function keyToDate(key){const p=key.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);}
+function addDays(d,n){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;}
+function t2m(s){const p=s.split(':').map(Number);return p[0]*60+p[1];}
+function m2t(v){return pad2(Math.floor(v/60))+':'+pad2(v%60);}
+function overlap(a1,a2,b1,b2){return a1<b2&&b1<a2;}
+
+/* ---------- QR code generator (byte mode, ECC M, versions 1-10) ---------- */
+const QR={
+  EC:{1:[16,10,[[1,16]]],2:[28,16,[[1,28]]],3:[44,26,[[1,44]]],4:[64,18,[[2,32]]],5:[86,24,[[2,43]]],6:[108,16,[[4,27]]],7:[124,18,[[4,31]]],8:[154,22,[[2,38],[2,39]]],9:[182,22,[[3,36],[2,37]]],10:[216,26,[[4,43],[1,44]]]},
+  ALIGN:{1:[],2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50]},
+  mul:function(x,y){let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);if((y>>>i)&1)z^=x;}return z;},
+  divisor:function(degree){
+    const res=new Array(degree).fill(0);res[degree-1]=1;let root=1;
+    for(let i=0;i<degree;i++){
+      for(let j=0;j<degree;j++){res[j]=QR.mul(res[j],root);if(j+1<degree)res[j]^=res[j+1];}
+      root=QR.mul(root,0x02);
+    }
+    return res;
+  },
+  remainder:function(data,div){
+    const res=new Array(div.length).fill(0);
+    for(const b of data){
+      const factor=b^res[0];
+      for(let i=0;i<div.length-1;i++)res[i]=res[i+1];
+      res[div.length-1]=0;
+      for(let i=0;i<div.length;i++)res[i]^=QR.mul(div[i],factor);
+    }
+    return res;
+  },
+  encode:function(bytes,version){
+    const cap=QR.EC[version][0];
+    const bits=[];
+    function push(v,len){for(let i=len-1;i>=0;i--)bits.push((v>>>i)&1);}
+    push(4,4);
+    push(bytes.length,version<=9?8:16);
+    for(const b of bytes)push(b,8);
+    for(let i=0;i<4&&bits.length<cap*8;i++)bits.push(0);
+    while(bits.length%8)bits.push(0);
+    const data=[];
+    for(let i=0;i<bits.length;i+=8){let v=0;for(let j=0;j<8;j++)v=(v<<1)|bits[i+j];data.push(v);}
+    let pi=0;const pad=[0xEC,0x11];
+    while(data.length<cap)data.push(pad[pi++%2]);
+    const lens=[];
+    QR.EC[version][2].forEach(g=>{for(let i=0;i<g[0];i++)lens.push(g[1]);});
+    const blocks=[];let idx=0;
+    lens.forEach(len=>{blocks.push(data.slice(idx,idx+len));idx+=len;});
+    const div=QR.divisor(QR.EC[version][1]);
+    const eccs=blocks.map(b=>QR.remainder(b,div));
+    const out=[];
+    const maxLen=Math.max(...lens);
+    for(let i=0;i<maxLen;i++)blocks.forEach(b=>{if(i<b.length)out.push(b[i]);});
+    for(let i=0;i<QR.EC[version][1];i++)eccs.forEach(e=>out.push(e[i]));
+    return out;
+  },
+  writeFormat:function(g,size,mask){
+    const data=mask;let rem=data;
+    for(let i=0;i<10;i++)rem=(rem<<1)^((rem>>>9)*0x537);
+    const bits=((data<<10)|rem)^0x5412;
+    const bit=i=>(bits>>>i)&1;
+    const set=(x,y,v)=>{g[y][x]=!!v;};
+    for(let i=0;i<=5;i++)set(8,i,bit(i));
+    set(8,7,bit(6));set(8,8,bit(7));set(7,8,bit(8));
+    for(let i=9;i<15;i++)set(14-i,8,bit(i));
+    for(let i=0;i<8;i++)set(size-1-i,8,bit(i));
+    for(let i=8;i<15;i++)set(8,size-15+i,bit(i));
+    set(8,size-8,true);
+  },
+  penalty:function(g,size){
+    let score=0;
+    for(let y=0;y<size;y++){
+      let c=g[y][0],len=1;
+      for(let x=1;x<size;x++){
+        if(g[y][x]===c)len++;else{if(len>=5)score+=3+(len-5);c=g[y][x];len=1;}
+      }
+      if(len>=5)score+=3+(len-5);
+    }
+    for(let x=0;x<size;x++){
+      let c=g[0][x],len=1;
+      for(let y=1;y<size;y++){
+        if(g[y][x]===c)len++;else{if(len>=5)score+=3+(len-5);c=g[y][x];len=1;}
+      }
+      if(len>=5)score+=3+(len-5);
+    }
+    for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++){
+      const c=g[y][x];
+      if(c===g[y][x+1]&&c===g[y+1][x]&&c===g[y+1][x+1])score+=3;
+    }
+    const P=[true,false,true,true,true,false,true,false,false,false,false];
+    for(let y=0;y<size;y++)for(let x=0;x<=size-11;x++){
+      let m1=true,m2=true;
+      for(let k=0;k<11;k++){if(g[y][x+k]!==P[k])m1=false;if(g[y][x+k]!==P[10-k])m2=false;}
+      if(m1)score+=40;if(m2)score+=40;
+    }
+    for(let x=0;x<size;x++)for(let y=0;y<=size-11;y++){
+      let m1=true,m2=true;
+      for(let k=0;k<11;k++){if(g[y+k][x]!==P[k])m1=false;if(g[y+k][x]!==P[10-k])m2=false;}
+      if(m1)score+=40;if(m2)score+=40;
+    }
+    let dark=0;
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(g[y][x])dark++;
+    score+=Math.floor(Math.abs(dark*100/(size*size)-50)/5)*10;
+    return score;
+  },
+  make:function(text){
+    const bytes=new TextEncoder().encode(text);
+    let version=0;
+    for(let v=1;v<=10;v++){
+      const need=4+(v<=9?8:16)+bytes.length*8;
+      if(need<=QR.EC[v][0]*8){version=v;break;}
+    }
+    if(!version)throw new Error('QR payload too long');
+    const cw=QR.encode(bytes,version);
+    const size=17+4*version;
+    const base=Array.from({length:size},()=>new Array(size).fill(false));
+    const fn=Array.from({length:size},()=>new Array(size).fill(false));
+    const setFn=(x,y,v)=>{base[y][x]=!!v;fn[y][x]=true;};
+    for(let i=0;i<size;i++){
+      if(!fn[6][i])setFn(i,6,i%2===0);
+      if(!fn[i][6])setFn(6,i,i%2===0);
+    }
+    const apos=QR.ALIGN[version];
+    for(let i=0;i<apos.length;i++)for(let j=0;j<apos.length;j++){
+      if((i===0&&j===0)||(i===0&&j===apos.length-1)||(i===apos.length-1&&j===0))continue;
+      const cx=apos[j],cy=apos[i];
+      for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+        const d=Math.max(Math.abs(dx),Math.abs(dy));
+        setFn(cx+dx,cy+dy,d!==1);
+      }
+    }
+    function finder(cx,cy){
+      for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){
+        const x=cx+dx,y=cy+dy;if(x<0||x>=size||y<0||y>=size)continue;
+        const d=Math.max(Math.abs(dx),Math.abs(dy));
+        setFn(x,y,d!==2&&d!==4);
+      }
+    }
+    finder(3,3);finder(size-4,3);finder(3,size-4);
+    if(version>=7){
+      let rem=version;
+      for(let i=0;i<12;i++)rem=(rem<<1)^((rem>>>11)*0x1F25);
+      const bits=(version<<12)|rem;
+      for(let i=0;i<18;i++){
+        const bit=((bits>>>i)&1)===1;
+        const a=size-11+(i%3),b=Math.floor(i/3);
+        setFn(a,b,bit);setFn(b,a,bit);
+      }
+    }
+    // reserve format cells
+    const fmtCells=[];
+    for(let i=0;i<=5;i++)fmtCells.push([8,i]);
+    fmtCells.push([8,7],[8,8],[7,8]);
+    for(let i=9;i<15;i++)fmtCells.push([14-i,8]);
+    for(let i=0;i<8;i++)fmtCells.push([size-1-i,8]);
+    for(let i=8;i<15;i++)fmtCells.push([8,size-15+i]);
+    fmtCells.push([8,size-8]);
+    fmtCells.forEach(p=>setFn(p[0],p[1],false));
+    // place data
+    let bi=0;
+    const totalBits=cw.length*8;
+    for(let right=size-1;right>=1;right-=2){
+      if(right===6)right=5;
+      for(let vert=0;vert<size;vert++){
+        for(let j=0;j<2;j++){
+          const x=right-j;
+          const upward=((right+1)&2)===0;
+          const y=upward?size-1-vert:vert;
+          if(!fn[y][x]&&bi<totalBits){
+            base[y][x]=((cw[bi>>>3]>>>(7-(bi&7)))&1)===1;
+            bi++;
+          }
+        }
+      }
+    }
+    const maskFns=[
+      (x,y)=>(x+y)%2===0,
+      (x,y)=>y%2===0,
+      (x,y)=>x%3===0,
+      (x,y)=>(x+y)%3===0,
+      (x,y)=>(Math.floor(y/2)+Math.floor(x/3))%2===0,
+      (x,y)=>((x*y)%2)+((x*y)%3)===0,
+      (x,y)=>(((x*y)%2)+((x*y)%3))%2===0,
+      (x,y)=>(((x+y)%2)+((x*y)%3))%2===0
+    ];
+    let best=null,bestScore=Infinity;
+    for(let m=0;m<8;m++){
+      const g=base.map(row=>row.slice());
+      const mf=maskFns[m];
+      for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+        if(!fn[y][x]&&mf(x,y))g[y][x]=!g[y][x];
+      }
+      QR.writeFormat(g,size,m);
+      const sc=QR.penalty(g,size);
+      if(sc<bestScore){bestScore=sc;best=g;}
+    }
+    return {grid:best,size:size};
+  }
+};
+function renderQRSVG(text){
+  const qr=QR.make(text);
+  const size=qr.size,quiet=4;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 '+(size+quiet*2)+' '+(size+quiet*2));
+  svg.setAttribute('role','img');
+  svg.setAttribute('aria-label','کد QR بلیت رزرو');
+  svg.setAttribute('shape-rendering','crispEdges');
+  const bg=document.createElementNS('http://www.w3.org/2000/svg','rect');
+  bg.setAttribute('width',String(size+quiet*2));bg.setAttribute('height',String(size+quiet*2));bg.setAttribute('fill','#ffffff');
+  let d='';
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    if(qr.grid[y][x])d+='M'+(x+quiet)+' '+(y+quiet)+'h1v1h-1z';
+  }
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d',d);path.setAttribute('fill','#0f172a');
+  svg.append(bg,path);
+  return svg;
+}
+
+/* ---------- presets ---------- */
+const PRESETS={
+  clinic:{
+    label:'کلینیک', chip:'کلینیک', shop:'کلینیک سلامت مهر', code:'CLINIC', icon:'plus',
+    hoursText:'شنبه تا پنجشنبه ۹ تا ۱۳ و ۱۶ تا ۲۰', intervals:[['09:00','13:00'],['16:00','20:00']], slotStep:30, closedDays:[5], leadMinutes:30,
+    services:[
+      {id:'visit',name:'ویزیت پزشک عمومی',desc:'معاینه، تشخیص و نسخه',price:250000,duration:20},
+      {id:'skin',name:'مشاوره پوست و مو',desc:'بررسی و برنامهٔ درمان',price:450000,duration:30},
+      {id:'dental',name:'معاینه و جرم‌گیری دندان',desc:'جرم‌گیری و پالیش',price:650000,duration:45},
+      {id:'child',name:'ویزیت کودکان',desc:'معاینه و پایش رشد',price:320000,duration:30}
+    ],
+    seedA:[
+      ['09:00','زهرا موسوی','visit','done',20],
+      ['10:00','علی باقری','skin','booked',18],
+      ['11:30','مریم کریمی','dental','booked',17],
+      ['12:00','سعید رضایی','visit','cancelled',15],
+      ['17:30','فاطمه نوری','child','booked',6]
+    ],
+    seedB:[
+      ['09:30','حسین قاسمی','visit','booked',3],
+      ['10:30','نگین شریفی','skin','booked',3],
+      ['17:00','پویا صادقی','child','booked',2]
+    ]
+  },
+  salon:{
+    label:'آرایشگاه', chip:'آرایشگاه', shop:'سالن زیبایی رعنا', code:'SALON', icon:'scissors',
+    hoursText:'شنبه تا پنجشنبه ۱۰ تا ۲۰:۳۰', intervals:[['10:00','20:30']], slotStep:30, closedDays:[], leadMinutes:30,
+    services:[
+      {id:'cut',name:'کوتاهی و مدل مو',desc:'کوتاهی، شست‌وشو و سشوار',price:350000,duration:30},
+      {id:'color',name:'رنگ و مش',desc:'رنگ مو با مواد درجه یک',price:1800000,duration:90},
+      {id:'keratin',name:'کراتین مو',desc:'صافی و احیای مو',price:2800000,duration:120},
+      {id:'makeup',name:'میکاپ مجلسی',desc:'آرایش کامل صورت',price:1500000,duration:60}
+    ],
+    seedA:[
+      ['10:00','رعنا ابراهیمی','cut','done',21],
+      ['11:00','الهام رستمی','color','booked',19],
+      ['15:00','شیرین محمدی','keratin','booked',16],
+      ['18:00','نازنین اکبری','makeup','booked',5]
+    ],
+    seedB:[
+      ['10:30','مهسا قربانی','cut','booked',3],
+      ['12:00','پریسا احمدی','color','booked',2]
+    ]
+  },
+  carwash:{
+    label:'کارواش', chip:'کارواش', shop:'کارواش نانو پردیس', code:'CARWASH', icon:'car',
+    hoursText:'همه‌روزه ۸ تا ۲۰', intervals:[['08:00','20:00']], slotStep:30, closedDays:[], leadMinutes:30,
+    services:[
+      {id:'wash',name:'شست‌وشوی معمولی',desc:'بدنه، شامپو و خشک‌کن',price:180000,duration:30},
+      {id:'nano',name:'شست‌وشوی نانو سرامیک',desc:'محافظت و براقی بدنه',price:650000,duration:60},
+      {id:'detail',name:'دیتیلینگ کامل',desc:'داخل، صندلی و موتورتمیزکاری',price:1500000,duration:120},
+      {id:'engine',name:'شست‌وشوی موتور',desc:'بخارشویی موتور',price:350000,duration:30}
+    ],
+    seedA:[
+      ['08:30','سعید نوروزی','wash','done',18],
+      ['09:30','امیر کاظمی','nano','booked',17],
+      ['11:00','رضا شریفی','detail','booked',16],
+      ['14:30','سمانه موسوی','wash','booked',8],
+      ['16:00','بهرام قاسمی','engine','cancelled',9]
+    ],
+    seedB:[
+      ['09:00','حسین کریمی','nano','booked',3],
+      ['11:30','علی صادقی','wash','booked',2]
+    ]
+  }
+};
+const TYPES=['clinic','salon','carwash'];
+const TYPE_ALIASES={'کلینیک':'clinic','clinic':'clinic','آرایشگاه':'salon','سالن':'salon','salon':'salon','کارواش':'carwash','carwash':'carwash'};
+
+/* ---------- storage ---------- */
+const STORE_KEY='suite10_qr_booking_v1';
+let store={};
+try{const raw=localStorage.getItem(STORE_KEY);if(raw){const o=JSON.parse(raw);if(o&&typeof o==='object'&&!Array.isArray(o))store=o;}}catch(e){store={};}
+function saveStore(){try{localStorage.setItem(STORE_KEY,JSON.stringify(store));}catch(e){}}
+function makeCode(type,list){
+  const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  for(let k=0;k<30;k++){
+    let s='';for(let i=0;i<4;i++)s+=A[Math.floor(Math.random()*A.length)];
+    const code='QB-'+s;
+    if(!list.some(b=>b.code===code))return code;
+  }
+  return 'QB-'+(1000+(Date.now()%9000));
+}
+function seedType(type){
+  const P=PRESETS[type];
+  const today=new Date();today.setHours(0,0,0,0);
+  const out=[];
+  function firstOpen(fromOffset){
+    for(let i=fromOffset;i<fromOffset+10;i++){const d=addDays(today,i);if(!P.closedDays.includes(d.getDay()))return d;}
+    return addDays(today,fromOffset);
+  }
+  const base=firstOpen(0);
+  const baseKey=dateKey(base);
+  const second=firstOpen(Math.round((base-today)/864e5)+1);
+  function add(day,row){
+    const svc=P.services.find(s=>s.id===row[2]);
+    if(!svc)return;
+    out.push({code:makeCode(type,out),name:row[1],svc:row[2],dateKey:dateKey(day),time:row[0],duration:svc.duration,price:svc.price,status:row[3],createdAt:new Date(Date.now()-row[4]*3600e3).toISOString(),note:''});
+  }
+  (P.seedA||[]).forEach(r=>add(base,r));
+  (P.seedB||[]).forEach(r=>add(second,r));
+  return out;
+}
+TYPES.forEach(t=>{
+  if(!store[t]||typeof store[t]!=='object')store[t]={bookings:[],blocked:{}};
+  if(!Array.isArray(store[t].bookings))store[t].bookings=[];
+  if(!store[t].blocked||typeof store[t].blocked!=='object')store[t].blocked={};
+  if(store[t].bookings.length===0)store[t].bookings=seedType(t);
+});
+saveStore();
+
+/* ---------- state ---------- */
+const params=new URLSearchParams(location.search);
+const customShop=(params.get('shop')||'').trim().slice(0,60);
+const rawType=(params.get('type')||'').trim().toLowerCase();
+let type=TYPE_ALIASES[rawType]||'clinic';
+let shop=customShop||PRESETS[type].shop;
+let currentTab='customer';
+let flow={svc:null,dateKey:null,time:null};
+let adminDate=null;
+let activeTicket=null;
+
+/* ---------- refs ---------- */
+const shopName=$('#shopName'),shopSub=$('#shopSub'),logoBox=$('#logoBox'),mailBtn=$('#mailBtn'),typeChips=$('#typeChips');
+const tabCustomer=$('#tabCustomer'),tabAdmin=$('#tabAdmin'),customerView=$('#customerView'),adminView=$('#adminView');
+const ticketArea=$('#ticketArea'),bookingFlow=$('#bookingFlow'),serviceList=$('#serviceList'),dateStrip=$('#dateStrip'),slotGrid=$('#slotGrid');
+const custName=$('#custName'),custNote=$('#custNote'),flowError=$('#flowError'),flowSummary=$('#flowSummary'),confirmBtn=$('#confirmBtn');
+const adminDates=$('#adminDates'),adminStats=$('#adminStats'),adminQueue=$('#adminQueue'),adminSlots=$('#adminSlots'),resetAdmin=$('#resetAdmin');
+const toastEl=$('#toast');
+
+/* ---------- toast / clipboard ---------- */
+let toastTimer=null;
+function toast(msg){
+  toastEl.textContent=msg;toastEl.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2200);
+}
+async function copyText(text){
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return true;}}catch(e){}
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok;
+  }catch(e){return false;}
+}
+
+/* ---------- booking logic ---------- */
+function slotsFor(dk,service){
+  const P=PRESETS[type];
+  const d=keyToDate(dk);
+  const out=[];
+  if(P.closedDays.includes(d.getDay()))return out;
+  const dur=service?service.duration:P.slotStep;
+  const step=P.slotStep;
+  const now=new Date();
+  const isToday=dk===dateKey(now);
+  const nowMin=now.getHours()*60+now.getMinutes();
+  const blocked=store[type].blocked[dk]||[];
+  const active=store[type].bookings.filter(b=>b.dateKey===dk&&b.status!=='cancelled');
+  P.intervals.forEach(([s,e])=>{
+    const sm=t2m(s),em=t2m(e);
+    for(let t=sm;t+dur<=em;t+=step){
+      const end=t+dur;
+      let state='free',label='';
+      const isPast=isToday&&t<nowMin+P.leadMinutes;
+      const isBlocked=blocked.some(bs=>{const bm=t2m(bs);return overlap(t,end,bm,bm+step);});
+      const isBooked=active.some(b=>{const bm=t2m(b.time);return overlap(t,end,bm,bm+b.duration);});
+      if(isPast){state='past';label='گذشته';}
+      else if(isBlocked){state='blocked';label='مسدود';}
+      else if(isBooked){state='booked';label='پر';}
+      out.push({time:m2t(t),state:state,label:label});
+    }
+  });
+  return out;
+}
+function defaultCustomerDate(){
+  const P=PRESETS[type];
+  const svc0=P.services.find(s=>s.id===flow.svc)||P.services[0];
+  for(let i=0;i<8;i++){
+    const k=dateKey(addDays(new Date(),i));
+    const sl=slotsFor(k,svc0);
+    if(sl.some(s=>s.state==='free'))return k;
+  }
+  for(let i=0;i<8;i++){const d=addDays(new Date(),i);if(!P.closedDays.includes(d.getDay()))return dateKey(d);}
+  return dateKey(new Date());
+}
+function defaultAdminDate(){
+  const P=PRESETS[type];
+  for(let i=0;i<8;i++){const d=addDays(new Date(),i);if(!P.closedDays.includes(d.getDay()))return dateKey(d);}
+  return dateKey(new Date());
+}
+function showFlowError(msg){flowError.textContent=msg;flowError.hidden=!msg;}
+
+/* ---------- header ---------- */
+function updateUrl(){
+  const p=new URLSearchParams();
+  if(customShop)p.set('shop',customShop);
+  p.set('type',type);
+  try{history.replaceState(null,'',location.pathname+'?'+p.toString());}catch(e){}
+}
+function renderHeader(){
+  shopName.textContent=shop;
+  shopSub.textContent='سیستم رزرو نوبت با کد QR — '+PRESETS[type].label;
+  document.title='رزرو نوبت — '+shop;
+  mailBtn.href='mailto:ehsaneramaroon@gmail.com?subject='+encodeURIComponent('رزرو نوبت — '+shop);
+  logoBox.replaceChildren(icon(PRESETS[type].icon));
+  typeChips.replaceChildren();
+  TYPES.forEach(t=>{
+    typeChips.append(el('button',{type:'button',class:'type-chip'+(t===type?' active':''),text:PRESETS[t].chip,'aria-pressed':t===type?'true':'false',onclick:()=>{if(t!==type)setType(t);}}));
+  });
+}
+function setType(t){
+  type=t;
+  shop=customShop||PRESETS[t].shop;
+  updateUrl();
+  renderHeader();
+  adminDate=defaultAdminDate();
+  resetCustomer();
+  if(currentTab==='admin')renderAdmin();
+}
+
+/* ---------- date strip ---------- */
+function buildDateStrip(container,selectedKey,onPick){
+  container.replaceChildren();
+  const P=PRESETS[type];
+  for(let i=0;i<8;i++){
+    const d=addDays(new Date(),i);
+    const k=dateKey(d),j=toJalali(d),closed=P.closedDays.includes(d.getDay());
+    const btn=el('button',{type:'button',class:'date-btn'+(k===selectedKey?' selected':'')+(closed?' closed':''),'aria-pressed':k===selectedKey?'true':'false',disabled:closed?true:null,
+      onclick:()=>onPick(k)},
+      el('span',{class:'wd',text:i===0?'امروز':WD[d.getDay()]}),
+      el('span',{class:'day',text:faDigits(j.jd)}),
+      el('span',{class:'mon'+(closed?' closed-tag':''),text:closed?'تعطیل':J_MONTHS[j.jm-1]})
+    );
+    container.append(btn);
+  }
+}
+
+/* ---------- customer view ---------- */
+function renderServices(){
+  serviceList.replaceChildren();
+  PRESETS[type].services.forEach(s=>{
+    const sel=flow.svc===s.id;
+    serviceList.append(el('button',{type:'button',class:'service-btn'+(sel?' selected':''),'aria-pressed':sel?'true':'false',
+      onclick:()=>{if(flow.svc!==s.id){flow.svc=s.id;flow.time=null;showFlowError('');renderServices();renderSlots();renderSummary();}}
+    },
+      el('span',{class:'radio','aria-hidden':'true'}),
+      el('span',{class:'service-main'},el('span',{class:'service-name',text:s.name}),el('span',{class:'service-desc',text:s.desc})),
+      el('span',{class:'service-side'},el('span',{class:'service-price',text:fmtToman(s.price)}),el('span',{class:'service-dur',text:faDigits(s.duration)+' دقیقه'}))
+    ));
+  });
+}
+function renderDates(){
+  buildDateStrip(dateStrip,flow.dateKey,k=>{
+    if(flow.dateKey!==k){flow.dateKey=k;flow.time=null;showFlowError('');renderDates();renderSlots();renderSummary();}
+  });
+}
+function renderSlots(){
+  slotGrid.replaceChildren();
+  const svc=PRESETS[type].services.find(s=>s.id===flow.svc);
+  const slots=slotsFor(flow.dateKey,svc);
+  if(slots.length===0){
+    slotGrid.append(el('p',{class:'slot-empty',text:'برای این روز ساعت کاری تعریف نشده است. لطفاً روز دیگری را انتخاب کنید.'}));
+    return;
+  }
+  slots.forEach(sl=>{
+    const free=sl.state==='free';
+    const sel=flow.time===sl.time&&free;
+    slotGrid.append(el('button',{type:'button',class:'slot'+(free?'':' off')+(sel?' selected':''),disabled:free?null:true,'aria-pressed':sel?'true':'false','data-state':sl.state,
+      onclick:()=>{flow.time=sl.time;showFlowError('');renderSlots();renderSummary();}
+    },
+      el('span',{class:'slot-time',text:faDigits(sl.time)}),
+      free?null:el('span',{class:'slot-note',text:sl.label})
+    ));
+  });
+}
+function renderSummary(){
+  const svc=PRESETS[type].services.find(s=>s.id===flow.svc);
+  flowSummary.replaceChildren();
+  function row(k,v,strong){flowSummary.append(el('div',{class:'sum-row'+(strong?' strong':'')},el('span',{class:'sum-k',text:k}),el('span',{class:'sum-v',text:v})));}
+  row('خدمت',svc?svc.name+' — '+faDigits(svc.duration)+' دقیقه':'—');
+  row('روز',flow.dateKey?jDateStr(keyToDate(flow.dateKey)):'—');
+  row('ساعت',flow.time?faDigits(flow.time):'انتخاب نشده');
+  row('مبلغ',svc?fmtToman(svc.price)+' (پرداخت در محل)':'—',true);
+  const ok=!!(flow.svc&&flow.dateKey&&flow.time);
+  confirmBtn.disabled=!ok;
+  confirmBtn.style.opacity=ok?'':'0.55';
+}
+function resetCustomer(){
+  showFlowError('');
+  ticketArea.replaceChildren();
+  ticketArea.hidden=true;
+  bookingFlow.hidden=false;
+  activeTicket=null;
+  flow={svc:PRESETS[type].services[0].id,dateKey:null,time:null};
+  flow.dateKey=defaultCustomerDate();
+  custName.value='';custNote.value='';
+  renderServices();renderDates();renderSlots();renderSummary();
+}
+function confirmBooking(){
+  showFlowError('');
+  const svc=PRESETS[type].services.find(s=>s.id===flow.svc);
+  if(!svc||!flow.dateKey||!flow.time){showFlowError('لطفاً خدمت، روز و ساعت را انتخاب کنید.');return;}
+  const name=custName.value.trim().replace(/\s+/g,' ');
+  if(name.length<2){showFlowError('نام و نام خانوادگی را وارد کنید.');custName.focus();return;}
+  const sl=slotsFor(flow.dateKey,svc).find(s=>s.time===flow.time);
+  if(!sl||sl.state!=='free'){
+    showFlowError('این ساعت همین الان پر شد؛ لطفاً ساعت دیگری انتخاب کنید.');
+    flow.time=null;renderSlots();renderSummary();return;
+  }
+  const booking={code:makeCode(type,store[type].bookings),name:name,svc:svc.id,dateKey:flow.dateKey,time:flow.time,duration:svc.duration,price:svc.price,status:'booked',createdAt:new Date().toISOString(),note:custNote.value.trim().slice(0,80)};
+  store[type].bookings.push(booking);
+  saveStore();
+  activeTicket=booking;
+  showTicket(booking);
+  custName.value='';custNote.value='';
+  if(currentTab==='admin')renderAdmin();
+}
+function qrPayload(b){
+  const P=PRESETS[type];
+  return 'NOBAT|'+b.code+'|'+P.code+'|'+b.svc+'|'+jDateCompact(keyToDate(b.dateKey))+'|'+b.time;
+}
+function buildTicketText(b){
+  const svc=PRESETS[type].services.find(s=>s.id===b.svc)||{name:'خدمت'};
+  return 'بلیت رزرو نوبت — '+shop+'\n'+
+    'کد رهگیری: '+b.code+'\n'+
+    'خدمت: '+svc.name+' ('+faDigits(b.duration)+' دقیقه)\n'+
+    'تاریخ: '+jDateStr(keyToDate(b.dateKey))+'\n'+
+    'ساعت: '+faDigits(b.time)+'\n'+
+    'مشتری: '+b.name+'\n'+
+    'مبلغ: '+fmtToman(b.price)+' (پرداخت در محل)\n'+
+    'کد QR را روز نوبت به '+shop+' نشان دهید.';
+}
+function showTicket(b){
+  ticketArea.hidden=false;
+  bookingFlow.hidden=true;
+  const P=PRESETS[type];
+  const svc=P.services.find(s=>s.id===b.svc)||{name:'خدمت',duration:b.duration,price:b.price};
+  const card=el('article',{class:'card ticket-card'});
+  card.append(el('div',{class:'ticket-head'},
+    el('div',{class:'ticket-ok'},icon('check')),
+    el('h2',{class:'ticket-title',text:'نوبت شما ثبت شد'}),
+    el('p',{class:'ticket-sub',text:'این بلیت را نگه دارید و روز نوبت کد QR را نشان دهید.'}),
+    el('span',{class:'ticket-code',text:b.code})
+  ));
+  const qrBox=el('div',{class:'qr-box'});
+  try{qrBox.append(renderQRSVG(qrPayload(b)));}catch(e){qrBox.append(el('span',{text:'QR در دسترس نیست'}));}
+  card.append(qrBox,el('p',{class:'qr-caption',text:'کد QR را روز نوبت به '+shop+' نشان دهید.'}));
+  const dl=el('dl',{class:'kv'});
+  function kv(k,v){dl.append(el('dt',{text:k}),el('dd',{text:v}));}
+  kv('مشتری',b.name);
+  kv('خدمت',svc.name+' — '+faDigits(b.duration)+' دقیقه');
+  kv('تاریخ',jDateStr(keyToDate(b.dateKey)));
+  kv('ساعت',faDigits(b.time));
+  kv('مبلغ',fmtToman(b.price)+' — پرداخت در محل');
+  kv('ساعت کاری',P.hoursText);
+  card.append(el('div',{class:'sect'},dl));
+  card.append(el('div',{class:'sect ticket-actions'},
+    el('button',{type:'button',class:'btn btn-primary',onclick:async()=>{const ok=await copyText(buildTicketText(b));toast(ok?'متن تأیید کپی شد':'کپی نشد');}},'کپی متن تأیید'),
+    el('button',{type:'button',class:'btn btn-ghost',onclick:()=>saveTicketPng(b)},'ذخیره بلیت (PNG)')
+  ));
+  const mailHref='mailto:ehsaneramaroon@gmail.com?subject='+encodeURIComponent('نوبت '+b.code+' — '+shop);
+  card.append(el('div',{class:'sect ticket-foot'},
+    el('p',{class:'ticket-note',text:'لطفاً ۱۰ دقیقه زودتر حاضر باشید. برای لغو یا جابه‌جایی نوبت به '+shop+' ایمیل بزنید.'}),
+    el('a',{class:'mail-link',href:mailHref},icon('mail'),'ایمیل به '+shop),
+    el('button',{type:'button',class:'btn btn-ghost btn-block',onclick:newBooking},'رزرو نوبت جدید')
+  ));
+  ticketArea.replaceChildren(card);
+  try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
+}
+function newBooking(){
+  resetCustomer();
+  try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
+}
+function saveTicketPng(b){
+  try{
+    const P=PRESETS[type];
+    const svc=P.services.find(s=>s.id===b.svc)||{name:'خدمت',duration:b.duration,price:b.price};
+    const W=720,H=1080;
+    const c=document.createElement('canvas');c.width=W;c.height=H;
+    const ctx=c.getContext('2d');
+    ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#0f766e';ctx.fillRect(0,0,W,160);
+    ctx.textAlign='center';ctx.direction='rtl';
+    ctx.fillStyle='#ffffff';
+    ctx.font='800 42px Vazirmatn, Tahoma, sans-serif';
+    ctx.fillText(shop,W/2,72);
+    ctx.font='500 24px Vazirmatn, Tahoma, sans-serif';
+    ctx.fillText('بلیت رزرو نوبت — '+P.label,W/2,120);
+    const qr=QR.make(qrPayload(b));
+    const moduleSize=Math.floor(430/qr.size);
+    const qrPx=qr.size*moduleSize;
+    const ox=Math.round((W-qrPx)/2),oy=196;
+    ctx.fillStyle='#0f172a';
+    for(let y=0;y<qr.size;y++)for(let x=0;x<qr.size;x++)if(qr.grid[y][x])ctx.fillRect(ox+x*moduleSize,oy+y*moduleSize,moduleSize,moduleSize);
+    ctx.fillStyle='#0f766e';
+    ctx.font='800 40px Vazirmatn, Tahoma, sans-serif';
+    ctx.fillText(b.code,W/2,oy+qrPx+64);
+    const lines=[
+      [b.name,'700 28px Vazirmatn, Tahoma, sans-serif','#0f172a'],
+      [svc.name+' — '+faDigits(b.duration)+' دقیقه','500 26px Vazirmatn, Tahoma, sans-serif','#334155'],
+      [jDateStr(keyToDate(b.dateKey))+' — ساعت '+faDigits(b.time),'500 26px Vazirmatn, Tahoma, sans-serif','#334155'],
+      [fmtToman(b.price)+' (پرداخت در محل)','700 26px Vazirmatn, Tahoma, sans-serif','#0f766e']
+    ];
+    let ly=oy+qrPx+126;
+    lines.forEach(ln=>{ctx.font=ln[1];ctx.fillStyle=ln[2];ctx.fillText(ln[0],W/2,ly);ly+=50;});
+    ctx.fillStyle='#64748b';ctx.font='500 21px Vazirmatn, Tahoma, sans-serif';
+    ctx.fillText('کد QR را روز نوبت به '+shop+' نشان دهید.',W/2,H-54);
+    const a=document.createElement('a');
+    a.href=c.toDataURL('image/png');
+    a.download=b.code+'.png';
+    document.body.appendChild(a);a.click();a.remove();
+    toast('بلیت PNG ذخیره شد');
+  }catch(e){
+    toast('ذخیرهٔ تصویر ممکن نشد');
+  }
+}
+
+/* ---------- admin view ---------- */
+function statBox(label,value,cls){
+  return el('div',{class:'stat '+cls},el('b',{text:faDigits(value)}),el('span',{text:label}));
+}
+function renderAdmin(){
+  buildDateStrip(adminDates,adminDate,k=>{adminDate=k;renderAdmin();});
+  const P=PRESETS[type];
+  const list=store[type].bookings.filter(b=>b.dateKey===adminDate).sort((a,b)=>t2m(a.time)-t2m(b.time)||a.createdAt.localeCompare(b.createdAt));
+  const active=list.filter(b=>b.status==='booked');
+  const done=list.filter(b=>b.status==='done');
+  const cancelled=list.filter(b=>b.status==='cancelled');
+  adminStats.replaceChildren(
+    statBox('نوبت‌های فعال',active.length,'teal'),
+    statBox('انجام‌شده',done.length,'green'),
+    statBox('لغوشده',cancelled.length,'red')
+  );
+  adminQueue.replaceChildren();
+  if(list.length===0){
+    adminQueue.append(el('p',{class:'queue-empty',text:'برای این روز هنوز نوبتی ثبت نشده است.'}));
+  }
+  list.forEach(b=>{
+    const svc=P.services.find(s=>s.id===b.svc)||{name:'خدمت',duration:b.duration};
+    const stLabel=b.status==='booked'?'در انتظار':b.status==='done'?'انجام‌شده':'لغوشده';
+    adminQueue.append(el('div',{class:'q-item '+b.status},
+      el('div',{class:'q-time'},el('span',{class:'q-t',text:faDigits(b.time)}),el('span',{class:'q-d',text:'مدت '+faDigits(b.duration)+'′'})),
+      el('div',{class:'q-main'},
+        el('div',{class:'q-top'},
+          el('span',{class:'q-name',text:b.name}),
+          el('span',{class:'q-code',text:b.code}),
+          el('span',{class:'q-status '+b.status,text:stLabel})
+        ),
+        el('div',{class:'q-svc',text:svc.name+' — '+fmtToman(b.price)}),
+        b.note?el('div',{class:'q-note',text:'یادداشت: '+b.note}):null,
+        b.status==='booked'?el('div',{class:'q-actions'},
+          el('button',{type:'button',class:'mini-btn ok',onclick:()=>setBookingStatus(b,'done')},'انجام شد'),
+          el('button',{type:'button',class:'mini-btn cancel',onclick:()=>setBookingStatus(b,'cancelled')},'لغو')
+        ):null
+      )
+    ));
+  });
+  adminSlots.replaceChildren();
+  const d=keyToDate(adminDate);
+  if(P.closedDays.includes(d.getDay())){
+    adminSlots.append(el('p',{class:'slot-empty',text:P.label+' در این روز تعطیل است.'}));
+  }else{
+    const blocked=store[type].blocked[adminDate]||[];
+    const activeBookings=store[type].bookings.filter(b=>b.dateKey===adminDate&&b.status!=='cancelled');
+    P.intervals.forEach(([s,e])=>{
+      const sm=t2m(s),em=t2m(e);
+      for(let t=sm;t+P.slotStep<=em;t+=P.slotStep){
+        const ts=m2t(t);
+        const isBooked=activeBookings.some(b=>overlap(t,t+P.slotStep,t2m(b.time),t2m(b.time)+b.duration));
+        const isBlocked=blocked.includes(ts);
+        const state=isBooked?'booked':isBlocked?'blocked':'free';
+        const label=state==='booked'?'رزرو':state==='blocked'?'مسدود':'آزاد';
+        adminSlots.append(el('button',{type:'button',class:'slot admin-slot '+state,'data-state':state,disabled:state==='booked'?true:null,'aria-label':faDigits(ts)+' — '+label,
+          onclick:()=>{if(state!=='booked')toggleBlock(ts);}
+        },
+          el('span',{class:'slot-time',text:faDigits(ts)}),
+          el('span',{class:'slot-note',text:label})
+        ));
+      }
+    });
+  }
+}
+function setBookingStatus(b,st){
+  b.status=st;
+  saveStore();
+  renderAdmin();
+  if(!bookingFlow.hidden){renderSlots();renderSummary();}
+  toast(st==='done'?('نوبت «'+b.name+'» انجام‌شده ثبت شد'):('نوبت «'+b.name+'» لغو شد و ساعتش آزاد شد'));
+}
+function toggleBlock(ts){
+  if(!store[type].blocked[adminDate])store[type].blocked[adminDate]=[];
+  const arr=store[type].blocked[adminDate];
+  const i=arr.indexOf(ts);
+  if(i>=0){arr.splice(i,1);toast('ساعت '+faDigits(ts)+' آزاد شد');}
+  else{arr.push(ts);toast('ساعت '+faDigits(ts)+' مسدود شد');}
+  if(arr.length===0)delete store[type].blocked[adminDate];
+  saveStore();
+  renderAdmin();
+  if(!bookingFlow.hidden){renderSlots();renderSummary();}
+}
+resetAdmin.addEventListener('click',()=>{
+  if(!window.confirm('نوبت‌ها و ساعت‌های مسدود «'+PRESETS[type].label+'» به حالت اولیه برمی‌گردد. ادامه می‌دهید؟'))return;
+  store[type]={bookings:seedType(type),blocked:{}};
+  saveStore();
+  adminDate=defaultAdminDate();
+  resetCustomer();
+  renderAdmin();
+  toast('داده‌های نمونه بازگردانی شد');
+});
+
+/* ---------- tabs ---------- */
+function setTab(tab){
+  currentTab=tab;
+  const isC=tab==='customer';
+  tabCustomer.classList.toggle('active',isC);
+  tabAdmin.classList.toggle('active',!isC);
+  tabCustomer.setAttribute('aria-selected',isC?'true':'false');
+  tabAdmin.setAttribute('aria-selected',!isC?'true':'false');
+  customerView.hidden=!isC;
+  adminView.hidden=isC;
+  if(!isC){
+    if(!adminDate)adminDate=defaultAdminDate();
+    renderAdmin();
+  }else if(!ticketArea.hidden){
+    // ticket remains as-is
+  }
+}
+tabCustomer.addEventListener('click',()=>setTab('customer'));
+tabAdmin.addEventListener('click',()=>setTab('admin'));
+confirmBtn.addEventListener('click',confirmBooking);
+custName.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();confirmBooking();}});
+custName.addEventListener('input',()=>showFlowError(''));
+
+/* ---------- init ---------- */
+renderHeader();
+updateUrl();
+adminDate=defaultAdminDate();
+resetCustomer();
+setTab('customer');
+
+})();
+</script>
+</body>
+</html>
