@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>پیگیری سفارش — موبایل‌سنتر آریا</title>
-<meta name="description" content="پنل پیگیری وضعیت سفارش و تعمیرگاه: جست‌وجو با کد پیگیری، مراحل پیشرفت، ریز هزینه‌ها و پنل مدیریت.">
+<title>پیگیری سفارش — موبایل حیدری</title>
+<meta name="description" content="پنل پیگیری سفارش و دفتر پذیرش مغازه: پیگیری با کد، مراحل کار، ریز هزینه، قبض پذیرش با QR و پنل پذیرش رمزدار.">
 <meta name="theme-color" content="#1e3a8a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4ed8'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M32 23v10l6 4' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -19,7 +19,7 @@ body{margin:0;font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;background:#dbe
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 h1,h2,h3,p,dl,dd{margin:0}
-.phone{max-width:480px;margin:0 auto;min-height:100vh;background:#f2f5fb;box-shadow:0 0 70px rgba(15,23,42,.14);position:relative;padding-bottom:20px;overflow:hidden}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:#f2f5fb;box-shadow:0 0 70px rgba(15,23,42,.14);position:relative;padding-bottom:18px;overflow:hidden}
 .hero{background:linear-gradient(155deg,#172554 0%,#1d4ed8 55%,#3b82f6 100%);color:#fff;padding:16px 16px 30px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.2),transparent 66%);top:-130px;left:-70px;pointer-events:none}
 .brand-row{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
@@ -28,8 +28,6 @@ h1,h2,h3,p,dl,dd{margin:0}
 .brand-text{flex:1;min-width:0}
 .brand-text h1{font-size:17px;font-weight:800;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand-text p{font-size:11.5px;opacity:.82;line-height:1.5}
-.mail-btn{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.15);display:grid;place-items:center;color:#fff;flex:none;text-decoration:none}
-.mail-btn svg{width:19px;height:19px}
 .type-chips{display:flex;gap:6px;margin-top:14px;position:relative;z-index:1;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .type-chips::-webkit-scrollbar{display:none}
 .type-chip{border:0;background:rgba(255,255,255,.14);color:#e0e7ff;padding:5px 13px;border-radius:999px;font-size:11.5px;white-space:nowrap;flex:none;transition:background .15s}
@@ -37,19 +35,21 @@ h1,h2,h3,p,dl,dd{margin:0}
 main{padding:0 14px}
 .tabs-wrap{margin:-20px 2px 14px;position:relative;z-index:2;display:flex;background:#fff;border-radius:16px;padding:4px;box-shadow:0 8px 22px rgba(15,23,42,.1);border:1px solid #e8edf6}
 .tab-btn{flex:1;border:0;background:transparent;padding:9px 6px;border-radius:12px;font-weight:600;font-size:13px;color:#64748b;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
-.tab-btn svg{width:16px;height:16px}
+.tab-btn svg{width:16px;height:16px;flex:none}
 .tab-btn.active{background:#1d4ed8;color:#fff;box-shadow:0 4px 12px rgba(29,78,216,.3)}
 .card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(15,23,42,.05);border:1px solid #e8edf6;margin-bottom:14px}
 .field-label{display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:7px}
 .lookup-row{display:flex;gap:8px}
 .code-input{flex:1;min-width:0;height:48px;border:1.5px solid #d6deeb;border-radius:13px;padding:0 14px;font-size:19px;font-weight:800;letter-spacing:1px;text-align:center;background:#f8fafc;outline:none;transition:.15s}
 .code-input:focus{border-color:#2563eb;background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.12)}
-.btn{border:0;border-radius:13px;padding:11px 18px;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .1s,box-shadow .15s}
+.btn{border:0;border-radius:13px;padding:11px 16px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .1s,box-shadow .15s;text-decoration:none;line-height:1.4}
 .btn:active{transform:scale(.97)}
-.btn svg{width:17px;height:17px}
+.btn svg{width:16px;height:16px;flex:none}
 .btn-primary{background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;box-shadow:0 6px 14px rgba(37,99,235,.28)}
 .btn-ghost{background:#eef3fd;color:#1d4ed8}
+.btn-soft{background:#f1f5f9;color:#334155}
 .btn-block{width:100%;height:46px;margin-top:12px}
+.btn-sm{padding:8px 11px;font-size:11.5px;border-radius:11px}
 .quick-row{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 .quick-label{font-size:11.5px;color:#64748b}
 .quick-chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -61,7 +61,12 @@ main{padding:0 14px}
 .empty-icon svg{width:26px;height:26px}
 .empty-card strong{display:block;color:#1e293b;font-size:14px;margin-bottom:4px}
 .empty-card p{font-size:12.5px;line-height:1.9}
+
+/* customer result */
+.result-grid{display:grid;gap:14px;align-items:start}
+.result-grid .card{margin-bottom:0}
 .result-card{padding:0;overflow:hidden}
+.side-card{padding:0;overflow:hidden}
 .ticket-top{display:flex;align-items:flex-start;gap:10px;padding:16px 16px 12px}
 .ticket-main{flex:1;min-width:0}
 .code-pill{display:inline-block;font-size:10.5px;font-weight:700;color:#1d4ed8;background:#e8efff;border-radius:999px;padding:2px 10px;margin-bottom:6px}
@@ -125,13 +130,16 @@ main{padding:0 14px}
 .cost-table tr.cost-total td{border-top:1px solid #e2e8f0;padding-top:9px;font-weight:800;font-size:13.5px;color:#0f172a}
 .cost-table tr.cost-paid td{color:#64748b;font-weight:600}
 .cost-table tr.cost-rest td{color:#1d4ed8;font-weight:800}
-.support-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.support-text{font-size:11.5px;color:#64748b}
-.mail-link{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#1d4ed8;background:#eef3fd;border-radius:11px;padding:7px 12px;text-decoration:none}
-.mail-link svg{width:15px;height:15px}
+.contact-box{display:flex;flex-direction:column;gap:8px}
+.contact-row{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#334155;line-height:1.8}
+.contact-row svg{width:16px;height:16px;color:#2563eb;flex:none;margin-top:3px}
+.contact-row b{font-weight:700;color:#1e293b}
+
+/* admin */
 .card-title{font-size:14px;font-weight:800;color:#0f172a;margin-bottom:3px}
-.card-hint{font-size:11.5px;color:#64748b;margin-bottom:11px}
+.card-hint{font-size:11.5px;color:#64748b;margin-bottom:11px;line-height:1.8}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.money-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
 .field{display:flex;flex-direction:column;gap:5px;min-width:0}
 .field-full{grid-column:1/-1}
 .field label{font-size:11.5px;font-weight:700;color:#334155}
@@ -141,11 +149,22 @@ main{padding:0 14px}
 .success-box{margin-top:13px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:12px 13px}
 .success-head{font-size:12.5px;font-weight:700;color:#166534}
 .success-code{font-size:24px;font-weight:800;color:#065f46;letter-spacing:1px;line-height:1.5}
-.success-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.success-actions .btn{padding:8px 13px;font-size:12px}
+.success-actions{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+.admin-grid{display:grid;gap:14px;align-items:start}
+.admin-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.admin-col .card{margin-bottom:0}
+.list-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.list-head .card-title{margin-bottom:0}
+.list-count{font-size:11px;color:#64748b}
+.search-input{width:100%;height:42px;border:1.5px solid #d6deeb;border-radius:12px;padding:0 12px;background:#f8fafc;outline:none;font-size:13px;transition:.15s}
+.search-input:focus{border-color:#2563eb;background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.1)}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 11px}
+.filter-chip{border:1px solid #d6deeb;background:#f8fafc;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:700;color:#475569;white-space:nowrap}
+.filter-chip.active{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
 .order-list{display:flex;flex-direction:column;gap:8px}
-.order-row{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:10px 12px;transition:.15s}
+.order-row{display:flex;align-items:center;gap:6px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:6px 8px;transition:.15s}
 .order-row.selected{border-color:#2563eb;background:#eef4ff}
+.order-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:4px 2px;text-align:right;border-radius:10px}
 .order-code{font-weight:800;font-size:11.5px;color:#1d4ed8;background:#e2ecff;border-radius:8px;padding:2px 8px;flex:none}
 .order-info{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.55;overflow:hidden}
 .order-name{display:block;font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -155,62 +174,157 @@ main{padding:0 14px}
 .order-status.progress{background:#dbeafe;color:#1e40af}
 .order-status.new{background:#fef3c7;color:#92400e}
 .order-status.done{background:#e2e8f0;color:#475569}
+.order-act{border:0;background:#eef3fd;color:#1d4ed8;font-size:10.5px;font-weight:700;border-radius:9px;padding:6px 8px;flex:none}
 .update-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .update-head strong{font-size:13px}
 .update-head span{font-size:11.5px;color:#64748b}
-.sms-box{width:100%;min-height:104px;border-radius:12px;border:1.5px dashed #c7d2fe;background:#f5f8ff;padding:10px 12px;font-size:12px;line-height:1.9;resize:none;white-space:pre-wrap}
-.sms-actions{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
-.sms-actions .btn{padding:8px 13px;font-size:12px}
-.sub-label{font-size:11.5px;font-weight:700;color:#334155;margin:13px 0 6px;display:block}
-.reset-row{text-align:center;padding:2px 0 8px}
+.sub-label{font-size:11.5px;font-weight:700;color:#334155;margin:14px 0 6px;display:block}
+.sub-block{border-top:1px dashed #e2e8f0;margin-top:14px;padding-top:12px}
+.cost-row{display:grid;grid-template-columns:1fr 104px 34px;gap:6px;margin-bottom:6px;align-items:center}
+.cost-row input{height:38px;border:1.5px solid #d6deeb;border-radius:10px;padding:0 9px;background:#f8fafc;outline:none;font-size:12px;width:100%;min-width:0}
+.cost-row input:focus{border-color:#2563eb;background:#fff}
+.cost-del{width:34px;height:34px;border:0;border-radius:10px;background:#fee2e2;color:#b91c1c;display:grid;place-items:center}
+.cost-del svg{width:15px;height:15px}
+.add-row-btn{border:1px dashed #93b4f5;background:#f5f8ff;color:#1d4ed8;border-radius:10px;padding:7px 11px;font-size:11.5px;font-weight:700;width:100%}
+.cost-summary{display:flex;flex-direction:column;gap:4px;margin-top:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:9px 11px;font-size:12px}
+.cost-summary div{display:flex;justify-content:space-between;gap:10px}
+.cost-summary b{font-weight:800;color:#0f172a}
+.cost-summary .rest{color:#1d4ed8}
+.check-row{display:flex;align-items:center;gap:8px;font-size:12px;color:#334155;margin-top:9px}
+.check-row input{width:17px;height:17px;accent-color:#1d4ed8;flex:none}
+.sms-box{width:100%;min-height:122px;border-radius:12px;border:1.5px dashed #c7d2fe;background:#f5f8ff;padding:10px 12px;font-size:11.5px;line-height:1.9;resize:none;white-space:pre-wrap;color:#1e293b}
+.sms-actions{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.note-card p{font-size:11.5px;color:#475569;line-height:1.95;margin-bottom:7px}
+.price-line{display:flex;flex-direction:column;gap:5px;margin:8px 0 10px}
+.price-line div{display:flex;justify-content:space-between;gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:7px 10px;font-size:11.5px}
+.price-line b{font-weight:800;color:#1e293b;white-space:nowrap}
+.note-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.reset-row{text-align:center;padding:2px 0 4px}
 .link-btn{border:0;background:transparent;color:#64748b;font-size:11.5px;text-decoration:underline;text-underline-offset:3px;padding:6px 8px}
+
+/* PIN gate */
+.pin-card{max-width:380px;margin:4px auto}
+.pin-lock{width:52px;height:52px;border-radius:16px;background:#eef3fd;color:#1d4ed8;display:grid;place-items:center;margin:0 auto 10px}
+.pin-lock svg{width:26px;height:26px}
+.pin-card h2{font-size:15px;font-weight:800;text-align:center;margin-bottom:4px}
+.pin-card .card-hint{text-align:center}
+.pin-row{display:flex;gap:8px}
+.pin-input{flex:1;min-width:0;height:48px;border:1.5px solid #d6deeb;border-radius:13px;padding:0 14px;font-size:21px;font-weight:800;letter-spacing:6px;text-align:center;background:#f8fafc;outline:none;transition:.15s}
+.pin-input:focus{border-color:#2563eb;background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+.pin-note{font-size:11px;color:#64748b;text-align:center;margin-top:10px;line-height:1.9}
+
+/* receipt modal */
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.58);z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow:auto}
+.modal-sheet{background:#fff;border-radius:20px;width:100%;max-width:540px;box-shadow:0 20px 60px rgba(15,23,42,.35);overflow:hidden;margin:auto}
+.modal-bar{display:flex;align-items:center;gap:7px;padding:11px 13px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap;background:#f8fafc}
+.modal-bar strong{font-size:13px;flex:1;min-width:110px}
+.mode-btn{border:1px solid #d6deeb;background:#fff;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:700;color:#475569}
+.mode-btn.active{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.icon-close{border:0;background:#eef3fd;color:#334155;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}
+.icon-close svg{width:16px;height:16px}
+.modal-body{padding:14px;background:#eef2f9}
+.modal-actions{display:flex;gap:7px;flex-wrap:wrap;padding:11px 13px;border-top:1px solid #e2e8f0;background:#f8fafc}
+.receipt{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:15px;margin:0 auto;max-width:420px;font-size:12px;line-height:1.9;color:#111}
+.modal.mode-80 .receipt{max-width:300px;font-size:10.8px;padding:12px}
+.rc-head{text-align:center;border-bottom:1px dashed #94a3b8;padding-bottom:8px;margin-bottom:9px}
+.rc-shop{display:block;font-size:15px;font-weight:800;line-height:1.6}
+.rc-type{display:block;font-size:11.5px;font-weight:700;color:#1d4ed8}
+.rc-sub{display:block;font-size:10.5px;color:#475569;line-height:1.8}
+.rc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.rc-code-label{font-size:10.5px;color:#475569}
+.rc-code{font-size:23px;font-weight:800;letter-spacing:1.5px;line-height:1.4;color:#0f172a}
+.rc-date{font-size:10.5px;color:#475569}
+.rc-qr{width:88px;height:88px;flex:none;border:1px solid #cbd5e1;border-radius:8px;padding:4px;background:#fff}
+.rc-qr svg{width:100%;height:100%;display:block}
+.modal.mode-80 .rc-qr{width:74px;height:74px}
+.rc-sec{border-top:1px dashed #cbd5e1;padding-top:7px;margin-top:7px}
+.rc-sec-title{font-size:10.5px;font-weight:800;color:#334155;margin-bottom:3px}
+.rc-row{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;line-height:1.9}
+.rc-row span:first-child{color:#475569;flex:none}
+.rc-row span:last-child{font-weight:600;text-align:left;word-break:break-word}
+.rc-total{border-top:1px solid #94a3b8;margin-top:4px;padding-top:4px;font-weight:800}
+.rc-rest{color:#1d4ed8;font-weight:800}
+.rc-terms{font-size:10px;color:#475569;line-height:1.85;margin-top:8px;border-top:1px dashed #cbd5e1;padding-top:7px}
+.rc-url{font-size:9.5px;color:#334155;word-break:break-all;direction:ltr;text-align:left;margin-top:4px;line-height:1.6}
+
 .page-foot{padding:6px 18px 0;font-size:10.5px;color:#94a3b8;text-align:center;line-height:1.9}
 .page-foot a{color:#64748b;text-decoration:none}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#0f172a;color:#fff;padding:9px 18px;border-radius:999px;font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 8px 24px rgba(15,23,42,.3);white-space:nowrap;max-width:90vw}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#0f172a;color:#fff;padding:9px 18px;border-radius:999px;font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:130;box-shadow:0 8px 24px rgba(15,23,42,.3);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media (min-width:520px){.phone{margin:22px auto;min-height:calc(100vh - 44px);border-radius:30px}}
 .print-only{display:none}
+
+@media (min-width:720px){
+  .form-grid{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1024px){
+  body{padding:22px 18px 34px}
+  .app{max-width:1180px;min-height:calc(100vh - 56px);border-radius:30px;padding-bottom:22px}
+  .hero{padding:20px 26px 34px}
+  .brand-row{gap:14px}
+  .logo{width:48px;height:48px}
+  .brand-text h1{font-size:19px}
+  .brand-text p{font-size:12.5px}
+  .type-chips{margin-top:16px}
+  main{padding:0 22px}
+  .tabs-wrap{max-width:420px;margin:-20px auto 16px}
+  .lookup-card{display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:center;padding:16px 20px}
+  .lookup-card .lookup-label{grid-column:1/-1}
+  .lookup-card .lookup-row{max-width:430px}
+  .lookup-card .quick-row{margin-top:0;justify-content:flex-start}
+  .lookup-card .field-error{grid-column:1/-1}
+  .result-grid{grid-template-columns:1.3fr .85fr}
+  .side-card{position:sticky;top:16px}
+  .empty-card{max-width:560px;margin:0 auto 14px}
+  .admin-grid{grid-template-columns:1.15fr .85fr}
+  .cost-row{grid-template-columns:1fr 124px 36px}
+  .modal-sheet{max-width:620px}
+  .modal-body{padding:18px}
+  .receipt{max-width:480px;padding:20px;font-size:12.5px}
+  .modal.mode-80 .receipt{max-width:320px}
+}
+
 @media print{
-  @page{size:A5;margin:14mm}
   body{background:#fff !important}
   body > *{display:none !important}
-  body > #printArea{display:block !important;padding:0;font-size:15px;line-height:2.2;color:#111;background:#fff}
-  body > #printArea .pa-title{font-size:13px;font-weight:800;color:#1d4ed8;border-bottom:1.5px solid #1d4ed8;padding-bottom:8px;margin-bottom:12px}
-  body > #printArea .pa-body{white-space:pre-wrap}
-  body > #printArea .pa-foot{margin-top:18px;font-size:11px;color:#555;border-top:1px dashed #999;padding-top:8px}
+  body > #printArea{display:block !important;padding:0;background:#fff;color:#000}
+  #printArea .receipt{border:0;border-radius:0;box-shadow:none;padding:0;max-width:none;margin:0}
+  #printArea.mode-80{width:73mm;margin:0 auto}
+  #printArea.mode-80 .receipt{font-size:10.3px;line-height:1.8}
+  #printArea.mode-80 .rc-qr{width:70px;height:70px}
+  #printArea.mode-80 .rc-code{font-size:20px}
+  #printArea.mode-a5 .receipt{font-size:12.5px;line-height:2}
+  #printArea.mode-a5 .rc-qr{width:105px;height:105px}
 }
 </style>
+<style id="pageStyle"></style>
 </head>
 <body>
-<div class="phone">
+<div class="app">
   <header class="hero">
     <div class="brand-row">
       <div class="logo" id="logoBox" aria-hidden="true"></div>
       <div class="brand-text">
-        <h1 id="shopName">موبایل‌سنتر آریا</h1>
-        <p id="shopSub">پنل پیگیری سفارش و تعمیرگاه</p>
+        <h1 id="shopName">موبایل حیدری</h1>
+        <p id="shopSub">پنل پیگیری سفارش — تعمیرگاه موبایل</p>
       </div>
-      <a class="mail-btn" id="mailBtn" href="mailto:ehsaneramaroon@gmail.com" aria-label="ارتباط ایمیلی با فروشگاه">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
-      </a>
     </div>
     <div class="type-chips" id="typeChips" role="group" aria-label="انتخاب صنف نمونه"></div>
   </header>
   <main>
     <div class="tabs-wrap" role="tablist" aria-label="بخش‌های پنل">
       <button type="button" class="tab-btn active" id="tabCustomer" role="tab" aria-selected="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-3.6-3.6"/></svg>
         پیگیری سفارش
       </button>
       <button type="button" class="tab-btn" id="tabAdmin" role="tab" aria-selected="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2.5"/></svg>
-        پنل مدیریت
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        پنل پذیرش
       </button>
     </div>
 
     <section id="customerView" class="view" aria-label="پیگیری سفارش مشتری">
       <div class="card lookup-card">
-        <label class="field-label" for="codeInput">کد پیگیری سفارش</label>
+        <label class="field-label lookup-label" for="codeInput">کد پیگیری سفارش</label>
         <div class="lookup-row">
           <input id="codeInput" class="code-input" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="مثلاً ۱۰۴۲" aria-describedby="lookupError">
           <button type="button" id="trackBtn" class="btn btn-primary">پیگیری</button>
@@ -224,48 +338,59 @@ main{padding:0 14px}
       <div id="resultArea"></div>
       <div id="emptyArea" class="card empty-card" hidden>
         <div class="empty-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-3.6-3.6"/></svg>
         </div>
         <strong>کد پیگیری را وارد کنید</strong>
-        <p>کد پیگیری روی رسید یا پیامک شما درج شده است. برای امتحان، یکی از کدهای نمونه (۱۰۴۲، ۱۰۴۳ یا ۱۰۴۴) را بزنید.</p>
+        <p>کد پیگیری روی قبض پذیرش یا پیامک مغازه درج شده است. برای امتحان، یکی از کدهای نمونه را بزنید.</p>
       </div>
     </section>
 
-    <section id="adminView" class="view" aria-label="پنل مدیریت سفارش‌ها" hidden>
-      <div class="card">
-        <h2 class="card-title">افزودن سفارش جدید</h2>
-        <p class="card-hint">پس از ثبت، کد پیگیری به‌صورت خودکار ساخته می‌شود.</p>
-        <form id="newOrderForm" novalidate>
-          <div class="form-grid">
-            <div class="field"><label for="newCustomer">نام مشتری</label><input id="newCustomer" type="text" maxlength="60" autocomplete="off" placeholder="مثلاً علی رضایی"></div>
-            <div class="field"><label for="newItem">کالا / دستگاه</label><input id="newItem" type="text" maxlength="80" autocomplete="off" placeholder="مثلاً آیفون ۱۴"></div>
-            <div class="field field-full"><label for="newTitle">شرح سفارش / مشکل</label><input id="newTitle" type="text" maxlength="90" autocomplete="off" placeholder="مثلاً تعویض باتری"></div>
-            <div class="field"><label for="newParts">قطعات / اقلام (تومان)</label><input id="newParts" type="text" inputmode="numeric" autocomplete="off" placeholder="۰"></div>
-            <div class="field"><label for="newFee">اجرت (تومان)</label><input id="newFee" type="text" inputmode="numeric" autocomplete="off" placeholder="۰"></div>
-            <div class="field"><label for="newDeposit">بیعانه پرداختی (تومان)</label><input id="newDeposit" type="text" inputmode="numeric" autocomplete="off" placeholder="۰"></div>
+    <section id="pinView" class="view" aria-label="ورود پنل پذیرش" hidden>
+      <div class="card pin-card">
+        <div class="pin-lock" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </div>
+        <h2>ورود پنل پذیرش (رمز نمونه: ۱۲۳۴)</h2>
+        <p class="card-hint">این بخش برای ثبت سفارش و به‌روزرسانی وضعیت مشتری‌هاست و رمز دارد.</p>
+        <form id="pinForm" novalidate>
+          <div class="pin-row">
+            <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="رمز پنل پذیرش" aria-describedby="pinError">
+            <button type="submit" class="btn btn-primary">ورود</button>
           </div>
-          <p id="newOrderError" class="field-error" role="alert" hidden></p>
-          <button type="submit" class="btn btn-primary btn-block">ثبت سفارش و ساخت کد پیگیری</button>
+          <p id="pinError" class="field-error" role="alert" hidden></p>
         </form>
-        <div id="newOrderResult" class="success-box" hidden></div>
+        <p class="pin-note">رمز این نسخهٔ نمایشی ۱۲۳۴ است. در نسخهٔ نهایی، ورود پنل با رمز اختصاصی مغازه و روی سرور بررسی می‌شود.</p>
       </div>
-
-      <div class="card">
-        <h2 class="card-title">سفارش‌های <span id="adminListTitle"></span></h2>
-        <p class="card-hint">روی هر سفارش بزنید تا وضعیت آن را به‌روزرسانی کنید.</p>
-        <div id="adminOrderList" class="order-list"></div>
-      </div>
-
-      <div class="card" id="updateCard">
-        <h2 class="card-title">به‌روزرسانی وضعیت</h2>
-        <div id="updateBody"></div>
-      </div>
-
-      <div class="reset-row"><button type="button" id="resetBtn" class="link-btn">بازگردانی سفارش‌های نمونهٔ این صنف</button></div>
     </section>
+
+    <section id="adminView" class="view" aria-label="پنل پذیرش سفارش‌ها" hidden></section>
   </main>
-  <footer class="page-foot">نسخهٔ نمایشی پنل پیگیری سفارش · ارتباط: <a href="mailto:ehsaneramaroon@gmail.com">ehsaneramaroon@gmail.com</a></footer>
+  <footer class="page-foot">
+    نسخهٔ نمایشی؛ داده‌ها فقط در همین مرورگر ذخیره می‌شود.<br>
+    سفارش نسخهٔ اصلی (آنلاین با دیتابیس و پنل رمزدار): <a href="mailto:ehsaneramaroon@gmail.com">ehsaneramaroon@gmail.com</a>
+  </footer>
 </div>
+
+<div id="receiptModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle" hidden>
+  <div class="modal-sheet">
+    <div class="modal-bar">
+      <strong id="receiptModalTitle">پیش‌نمایش قبض پذیرش</strong>
+      <button type="button" class="mode-btn active" id="mode80">فیش ۸۰ میلی‌متری</button>
+      <button type="button" class="mode-btn" id="modeA5">کاغذ A5</button>
+      <button type="button" class="icon-close" id="receiptClose" aria-label="بستن">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body"><div id="receiptSheet" class="receipt"></div></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary btn-sm" id="receiptPrint">چاپ قبض</button>
+      <a class="btn btn-ghost btn-sm" id="receiptSms" href="sms:">پیامک به مشتری</a>
+      <a class="btn btn-ghost btn-sm" id="receiptWa" href="#" target="_blank" rel="noopener">واتساپ</a>
+      <button type="button" class="btn btn-soft btn-sm" id="receiptClose2">بستن</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="printArea" class="print-only" aria-hidden="true"></div>
 
@@ -280,6 +405,8 @@ function normDigits(s){return String(s).replace(/[۰-۹]/g,c=>String('۰۱۲۳۴
 function fmtNum(n){const v=Math.round(Number(n)||0);return faDigits(v.toLocaleString('en-US').replace(/,/g,'٬'));}
 function fmtToman(n){return fmtNum(n)+' تومان';}
 function pad2(n){return String(n).padStart(2,'0');}
+function fmtMobile(m){const s=normDigits(m||'');if(!/^09\d{9}$/.test(s))return faDigits(s);return faDigits(s.slice(0,4)+'-'+s.slice(4,7)+'-'+s.slice(7));}
+function waNumber(m){const s=normDigits(m||'').replace(/\D/g,'');return s.startsWith('09')?'98'+s.slice(1):s;}
 const $=(sel,root=document)=>root.querySelector(sel);
 
 function el(tag,props,...children){
@@ -291,6 +418,8 @@ function el(tag,props,...children){
       if(k==='class')n.className=v;
       else if(k==='text')n.textContent=v;
       else if(k==='style')n.style.cssText=v;
+      else if(k==='value')n.value=v;
+      else if(k==='checked')n.checked=!!v;
       else if(k.startsWith('on')&&typeof v==='function')n.addEventListener(k.slice(2),v);
       else n.setAttribute(k,v===true?'':String(v));
     }
@@ -301,20 +430,30 @@ function el(tag,props,...children){
   }
   return n;
 }
+function svgEl(tag,attrs){const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)n.setAttribute(k,String(attrs[k]));return n;}
+
+/* ---------- icons (built safely with createElementNS) ---------- */
 const ICONS={
-  check:'<path d="m5 12 4.5 4.5L19 7"/>',
-  mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
-  device:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
-  printer:'<path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="9" rx="2"/><path d="M7 14h10v7H7z"/>',
-  scissors:'<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 8l12 10M8 16 20 6"/>',
-  droplet:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/>'
+  check:[['path',{d:'M5 12.5l4.3 4.3L19 7'}]],
+  search:[['circle',{cx:11,cy:11,r:7}],['path',{d:'m20.5 20.5-3.6-3.6'}]],
+  lock:[['rect',{x:5,y:11,width:14,height:9,rx:2.5}],['path',{d:'M8 11V8a4 4 0 0 1 8 0v3'}]],
+  copy:[['rect',{x:9,y:9,width:11,height:11,rx:2.5}],['path',{d:'M5 15V6a2 2 0 0 1 2-2h9'}]],
+  printer:[['path',{d:'M7 8V3h10v5'}],['rect',{x:4,y:8,width:16,height:9,rx:2}],['path',{d:'M7 14h10v7H7z'}]],
+  message:[['path',{d:'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-5 4V6z'}]],
+  chat:[['path',{d:'M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z'}],['path',{d:'M8.5 10.5c.6 2.3 2.2 3.9 4.5 4.5l1-1.4'} ]],
+  mapPin:[['path',{d:'M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z'}],['circle',{cx:12,cy:10,r:2.5}]],
+  clock:[['circle',{cx:12,cy:12,r:9}],['path',{d:'M12 7v5l3.5 2'}]],
+  phone:[['path',{d:'M5 4h4l1.5 4-2 1.5a12 12 0 0 0 6 6L16 13.5 20 15v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z'}]],
+  plus:[['path',{d:'M12 5v14M5 12h14'}]],
+  trash:[['path',{d:'M4 7h16'}],['path',{d:'M9 7V4h6v3'}],['path',{d:'M6.5 7l1 13h9l1-13'}],['path',{d:'M10 11v6M14 11v6'}]],
+  x:[['path',{d:'M6 6l12 12M18 6 6 18'}]],
+  device:[['rect',{x:7,y:2.5,width:10,height:19,rx:2.5}],['path',{d:'M11 18.5h2'}]],
+  scissors:[['circle',{cx:6,cy:6,r:2.5}],['circle',{cx:6,cy:18,r:2.5}],['path',{d:'M8 8l12 10M8 16 20 6'}]],
+  droplet:[['path',{d:'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z'}]]
 };
 function icon(name){
-  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');
-  s.setAttribute('stroke-width','2.2');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');
-  s.setAttribute('aria-hidden','true');
-  s.innerHTML=ICONS[name]||'';
+  const s=svgEl('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});
+  (ICONS[name]||[]).forEach(pair=>s.append(svgEl(pair[0],pair[1])));
   return s;
 }
 
@@ -362,161 +501,385 @@ function jDateStr(date,withWd){
   return withWd===false?s:WD[date.getDay()]+' '+s;
 }
 function jDateTimeStr(date){return jDateStr(date)+' — ساعت '+faDigits(pad2(date.getHours())+':'+pad2(date.getMinutes()));}
+function jShortTime(date){return faDigits(pad2(date.getHours())+':'+pad2(date.getMinutes()));}
 function dayStart(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();}
 function dueText(d){
   const diff=Math.round((dayStart(d)-dayStart(new Date()))/864e5);
-  const w=diff===0?'امروز':diff===1?'فردا':diff>1?faDigits(diff)+' روز دیگر':faDigits(-diff)+' روز پیش';
+  const w=diff===0?'امروز':diff===1?'فردا':diff>1?faDigits(diff)+' روز دیگر':diff===-1?'دیروز':faDigits(-diff)+' روز پیش';
   return w+' — '+jDateStr(d,false);
 }
+function isoLocal(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes())+':'+pad2(d.getSeconds());}
+function nowIsoLocal(){return isoLocal(new Date());}
+function dt(v){const d=new Date(v);return isNaN(d.getTime())?new Date():d;}
+function D(y,m,d,hh,mm){return y+'-'+pad2(m)+'-'+pad2(d)+'T'+pad2(hh)+':'+pad2(mm)+':00';}
 
-/* ---------- presets ---------- */
+/* ---------- QR code generator (byte mode, ECC M, versions 1-10) ---------- */
+const QR={
+  EC:{1:[16,10,[[1,16]]],2:[28,16,[[1,28]]],3:[44,26,[[1,44]]],4:[64,18,[[2,32]]],5:[86,24,[[2,43]]],6:[108,16,[[4,27]]],7:[124,18,[[4,31]]],8:[154,22,[[2,38],[2,39]]],9:[182,22,[[3,36],[2,37]]],10:[216,26,[[4,43],[1,44]]]},
+  ALIGN:{1:[],2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50]},
+  mul:function(x,y){let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);if((y>>>i)&1)z^=x;}return z;},
+  divisor:function(degree){
+    const res=new Array(degree).fill(0);res[degree-1]=1;let root=1;
+    for(let i=0;i<degree;i++){
+      for(let j=0;j<degree;j++){res[j]=QR.mul(res[j],root);if(j+1<degree)res[j]^=res[j+1];}
+      root=QR.mul(root,0x02);
+    }
+    return res;
+  },
+  remainder:function(data,div){
+    const res=new Array(div.length).fill(0);
+    for(const b of data){
+      const factor=b^res[0];
+      for(let i=0;i<div.length-1;i++)res[i]=res[i+1];
+      res[div.length-1]=0;
+      for(let i=0;i<div.length;i++)res[i]^=QR.mul(div[i],factor);
+    }
+    return res;
+  },
+  encode:function(bytes,version){
+    const cap=QR.EC[version][0];
+    const bits=[];
+    function push(v,len){for(let i=len-1;i>=0;i--)bits.push((v>>>i)&1);}
+    push(4,4);
+    push(bytes.length,version<=9?8:16);
+    for(const b of bytes)push(b,8);
+    for(let i=0;i<4&&bits.length<cap*8;i++)bits.push(0);
+    while(bits.length%8)bits.push(0);
+    const data=[];
+    for(let i=0;i<bits.length;i+=8){let v=0;for(let j=0;j<8;j++)v=(v<<1)|bits[i+j];data.push(v);}
+    let pi=0;const pad=[0xEC,0x11];
+    while(data.length<cap)data.push(pad[pi++%2]);
+    const lens=[];
+    QR.EC[version][2].forEach(g=>{for(let i=0;i<g[0];i++)lens.push(g[1]);});
+    const blocks=[];let idx=0;
+    lens.forEach(len=>{blocks.push(data.slice(idx,idx+len));idx+=len;});
+    const div=QR.divisor(QR.EC[version][1]);
+    const eccs=blocks.map(b=>QR.remainder(b,div));
+    const out=[];
+    const maxLen=Math.max(...lens);
+    for(let i=0;i<maxLen;i++)blocks.forEach(b=>{if(i<b.length)out.push(b[i]);});
+    for(let i=0;i<QR.EC[version][1];i++)eccs.forEach(e=>out.push(e[i]));
+    return out;
+  },
+  writeFormat:function(g,size,mask){
+    const data=mask;let rem=data;
+    for(let i=0;i<10;i++)rem=(rem<<1)^((rem>>>9)*0x537);
+    const bits=((data<<10)|rem)^0x5412;
+    const bit=i=>(bits>>>i)&1;
+    const set=(x,y,v)=>{g[y][x]=!!v;};
+    for(let i=0;i<=5;i++)set(8,i,bit(i));
+    set(8,7,bit(6));set(8,8,bit(7));set(7,8,bit(8));
+    for(let i=9;i<15;i++)set(14-i,8,bit(i));
+    for(let i=0;i<8;i++)set(size-1-i,8,bit(i));
+    for(let i=8;i<15;i++)set(8,size-15+i,bit(i));
+    set(8,size-8,true);
+  },
+  penalty:function(g,size){
+    let score=0;
+    for(let y=0;y<size;y++){
+      let c=g[y][0],len=1;
+      for(let x=1;x<size;x++){
+        if(g[y][x]===c)len++;else{if(len>=5)score+=3+(len-5);c=g[y][x];len=1;}
+      }
+      if(len>=5)score+=3+(len-5);
+    }
+    for(let x=0;x<size;x++){
+      let c=g[0][x],len=1;
+      for(let y=1;y<size;y++){
+        if(g[y][x]===c)len++;else{if(len>=5)score+=3+(len-5);c=g[y][x];len=1;}
+      }
+      if(len>=5)score+=3+(len-5);
+    }
+    for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++){
+      const c=g[y][x];
+      if(c===g[y][x+1]&&c===g[y+1][x]&&c===g[y+1][x+1])score+=3;
+    }
+    const P=[true,false,true,true,true,false,true,false,false,false,false];
+    for(let y=0;y<size;y++)for(let x=0;x<=size-11;x++){
+      let m1=true,m2=true;
+      for(let k=0;k<11;k++){if(g[y][x+k]!==P[k])m1=false;if(g[y][x+k]!==P[10-k])m2=false;}
+      if(m1)score+=40;if(m2)score+=40;
+    }
+    for(let x=0;x<size;x++)for(let y=0;y<=size-11;y++){
+      let m1=true,m2=true;
+      for(let k=0;k<11;k++){if(g[y+k][x]!==P[k])m1=false;if(g[y+k][x]!==P[10-k])m2=false;}
+      if(m1)score+=40;if(m2)score+=40;
+    }
+    let dark=0;
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(g[y][x])dark++;
+    score+=Math.floor(Math.abs(dark*100/(size*size)-50)/5)*10;
+    return score;
+  },
+  make:function(text){
+    const bytes=new TextEncoder().encode(text);
+    let version=0;
+    for(let v=1;v<=10;v++){
+      const need=4+(v<=9?8:16)+bytes.length*8;
+      if(need<=QR.EC[v][0]*8){version=v;break;}
+    }
+    if(!version)throw new Error('QR payload too long');
+    const cw=QR.encode(bytes,version);
+    const size=17+4*version;
+    const base=Array.from({length:size},()=>new Array(size).fill(false));
+    const fn=Array.from({length:size},()=>new Array(size).fill(false));
+    const setFn=(x,y,v)=>{base[y][x]=!!v;fn[y][x]=true;};
+    for(let i=0;i<size;i++){
+      if(!fn[6][i])setFn(i,6,i%2===0);
+      if(!fn[i][6])setFn(6,i,i%2===0);
+    }
+    const apos=QR.ALIGN[version];
+    for(let i=0;i<apos.length;i++)for(let j=0;j<apos.length;j++){
+      if((i===0&&j===0)||(i===0&&j===apos.length-1)||(i===apos.length-1&&j===0))continue;
+      const cx=apos[j],cy=apos[i];
+      for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+        const d=Math.max(Math.abs(dx),Math.abs(dy));
+        setFn(cx+dx,cy+dy,d!==1);
+      }
+    }
+    function finder(cx,cy){
+      for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){
+        const x=cx+dx,y=cy+dy;if(x<0||x>=size||y<0||y>=size)continue;
+        const d=Math.max(Math.abs(dx),Math.abs(dy));
+        setFn(x,y,d!==2&&d!==4);
+      }
+    }
+    finder(3,3);finder(size-4,3);finder(3,size-4);
+    if(version>=7){
+      let rem=version;
+      for(let i=0;i<12;i++)rem=(rem<<1)^((rem>>>11)*0x1F25);
+      const bits=(version<<12)|rem;
+      for(let i=0;i<18;i++){
+        const bit=((bits>>>i)&1)===1;
+        const a=size-11+(i%3),b=Math.floor(i/3);
+        setFn(a,b,bit);setFn(b,a,bit);
+      }
+    }
+    const fmtCells=[];
+    for(let i=0;i<=5;i++)fmtCells.push([8,i]);
+    fmtCells.push([8,7],[8,8],[7,8]);
+    for(let i=9;i<15;i++)fmtCells.push([14-i,8]);
+    for(let i=0;i<8;i++)fmtCells.push([size-1-i,8]);
+    for(let i=8;i<15;i++)fmtCells.push([8,size-15+i]);
+    fmtCells.push([8,size-8]);
+    fmtCells.forEach(p=>setFn(p[0],p[1],false));
+    let bi=0;
+    const totalBits=cw.length*8;
+    for(let right=size-1;right>=1;right-=2){
+      if(right===6)right=5;
+      for(let vert=0;vert<size;vert++){
+        for(let j=0;j<2;j++){
+          const x=right-j;
+          const upward=((right+1)&2)===0;
+          const y=upward?size-1-vert:vert;
+          if(!fn[y][x]&&bi<totalBits){
+            base[y][x]=((cw[bi>>>3]>>>(7-(bi&7)))&1)===1;
+            bi++;
+          }
+        }
+      }
+    }
+    const maskFns=[
+      (x,y)=>(x+y)%2===0,
+      (x,y)=>y%2===0,
+      (x,y)=>x%3===0,
+      (x,y)=>(x+y)%3===0,
+      (x,y)=>(Math.floor(y/2)+Math.floor(x/3))%2===0,
+      (x,y)=>((x*y)%2)+((x*y)%3)===0,
+      (x,y)=>(((x*y)%2)+((x*y)%3))%2===0,
+      (x,y)=>(((x+y)%2)+((x*y)%3))%2===0
+    ];
+    let best=null,bestScore=Infinity;
+    for(let m=0;m<8;m++){
+      const g=base.map(row=>row.slice());
+      const mf=maskFns[m];
+      for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+        if(!fn[y][x]&&mf(x,y))g[y][x]=!g[y][x];
+      }
+      QR.writeFormat(g,size,m);
+      const sc=QR.penalty(g,size);
+      if(sc<bestScore){bestScore=sc;best=g;}
+    }
+    return {grid:best,size:size};
+  }
+};
+function renderQRSVG(text,label){
+  const qr=QR.make(text);
+  const size=qr.size,quiet=4;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 '+(size+quiet*2)+' '+(size+quiet*2));
+  svg.setAttribute('role','img');
+  svg.setAttribute('aria-label',label||'کد QR');
+  svg.setAttribute('shape-rendering','crispEdges');
+  const bg=document.createElementNS('http://www.w3.org/2000/svg','rect');
+  bg.setAttribute('width',String(size+quiet*2));bg.setAttribute('height',String(size+quiet*2));bg.setAttribute('fill','#ffffff');
+  let d='';
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    if(qr.grid[y][x])d+='M'+(x+quiet)+' '+(y+quiet)+'h1v1h-1z';
+  }
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d',d);path.setAttribute('fill','#0f172a');
+  svg.append(bg,path);
+  return svg;
+}
+
+/* ---------- presets (sample data: fixed business-hour timestamps, demo placeholder mobile) ---------- */
+const DEMO_MOBILE='09000000000';
+const SHOP_PHONE='0900-000-0000';
 const PRESETS={
   mobile:{
-    label:'تعمیرگاه موبایل', chip:'موبایل', shop:'موبایل‌سنتر آریا', icon:'device',
-    hours:'شنبه تا پنجشنبه ۱۰ تا ۲۱', readyIndex:3,
+    label:'تعمیرگاه موبایل', chip:'موبایل', shop:'موبایل حیدری', icon:'device',
+    hours:'شنبه تا پنجشنبه، ۱۰ صبح تا ۹ شب',
+    address:'مشهد، خیابان دانشگاه، پلاک ۱۲ (نشانی نمونه)',
+    readyIndex:3,
     steps:[
-      {label:'پذیرش و ثبت سفارش',short:'پذیرش',sms:'سفارش شما ثبت شد و در صف بررسی قرار گرفت.'},
-      {label:'عیب‌یابی و تأیید هزینه',short:'عیب‌یابی',sms:'عیب‌یابی انجام شد؛ لطفاً هزینهٔ پیشنهادی را تأیید کنید.'},
-      {label:'در حال تعمیر',short:'تعمیر',sms:'دستگاه شما در حال تعمیر است. پس از آماده شدن اطلاع می‌دهیم.'},
-      {label:'آماده تحویل',short:'آماده تحویل',sms:'دستگاه شما آماده تحویل است. لطفاً با همراه داشتن کد پیگیری مراجعه کنید.'},
-      {label:'تحویل شد',short:'تحویل',sms:'دستگاه شما تحویل داده شد. از اعتماد شما سپاسگزاریم.'}
+      {label:'پذیرش و ثبت سفارش',short:'پذیرش'},
+      {label:'عیب‌یابی و تأیید هزینه',short:'عیب‌یابی'},
+      {label:'در حال تعمیر',short:'تعمیر'},
+      {label:'آماده تحویل',short:'آماده تحویل'},
+      {label:'تحویل شد',short:'تحویل'}
     ],
-    seeds:function(H){
+    seeds:function(){
       return [
-        {code:'1042',customer:'رضا محمدی',item:'آیفون ۱۳ — ۱۲۸ گیگابایت',title:'تعویض گلس و باتری',step:3,deposit:500000,due:null,estimate:false,
-          costs:[{label:'گلس اورجینال',amount:850000},{label:'باتری',amount:1200000},{label:'اجرت تعمیر',amount:400000}],
+        {code:'1042',customer:'کامران دهقان',item:'آیفون ۱۳ — ۱۲۸ گیگابایت',title:'تعویض باتری و گلس محافظ',note:'بدون سیم‌کارت و قاب تحویل گرفته شد.',step:3,deposit:1000000,due:null,estimate:false,
+          costs:[{label:'باتری آیفون ۱۳',amount:2850000},{label:'گلس محافظ شیشه‌ای',amount:280000},{label:'اجرت تعویض باتری',amount:350000}],
           timeline:[
-            {step:0,at:H(52),note:'دستگاه تحویل گرفته شد؛ تست اولیه و ثبت خرابی انجام شد.'},
-            {step:1,at:H(46),note:'عیب‌یابی: شکستگی گلس و افت سلامت باتری به ۷۹٪. هزینه تأیید شد.'},
-            {step:2,at:H(24),note:'گلس و باتری تعویض شد؛ تست شارژ، تاچ و دوربین موفق بود.'},
-            {step:3,at:H(3),note:'دستگاه تمیزکاری و جمع‌بندی شد و آماده تحویل است.'}
+            {step:0,at:D(2026,12,31,10,8),note:'گوشی تحویل گرفته شد؛ سلامت باتری ۷۸٪.'},
+            {step:1,at:D(2026,12,31,10,44),note:'تعویض باتری و نصب گلس محافظ توسط مشتری تأیید شد.'},
+            {step:2,at:D(2026,12,31,12,16),note:'باتری نو نصب شد؛ شارژ، تاچ و دوربین تست شد.'},
+            {step:3,at:D(2026,12,31,13,41),note:'گوشی پاک شد و در نایلون آمادهٔ تحویل است.'}
           ]},
-        {code:'1043',customer:'سارا کاظمی',item:'سامسونگ گلکسی A54',title:'تعمیر سوکت شارژ',step:2,deposit:200000,due:H(-26),estimate:false,
+        {code:'1043',customer:'فاطمه نجاتی',item:'سامسونگ گلکسی A54',title:'تعمیر سوکت شارژ',note:'',step:2,deposit:200000,due:D(2027,1,2,12,0),estimate:false,
           costs:[{label:'سوکت شارژ',amount:350000},{label:'اجرت تعمیر',amount:300000}],
           timeline:[
-            {step:0,at:H(30),note:'گوشی با مشکل شارژ نشدن تحویل گرفته شد.'},
-            {step:1,at:H(26),note:'عیب‌یابی: سوکت شارژ لق شده است. مبلغ ۶۵۰٬۰۰۰ تومان توسط مشتری تأیید شد.'},
-            {step:2,at:H(5),note:'در حال تعویض سوکت؛ تحویل فردا صبح.'}
+            {step:0,at:D(2026,12,30,16,20),note:'گوشی به‌خاطر شارژ نشدن تحویل داده شد.'},
+            {step:1,at:D(2026,12,30,16,54),note:'سوکت شارژ لق بود؛ تعویض آن با هزینهٔ ۶۵۰٬۰۰۰ تومان تأیید شد.'},
+            {step:2,at:D(2026,12,31,11,12),note:'سوکت نو لحیم شد؛ تست شارژ سریع انجام شد و نتیجه خوب بود.'}
           ]},
-        {code:'1044',customer:'امیر حسینی',item:'شیائومی ردمی نوت ۱۲',title:'تعویض تاچ و LCD',step:1,deposit:0,due:H(-48),estimate:true,
-          costs:[{label:'تاچ و LCD (اصلی)',amount:1850000},{label:'اجرت تعمیر',amount:500000}],
+        {code:'1044',customer:'سعید براتی',item:'شیائومی ردمی نوت ۱۲',title:'تعویض LCD',note:'قاب محافظ همراهش تحویل گرفته شد.',step:1,deposit:0,due:D(2027,1,3,11,0),estimate:true,
+          costs:[{label:'تاچ و LCD ردمی نوت ۱۲',amount:2150000},{label:'اجرت تعمیر',amount:450000}],
           timeline:[
-            {step:0,at:H(8),note:'گوشی با نمایشگر شکسته تحویل گرفته شد.'},
-            {step:1,at:H(6),note:'عیب‌یابی انجام شد؛ برآورد اولیه ۲٬۳۵۰٬۰۰۰ تومان است و منتظر تأیید مشتری هستیم.'}
+            {step:0,at:D(2026,12,31,17,35),note:'نمایشگر شکسته تحویل گرفته شد؛ فریم سالم مانده است.'},
+            {step:1,at:D(2026,12,31,18,12),note:'برآورد ۲٬۶۰۰٬۰۰۰ تومان اعلام شد و منتظر تأیید مشتری هستیم.'}
           ]}
       ];
     }
   },
   print:{
-    label:'چاپخانه', chip:'چاپخانه', shop:'چاپ و تبلیغات مهر', icon:'printer',
-    hours:'شنبه تا چهارشنبه ۹ تا ۱۸', readyIndex:4,
+    label:'چاپخانه', chip:'چاپخانه', shop:'چاپ ثامن', icon:'printer',
+    hours:'شنبه تا چهارشنبه، ۹ صبح تا ۶ عصر',
+    address:'مشهد، بلوار وکیل‌آباد، پلاک ۲۴۰ (نشانی نمونه)',
+    readyIndex:4,
     steps:[
-      {label:'ثبت سفارش',short:'ثبت',sms:'سفارش چاپ شما ثبت شد.'},
-      {label:'تأیید طرح',short:'تأیید طرح',sms:'طرح نهایی آماده است؛ لطفاً آن را تأیید کنید.'},
-      {label:'چاپ',short:'چاپ',sms:'سفارش شما در مرحلهٔ چاپ قرار گرفت.'},
-      {label:'برش و صحافی',short:'صحافی',sms:'چاپ انجام شد و سفارش در مرحلهٔ برش و صحافی است.'},
-      {label:'آماده تحویل',short:'آماده تحویل',sms:'سفارش چاپ شما آماده تحویل است. لطفاً با کد پیگیری مراجعه کنید.'},
-      {label:'تحویل شد',short:'تحویل',sms:'سفارش شما تحویل داده شد. از همکاری شما سپاسگزاریم.'}
+      {label:'ثبت سفارش',short:'ثبت'},
+      {label:'تأیید طرح',short:'تأیید طرح'},
+      {label:'چاپ',short:'چاپ'},
+      {label:'برش و صحافی',short:'صحافی'},
+      {label:'آماده تحویل',short:'آماده تحویل'},
+      {label:'تحویل شد',short:'تحویل'}
     ],
-    seeds:function(H){
+    seeds:function(){
       return [
-        {code:'1042',customer:'فروشگاه لوازم خانگی برنا',item:'کارت ویزیت لمینت مات — ۱٬۰۰۰ عدد',title:'کارت ویزیت دوررنگ با لمینت مات',step:4,deposit:1000000,due:null,estimate:false,
+        {code:'1042',customer:'فروشگاه لوازم خانگی عبدی',item:'کارت ویزیت لمینت مات — ۱٬۰۰۰ عدد',title:'کارت ویزیت دورو با لمینت مات',note:'فایل چاپی دورو تحویل گرفته شد.',step:4,deposit:1000000,due:null,estimate:false,
           costs:[{label:'چاپ کارت ویزیت ۱٬۰۰۰ عدد',amount:1450000},{label:'لمینت مات',amount:350000},{label:'طراحی و صفحه‌آرایی',amount:300000}],
           timeline:[
-            {step:0,at:H(74),note:'سفارش ثبت شد؛ فایل و توضیحات چاپ دریافت شد.'},
-            {step:1,at:H(66),note:'طرح نهایی ارسال و توسط مشتری تأیید شد.'},
-            {step:2,at:H(40),note:'چاپ افست روی گلاسهٔ ۳۰۰ گرم انجام شد.'},
-            {step:3,at:H(20),note:'برش و لمینت مات انجام شد؛ بسته‌بندی در ۱۰ بستهٔ ۱۰۰ عددی.'},
-            {step:4,at:H(4),note:'سفارش در پیشخوان آمادهٔ تحویل است.'}
+            {step:0,at:D(2026,12,29,9,40),note:'سفارش ثبت شد؛ فایل و توضیحات چاپ دریافت شد.'},
+            {step:1,at:D(2026,12,29,11,5),note:'طرح نهایی ارسال و توسط مشتری تأیید شد.'},
+            {step:2,at:D(2026,12,30,9,20),note:'چاپ افست روی گلاسهٔ ۳۰۰ گرم انجام شد.'},
+            {step:3,at:D(2026,12,30,14,10),note:'برش و لمینت مات انجام شد؛ بسته‌بندی در ۱۰ بستهٔ ۱۰۰ عددی.'},
+            {step:4,at:D(2026,12,30,16,35),note:'سفارش در پیشخوان آمادهٔ تحویل است.'}
           ]},
-        {code:'1043',customer:'کافه رز',item:'بنر شاین ۳×۲ متر',title:'بنر مناسبتی با پانچ و تقویت لبه',step:2,deposit:400000,due:H(-30),estimate:false,
+        {code:'1043',customer:'کافه‌رستوران کاج',item:'بنر شاین ۳×۲ متر',title:'بنر مناسبتی با پانچ و تقویت لبه',note:'',step:2,deposit:400000,due:D(2027,1,2,11,0),estimate:false,
           costs:[{label:'بنر شاین ۲۶۰ گرمی (۶ مترمربع)',amount:870000},{label:'پانچ و تقویت لبه',amount:80000}],
           timeline:[
-            {step:0,at:H(28),note:'فایل و اندازهٔ نهایی ثبت شد.'},
-            {step:1,at:H(22),note:'طرح تطبیق رنگ شد و تأیید مشتری گرفته شد.'},
-            {step:2,at:H(3),note:'در حال چاپ؛ امروز برش و تحویل می‌شود.'}
+            {step:0,at:D(2026,12,30,11,30),note:'فایل و اندازهٔ نهایی ثبت شد.'},
+            {step:1,at:D(2026,12,30,13,5),note:'طرح تطبیق رنگ شد و تأیید مشتری گرفته شد.'},
+            {step:2,at:D(2026,12,30,15,40),note:'در حال چاپ است؛ شنبه برش و تحویل می‌شود.'}
           ]},
-        {code:'1044',customer:'باشگاه ورزشی پویا',item:'تراکت A5 دورو — ۲٬۰۰۰ عدد',title:'تراکت معرفی باشگاه',step:1,deposit:0,due:H(-50),estimate:true,
+        {code:'1044',customer:'باشگاه بدنسازی پهلوان',item:'تراکت A5 دورو — ۲٬۰۰۰ عدد',title:'تراکت معرفی باشگاه',note:'',step:1,deposit:0,due:D(2027,1,2,15,0),estimate:true,
           costs:[{label:'چاپ تراکت ۲٬۰۰۰ عدد دورو',amount:1680000},{label:'طراحی',amount:400000}],
           timeline:[
-            {step:0,at:H(10),note:'سفارش ثبت شد؛ متن و تصاویر از باشگاه دریافت شد.'},
-            {step:1,at:H(7),note:'نمونهٔ طرح آماده و برای تأیید ارسال شده است.'}
+            {step:0,at:D(2026,12,30,16,10),note:'سفارش ثبت شد؛ متن و تصاویر از باشگاه دریافت شد.'},
+            {step:1,at:D(2026,12,30,17,2),note:'نمونهٔ طرح آماده و برای تأیید ارسال شده است.'}
           ]}
       ];
     }
   },
   tailor:{
-    label:'خیاطی', chip:'خیاطی', shop:'خیاطی رعنا', icon:'scissors',
-    hours:'شنبه تا پنجشنبه ۱۰ تا ۱۹', readyIndex:4,
+    label:'خیاطی', chip:'خیاطی', shop:'خیاطی مرجان', icon:'scissors',
+    hours:'شنبه تا پنجشنبه، ۱۰ صبح تا ۷ عصر',
+    address:'مشهد، خیابان امام رضا، پاساژ هدایت، طبقهٔ دوم (نشانی نمونه)',
+    readyIndex:4,
     steps:[
-      {label:'اندازه‌گیری و ثبت',short:'اندازه',sms:'اندازه‌ها ثبت شد و سفارش شما وارد صف دوخت شد.'},
-      {label:'برش پارچه',short:'برش',sms:'پارچهٔ سفارش شما برش خورد.'},
-      {label:'دوزندگی',short:'دوزندگی',sms:'سفارش شما در حال دوزندگی است.'},
-      {label:'اتو و کنترل کیفیت',short:'کنترل',sms:'دوزندگی تمام شد و سفارش در مرحلهٔ کنترل نهایی است.'},
-      {label:'آماده تحویل',short:'آماده تحویل',sms:'سفارش خیاطی شما آماده تحویل است. لطفاً با کد پیگیری مراجعه کنید.'},
-      {label:'تحویل شد',short:'تحویل',sms:'سفارش شما تحویل داده شد. از اعتماد شما سپاسگزاریم.'}
+      {label:'اندازه‌گیری و ثبت',short:'اندازه'},
+      {label:'برش پارچه',short:'برش'},
+      {label:'دوزندگی',short:'دوزندگی'},
+      {label:'اتو و کنترل کیفیت',short:'کنترل'},
+      {label:'آماده تحویل',short:'آماده تحویل'},
+      {label:'تحویل شد',short:'تحویل'}
     ],
-    seeds:function(H){
+    seeds:function(){
       return [
-        {code:'1042',customer:'مریم صادقی',item:'کت و شلوار مجلسی — پارچه کتان',title:'دوخت کت و شلوار مجلسی',step:4,deposit:1000000,due:null,estimate:false,
+        {code:'1042',customer:'شیرین ملکی',item:'کت و شلوار مجلسی — پارچه کتان',title:'دوخت کت و شلوار مجلسی',note:'پارچه از خود مشتری است.',step:4,deposit:1000000,due:null,estimate:false,
           costs:[{label:'دست‌مزد دوخت',amount:1800000},{label:'پارچه کتان (۲.۵ متر)',amount:950000},{label:'آستر و یراق',amount:280000}],
           timeline:[
-            {step:0,at:H(120),note:'اندازه‌ها گرفته و مدل لباس تأیید شد.'},
-            {step:1,at:H(96),note:'الگو کشیده و پارچه برش خورد.'},
-            {step:2,at:H(60),note:'دوخت کت و شلوار انجام شد.'},
-            {step:3,at:H(30),note:'اتوکشی و کنترل کیفیت نهایی انجام شد.'},
-            {step:4,at:H(5),note:'سفارش تا شده و در پوشش پارچه‌ای آمادهٔ تحویل است.'}
+            {step:0,at:D(2026,12,26,10,25),note:'اندازه‌ها گرفته و مدل لباس تأیید شد.'},
+            {step:1,at:D(2026,12,28,11,40),note:'الگو کشیده و پارچه برش خورد.'},
+            {step:2,at:D(2026,12,29,10,15),note:'دوخت کت و شلوار تمام شد.'},
+            {step:3,at:D(2026,12,30,16,20),note:'اتوکشی و کنترل کیفیت نهایی انجام شد.'},
+            {step:4,at:D(2026,12,31,12,5),note:'سفارش تا شده و در پوشش پارچه‌ای آمادهٔ تحویل است.'}
           ]},
-        {code:'1043',customer:'حسین نوری',item:'پیراهن مردانه آستین بلند',title:'دوخت پیراهن یقه‌دار',step:2,deposit:0,due:H(-26),estimate:false,
+        {code:'1043',customer:'رسول بهرامی',item:'پیراهن مردانه آستین بلند',title:'دوخت پیراهن یقه‌دار',note:'',step:2,deposit:0,due:D(2027,1,2,13,0),estimate:false,
           costs:[{label:'دست‌مزد دوخت',amount:650000},{label:'پارچه (۱.۶ متر)',amount:420000}],
           timeline:[
-            {step:0,at:H(30),note:'اندازه‌گیری و انتخاب مدل یقه انجام شد.'},
-            {step:1,at:H(24),note:'پارچه برش خورد.'},
-            {step:2,at:H(4),note:'در حال دوخت؛ آماده برای پرو.'}
+            {step:0,at:D(2026,12,29,17,5),note:'اندازه‌گیری و انتخاب مدل یقه انجام شد.'},
+            {step:1,at:D(2026,12,30,10,30),note:'پارچه برش خورد.'},
+            {step:2,at:D(2026,12,31,11,15),note:'در حال دوخت است؛ آماده برای پرو.'}
           ]},
-        {code:'1044',customer:'نگار احمدی',item:'مانتو تابستانی — کتان',title:'دوخت مانتو جلوباز',step:1,deposit:300000,due:H(-52),estimate:false,
+        {code:'1044',customer:'زیبا فرهادی',item:'مانتو تابستانی — کتان',title:'دوخت مانتو جلوباز',note:'',step:1,deposit:300000,due:D(2027,1,3,12,0),estimate:false,
           costs:[{label:'دست‌مزد دوخت',amount:1150000},{label:'پارچه کتان (۲ متر)',amount:580000}],
           timeline:[
-            {step:0,at:H(9),note:'مشتری مراجعه کرد؛ مدل و اندازه‌ها ثبت شد.'},
-            {step:1,at:H(6),note:'الگو آماده و پارچه برش خورد.'}
+            {step:0,at:D(2026,12,31,16,50),note:'مشتری مراجعه کرد؛ مدل و اندازه‌ها ثبت شد.'},
+            {step:1,at:D(2026,12,31,18,10),note:'الگو آماده و پارچه برش خورد.'}
           ]}
       ];
     }
   },
   laundry:{
-    label:'قالیشویی', chip:'قالیشویی', shop:'قالیشویی پارس', icon:'droplet',
-    hours:'شنبه تا پنجشنبه ۸ تا ۲۰', readyIndex:4,
+    label:'قالیشویی', chip:'قالیشویی', shop:'قالیشویی طوس', icon:'droplet',
+    hours:'شنبه تا پنجشنبه، ۸ صبح تا ۸ شب',
+    address:'مشهد، بزرگراه فجر، روبه‌روی شهرک طالقانی (نشانی نمونه)',
+    readyIndex:4,
     steps:[
-      {label:'تحویل به قالیشویی',short:'تحویل',sms:'فرش شما تحویل گرفته شد و ثبت گردید.'},
-      {label:'شست‌وشوی تخصصی',short:'شست‌وشو',sms:'فرش شما در حال شست‌وشوی تخصصی است.'},
-      {label:'لکه‌گیری و رفو',short:'لکه‌گیری',sms:'شست‌وشو انجام شد و فرش در مرحلهٔ لکه‌گیری و رفو است.'},
-      {label:'خشک‌کن و بسته‌بندی',short:'خشک‌کن',sms:'فرش شما خشک شده و آمادهٔ بسته‌بندی است.'},
-      {label:'آماده تحویل',short:'آماده تحویل',sms:'فرش شما آماده تحویل است. لطفاً با کد پیگیری مراجعه کنید.'},
-      {label:'تحویل شد',short:'تحویل',sms:'فرش شما تحویل داده شد. از اعتماد شما سپاسگزاریم.'}
+      {label:'تحویل به قالیشویی',short:'تحویل'},
+      {label:'شست‌وشوی تخصصی',short:'شست‌وشو'},
+      {label:'لکه‌گیری و رفو',short:'لکه‌گیری'},
+      {label:'خشک‌کن و بسته‌بندی',short:'خشک‌کن'},
+      {label:'آماده تحویل',short:'آماده تحویل'},
+      {label:'تحویل شد',short:'تحویل'}
     ],
-    seeds:function(H){
+    seeds:function(){
       return [
-        {code:'1042',customer:'خانواده توکلی',item:'فرش ۱۲ متری — طرح افشان',title:'شست‌وشوی تخصصی و رفو',step:4,deposit:0,due:null,estimate:false,
+        {code:'1042',customer:'خانوادهٔ شاکری',item:'فرش ۱۲ متری — طرح افشان',title:'شست‌وشوی تخصصی و رفو',note:'',step:4,deposit:0,due:null,estimate:false,
           costs:[{label:'شست‌وشوی ابری (۱۲ مترمربع)',amount:1020000},{label:'رفو و لکه‌گیری',amount:250000},{label:'حمل و تحویل درب منزل',amount:80000}],
           timeline:[
-            {step:0,at:H(96),note:'فرش از درب منزل تحویل گرفته شد.'},
-            {step:1,at:H(80),note:'شست‌وشوی ابری با شامپو خنثی انجام شد.'},
-            {step:2,at:H(52),note:'لکه‌گیری و رفو حاشیه انجام شد.'},
-            {step:3,at:H(28),note:'خشک‌کن کنترل‌شده و بسته‌بندی نایلونی انجام شد.'},
-            {step:4,at:H(2),note:'فرش به انبار آمادهٔ تحویل منتقل شد.'}
+            {step:0,at:D(2026,12,26,8,40),note:'فرش از درب منزل تحویل گرفته شد.'},
+            {step:1,at:D(2026,12,27,9,25),note:'شست‌وشوی ابری با شامپو خنثی انجام شد.'},
+            {step:2,at:D(2026,12,28,10,50),note:'لکه‌گیری و رفو حاشیه انجام شد.'},
+            {step:3,at:D(2026,12,29,16,15),note:'خشک‌کن کنترل‌شده و بسته‌بندی نایلونی انجام شد.'},
+            {step:4,at:D(2026,12,31,8,55),note:'فرش به انبار آمادهٔ تحویل منتقل شد.'}
           ]},
-        {code:'1043',customer:'آپارتمان گلستان',item:'قالیچه ۶ متری + موکت ۹ متری',title:'شست‌وشو و رفع بوی رطوبت',step:2,deposit:200000,due:H(-30),estimate:false,
+        {code:'1043',customer:'ساختمان نگین — واحد ۴',item:'قالیچه ۶ متری + موکت ۹ متری',title:'شست‌وشو و رفع بوی رطوبت',note:'',step:2,deposit:200000,due:D(2027,1,2,10,0),estimate:false,
           costs:[{label:'شست‌وشوی قالیچه (۶ مترمربع)',amount:510000},{label:'شست‌وشوی موکت (۹ مترمربع)',amount:630000},{label:'رفع بوی رطوبت',amount:180000}],
           timeline:[
-            {step:0,at:H(32),note:'فرش و موکت تحویل گرفته شد.'},
-            {step:1,at:H(21),note:'شست‌وشو انجام شد.'},
-            {step:2,at:H(3),note:'در حال لکه‌گیری و رفع بوی رطوبت.'}
+            {step:0,at:D(2026,12,28,17,30),note:'فرش و موکت تحویل گرفته شد.'},
+            {step:1,at:D(2026,12,29,9,10),note:'شست‌وشو انجام شد.'},
+            {step:2,at:D(2026,12,31,10,35),note:'در حال لکه‌گیری و رفع بوی رطوبت است.'}
           ]},
-        {code:'1044',customer:'مهدی رستمی',item:'فرش ۹ متری دست‌باف',title:'شست‌وشوی دست‌باف و رفو',step:1,deposit:0,due:H(-54),estimate:true,
+        {code:'1044',customer:'محمود بهادری',item:'فرش ۹ متری دست‌باف',title:'شست‌وشوی دست‌باف و رفو',note:'',step:1,deposit:0,due:D(2027,1,3,12,0),estimate:true,
           costs:[{label:'شست‌وشوی دست‌باف (۹ مترمربع)',amount:1170000},{label:'رفو (برآورد اولیه)',amount:300000}],
           timeline:[
-            {step:0,at:H(12),note:'فرش تحویل گرفته شد؛ در دو نقطه نیاز به رفو دارد.'},
-            {step:1,at:H(8),note:'در حال شست‌وشوی تخصصی دست‌باف؛ برآورد نهایی رفو پس از خشک شدن اعلام می‌شود.'}
+            {step:0,at:D(2026,12,30,18,5),note:'فرش تحویل گرفته شد؛ در دو نقطه نیاز به رفو دارد.'},
+            {step:1,at:D(2026,12,31,9,30),note:'در حال شست‌وشوی دست‌باف؛ برآورد نهایی رفو پس از خشک شدن اعلام می‌شود.'}
           ]}
       ];
     }
@@ -526,47 +889,68 @@ const TYPES=['mobile','print','tailor','laundry'];
 const TYPE_ALIASES={'موبایل':'mobile','mobile':'mobile','چاپ':'print','چاپخانه':'print','print':'print','خیاطی':'tailor','tailor':'tailor','قالیشویی':'laundry','laundry':'laundry'};
 
 /* ---------- state & storage ---------- */
-const STORE_KEY='suite10_order_tracker_v1';
+const STORE_KEY='suite10_order_tracker_v2';
 let store={};
-try{const raw=localStorage.getItem(STORE_KEY);if(raw){const o=JSON.parse(raw);if(o&&typeof o==='object'&&!Array.isArray(o))store=o;}}catch(e){store={};}
+try{
+  const raw=localStorage.getItem(STORE_KEY);
+  if(raw){const o=JSON.parse(raw);if(o&&typeof o==='object'&&!Array.isArray(o))store=o;}
+}catch(e){store={};}
 function saveStore(){try{localStorage.setItem(STORE_KEY,JSON.stringify(store));}catch(e){}}
-function seedType(type){
-  const now=Date.now();
-  const H=h=>new Date(now-h*3600e3).toISOString();
-  const orders=PRESETS[type].seeds(H);
-  orders.forEach(o=>{o.createdAt=o.timeline[0].at;});
-  return orders;
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function normalizeOrder(o,t){
+  const P=PRESETS[t],n=P.steps.length;
+  const out={
+    code:String(o.code||'').replace(/\D/g,'')||'1000',
+    customer:String(o.customer||''), mobile:normDigits(String(o.mobile||'')).replace(/\D/g,'')||DEMO_MOBILE,
+    item:String(o.item||''), title:String(o.title||''), note:String(o.note||''),
+    step:Math.min(n-1,Math.max(0,parseInt(o.step,10)||0)),
+    deposit:Math.max(0,Number(o.deposit)||0),
+    settled:o.settled===true, archived:o.archived===true, estimate:o.estimate===true,
+    due:o.due||null, costs:Array.isArray(o.costs)?o.costs.filter(c=>c&&typeof c==='object').map(c=>({label:String(c.label||'هزینه'),amount:Math.max(0,Number(c.amount)||0)})):[],
+    createdAt:o.createdAt||nowIsoLocal(),
+    timeline:Array.isArray(o.timeline)&&o.timeline.length?o.timeline.filter(e=>e&&typeof e==='object').map(e=>({step:Math.min(n-1,Math.max(0,parseInt(e.step,10)||0)),at:e.at||o.createdAt||nowIsoLocal(),note:String(e.note||'')})):[{step:0,at:o.createdAt||nowIsoLocal(),note:''}]
+  };
+  return out;
 }
-TYPES.forEach(t=>{if(!Array.isArray(store[t])||store[t].length===0)store[t]=seedType(t);});
+function seedType(type){return PRESETS[type].seeds().map(o=>normalizeOrder(clone(o),type));}
+TYPES.forEach(t=>{
+  if(!Array.isArray(store[t])||store[t].length===0)store[t]=seedType(t);
+  else store[t]=store[t].map(o=>normalizeOrder(o,t));
+});
 saveStore();
 
 const params=new URLSearchParams(location.search);
 const customShop=(params.get('shop')||'').trim().slice(0,60);
 const rawType=(params.get('type')||'').trim().toLowerCase();
+const initialCode=params.get('code');
 let type=TYPE_ALIASES[rawType]||'mobile';
 let shop=customShop||PRESETS[type].shop;
 let currentTab='customer';
 let adminSelected=null;
 let shownCode=null;
+let adminUnlocked=false;
+let adminBuilt=false;
+let adminFilter='all';
+let adminSearch='';
+let receiptOrderCode=null;
+let receiptMode='80';
+let toastTimer=null;
 
 /* ---------- dom refs ---------- */
-const shopName=$('#shopName'),shopSub=$('#shopSub'),logoBox=$('#logoBox'),mailBtn=$('#mailBtn'),typeChips=$('#typeChips');
-const tabCustomer=$('#tabCustomer'),tabAdmin=$('#tabAdmin'),customerView=$('#customerView'),adminView=$('#adminView');
+const shopName=$('#shopName'),shopSub=$('#shopSub'),logoBox=$('#logoBox'),typeChips=$('#typeChips');
+const tabCustomer=$('#tabCustomer'),tabAdmin=$('#tabAdmin'),customerView=$('#customerView'),pinView=$('#pinView'),adminView=$('#adminView');
 const codeInput=$('#codeInput'),trackBtn=$('#trackBtn'),quickChips=$('#quickChips'),lookupError=$('#lookupError'),resultArea=$('#resultArea'),emptyArea=$('#emptyArea');
-const newOrderForm=$('#newOrderForm'),newOrderError=$('#newOrderError'),newOrderResult=$('#newOrderResult');
-const adminListTitle=$('#adminListTitle'),adminOrderList=$('#adminOrderList'),updateBody=$('#updateBody');
-const resetBtn=$('#resetBtn'),toastEl=$('#toast');
+const pinForm=$('#pinForm'),pinInput=$('#pinInput'),pinError=$('#pinError');
+const receiptModal=$('#receiptModal'),receiptSheet=$('#receiptSheet'),mode80Btn=$('#mode80'),modeA5Btn=$('#modeA5'),receiptClose=$('#receiptClose'),receiptClose2=$('#receiptClose2'),receiptPrint=$('#receiptPrint'),receiptSms=$('#receiptSms'),receiptWa=$('#receiptWa');
+const toastEl=$('#toast');
 
-/* ---------- toast ---------- */
-let toastTimer=null;
+/* ---------- toast / clipboard ---------- */
 function toast(msg){
   toastEl.textContent=msg;
   toastEl.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2200);
+  toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2300);
 }
-
-/* ---------- clipboard ---------- */
 async function copyText(text){
   try{
     if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return true;}
@@ -577,6 +961,37 @@ async function copyText(text){
     document.body.appendChild(ta);ta.select();
     const ok=document.execCommand('copy');ta.remove();return ok;
   }catch(e){return false;}
+}
+
+/* ---------- order math & links ---------- */
+function orderTotal(o){return (o.costs||[]).reduce((s,c)=>s+(Number(c.amount)||0),0);}
+function orderRest(o){return o.settled?0:Math.max(0,orderTotal(o)-(Number(o.deposit)||0));}
+function statusKindOf(o){const P=PRESETS[type],n=P.steps.length;return o.step===n-1?'done':o.step===P.readyIndex?'ready':o.step===0?'new':'progress';}
+function trackingUrl(o){
+  let base;
+  try{base=(location.origin&&location.origin!=='null')?location.origin+location.pathname:location.href.split(/[?#]/)[0];}catch(e){base=location.href.split(/[?#]/)[0];}
+  const p=new URLSearchParams();
+  if(customShop)p.set('shop',customShop);
+  p.set('type',type);
+  p.set('code',o.code);
+  return base+'?'+p.toString();
+}
+function buildMessage(order,stepIdx){
+  const P=PRESETS[type],n=P.steps.length;
+  const st=(typeof stepIdx==='number'&&!isNaN(stepIdx))?stepIdx:order.step;
+  let statusText;
+  if(st===n-1)statusText='تحویل شد؛ ممنون از اعتماد شما';
+  else if(st===P.readyIndex)statusText='آمادهٔ تحویل است';
+  else if(st===0)statusText='ثبت شد و در صف بررسی است';
+  else statusText='اکنون در مرحلهٔ «'+P.steps[st].label+'» است';
+  const rest=(st===n-1&&order.settled)?0:orderRest({settled:order.settled||st===n-1,deposit:order.deposit,costs:order.costs});
+  const payLine=rest>0?'مانده قابل پرداخت: '+fmtToman(rest):'تسویه شده است.';
+  return 'سلام '+order.customer+' عزیز؛\n'+
+    'سفارش «'+order.title+'» با کد پیگیری '+faDigits(order.code)+' در '+shop+' '+statusText+'.\n'+
+    payLine+'\n'+
+    'مشاهدهٔ مراحل و ریز هزینه: '+trackingUrl(order)+'\n'+
+    'ساعت کاری: '+P.hours+'\n'+
+    'نشانی: '+P.address;
 }
 
 /* ---------- header ---------- */
@@ -590,7 +1005,6 @@ function renderHeader(){
   shopName.textContent=shop;
   shopSub.textContent='پنل پیگیری سفارش — '+PRESETS[type].label;
   document.title='پیگیری سفارش — '+shop;
-  mailBtn.href='mailto:ehsaneramaroon@gmail.com?subject='+encodeURIComponent('پیگیری سفارش — '+shop);
   logoBox.replaceChildren(icon(PRESETS[type].icon));
   typeChips.replaceChildren();
   TYPES.forEach(t=>{
@@ -606,18 +1020,25 @@ function setType(t){
   shop=customShop||PRESETS[t].shop;
   adminSelected=null;
   shownCode=null;
+  adminFilter='all';
+  adminSearch='';
+  closeReceipt();
   updateUrl();
   renderHeader();
   renderQuickChips();
-  newOrderForm.reset();newOrderError.hidden=true;newOrderResult.hidden=true;
+  if(adminBuilt){
+    const si=$('#adminSearch');if(si)si.value='';
+    const form=$('#newOrderForm');if(form){form.reset();}
+    const e1=$('#newOrderError'),e2=$('#newOrderResult');if(e1)e1.hidden=true;if(e2)e2.hidden=true;
+    renderAdmin();
+  }
   doTrack('1042',true);
-  if(currentTab==='admin')renderAdmin();
 }
 
 /* ---------- customer view ---------- */
 function renderQuickChips(){
   quickChips.replaceChildren();
-  store[type].map(o=>o.code).sort((a,b)=>Number(a)-Number(b)).slice(0,4).forEach(code=>{
+  store[type].filter(o=>!o.archived).map(o=>o.code).sort((a,b)=>Number(a)-Number(b)).slice(0,4).forEach(code=>{
     quickChips.append(el('button',{type:'button',class:'code-chip',text:faDigits(code),onclick:()=>{codeInput.value=faDigits(code);doTrack(code,false);}}));
   });
 }
@@ -648,21 +1069,16 @@ function doTrack(rawCode,silent){
   emptyArea.hidden=true;
   shownCode=code;
   codeInput.value=faDigits(code);
-  resultArea.replaceChildren(buildOrderCard(order));
-  if(!silent){
-    try{resultArea.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
-  }
+  resultArea.replaceChildren(buildOrderView(order));
+  if(!silent){try{resultArea.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}}
 }
-function buildOrderCard(order){
+function buildOrderView(order){
   const P=PRESETS[type],steps=P.steps,n=steps.length;
   const isReady=order.step===P.readyIndex,isDone=order.step===n-1;
   const kind=isDone?'done':isReady?'ready':order.step===0?'new':'progress';
-  const total=order.costs.reduce((s,c)=>s+(Number(c.amount)||0),0);
-  const deposit=Number(order.deposit)||0;
-  const rest=Math.max(0,total-deposit);
-  const card=el('article',{class:'card result-card'+(isReady?' ok':'')});
+  const main=el('article',{class:'card result-card'+(isReady?' ok':'')});
 
-  card.append(el('div',{class:'ticket-top'},
+  main.append(el('div',{class:'ticket-top'},
     el('div',{class:'ticket-main'},
       el('span',{class:'code-pill',text:'کد پیگیری '+faDigits(order.code)}),
       el('h2',{class:'ticket-title',text:order.title}),
@@ -672,7 +1088,7 @@ function buildOrderCard(order){
   ));
 
   if(isReady){
-    card.append(el('div',{class:'ready-banner'},
+    main.append(el('div',{class:'ready-banner'},
       el('div',{class:'ready-icon'},icon('check')),
       el('div',{class:'ready-text'},
         el('strong',{text:'سفارش آماده تحویل است'}),
@@ -680,7 +1096,7 @@ function buildOrderCard(order){
       )
     ));
   }else if(isDone){
-    card.append(el('div',{class:'done-banner'},
+    main.append(el('div',{class:'done-banner'},
       icon('check'),
       el('div',null,
         el('strong',{text:'این سفارش تحویل شده است'}),
@@ -697,7 +1113,7 @@ function buildOrderCard(order){
       el('span',{class:'s-label',text:s.short})
     ));
   });
-  card.append(el('div',{class:'progress-wrap'},
+  main.append(el('div',{class:'progress-wrap'},
     el('div',{class:'progress-head'},
       el('span',{text:'پیشرفت سفارش'}),
       el('span',null,el('strong',{text:faDigits(order.step+1)+' از '+faDigits(n)}),' — '+steps[order.step].label)
@@ -705,62 +1121,105 @@ function buildOrderCard(order){
     stepper
   ));
 
-  const dl=el('dl',{class:'kv'});
-  function kv(k,v){dl.append(el('dt',{text:k}),el('dd',{text:v}));}
-  kv('مشتری',order.customer);
-  kv('کالا / شرح',order.item);
-  kv('تاریخ پذیرش',jDateTimeStr(new Date(order.createdAt)));
-  if(isReady)kv('تحویل','آماده تحویل — امروز');
-  else if(isDone)kv('تحویل','تحویل شده');
-  else if(order.due)kv('تحویل تخمینی',dueText(new Date(order.due)));
-  kv('ساعت کاری',P.hours);
-  card.append(el('div',{class:'sect'},el('h3',{class:'sect-title',text:'جزئیات سفارش'}),dl));
-
   const tl=el('ol',{class:'tl'});
-  const events=order.timeline.slice().sort((a,b)=>new Date(a.at)-new Date(b.at));
+  const events=order.timeline.slice().sort((a,b)=>dt(a.at)-dt(b.at));
   events.forEach((ev,ix)=>{
     tl.append(el('li',{class:'tl-item'+(ix===events.length-1?' latest':'')},
-      el('div',{class:'tl-time',text:jDateTimeStr(new Date(ev.at))}),
+      el('div',{class:'tl-time',text:jDateTimeStr(dt(ev.at))}),
       el('div',{class:'tl-title',text:steps[ev.step]?steps[ev.step].label:''}),
       ev.note?el('div',{class:'tl-note',text:ev.note}):null
     ));
   });
-  card.append(el('div',{class:'sect'},
+  main.append(el('div',{class:'sect'},
     el('h3',{class:'sect-title',text:'روند سفارش'}),
     tl,
     order.step<n-1?el('p',{class:'next-step',text:'مرحلهٔ بعد: '+steps[order.step+1].label}):null
   ));
 
+  /* side card: details, costs, contact/address */
+  const side=el('article',{class:'card side-card'});
+  const dl=el('dl',{class:'kv'});
+  function kv(k,v){dl.append(el('dt',{text:k}),el('dd',{text:v}));}
+  kv('مشتری',order.customer);
+  kv('کالا / شرح',order.item);
+  kv('تاریخ پذیرش',jDateTimeStr(dt(order.createdAt)));
+  if(order.note)kv('توضیح پذیرش',order.note);
+  if(isReady)kv('تحویل','آماده تحویل — در انتظار مراجعه');
+  else if(isDone)kv('تحویل','تحویل شده');
+  else if(order.due)kv('تحویل تخمینی',dueText(dt(order.due)));
+  side.append(el('div',{class:'sect'},el('h3',{class:'sect-title',text:'جزئیات سفارش'}),dl));
+
+  const total=orderTotal(order),deposit=Number(order.deposit)||0,rest=orderRest(order);
   const tbody=el('tbody');
   if(order.costs.length===0){
-    tbody.append(el('tr',null,el('td',{text:'بدون هزینه'}),el('td',{text:fmtToman(0)})));
+    tbody.append(el('tr',null,el('td',{text:'هنوز هزینه‌ای ثبت نشده'}),el('td',{text:fmtToman(0)})));
   }
   order.costs.forEach(c=>{
     tbody.append(el('tr',null,el('td',{text:c.label||'هزینه'}),el('td',{text:fmtToman(c.amount)})));
   });
   tbody.append(el('tr',{class:'cost-total'},el('td',{text:'جمع کل'}),el('td',{text:fmtToman(total)})));
-  if(isDone){
+  if(order.settled||isDone){
     tbody.append(el('tr',{class:'cost-paid'},el('td',{text:'وضعیت پرداخت'}),el('td',{text:'تسویه‌شده'})));
-  }else if(deposit>0){
-    tbody.append(el('tr',{class:'cost-paid'},el('td',{text:'بیعانه پرداختی'}),el('td',{text:'− '+fmtToman(deposit)})));
+  }else{
+    if(deposit>0)tbody.append(el('tr',{class:'cost-paid'},el('td',{text:'بیعانه پرداختی'}),el('td',{text:'− '+fmtToman(deposit)})));
     tbody.append(el('tr',{class:'cost-rest'},el('td',{text:'مانده قابل پرداخت'}),el('td',{text:fmtToman(rest)})));
   }
-  card.append(el('div',{class:'sect'},
+  side.append(el('div',{class:'sect'},
     el('h3',{class:'sect-title'},'جزئیات هزینه',order.estimate?el('span',{class:'mini-tag',text:'تخمین اولیه'}):null),
     el('table',{class:'cost-table'},tbody)
   ));
 
-  const mailHref='mailto:ehsaneramaroon@gmail.com?subject='+encodeURIComponent('پیگیری سفارش '+order.code+' — '+shop);
-  card.append(el('div',{class:'sect support-row'},
-    el('span',{class:'support-text',text:'سؤال یا ابهامی دارید؟'}),
-    el('a',{class:'mail-link',href:mailHref},icon('mail'),'ایمیل به '+shop)
+  side.append(el('div',{class:'sect'},
+    el('h3',{class:'sect-title',text:'نشانی و تماس با مغازه'}),
+    el('div',{class:'contact-box'},
+      el('div',{class:'contact-row'},icon('mapPin'),el('span',null,el('b',{text:'نشانی: '}),P.address)),
+      el('div',{class:'contact-row'},icon('clock'),el('span',null,el('b',{text:'ساعت کاری: '}),P.hours)),
+      el('div',{class:'contact-row'},icon('phone'),el('span',null,el('b',{text:'تلفن مغازه (شمارهٔ نمونه): '}),faDigits(SHOP_PHONE)))
+    )
   ));
-  return card;
+
+  return el('div',{class:'result-grid'},main,side);
 }
 
 codeInput.addEventListener('input',()=>showLookupError(''));
 codeInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doTrack(codeInput.value,false);}});
 trackBtn.addEventListener('click',()=>doTrack(codeInput.value,false));
+
+/* ---------- PIN gate ---------- */
+function showPinView(){
+  currentTab='admin';
+  customerView.hidden=true;adminView.hidden=true;pinView.hidden=false;
+  tabCustomer.classList.remove('active');tabAdmin.classList.add('active');
+  tabCustomer.setAttribute('aria-selected','false');tabAdmin.setAttribute('aria-selected','true');
+  pinError.hidden=true;pinInput.value='';
+  try{pinInput.focus();}catch(e){}
+}
+function showCustomerView(){
+  currentTab='customer';
+  pinView.hidden=true;adminView.hidden=true;customerView.hidden=false;
+  tabCustomer.classList.add('active');tabAdmin.classList.remove('active');
+  tabCustomer.setAttribute('aria-selected','true');tabAdmin.setAttribute('aria-selected','false');
+  if(shownCode)doTrack(shownCode,true);
+}
+function unlockAdmin(){
+  adminUnlocked=true;
+  pinError.hidden=true;pinInput.value='';
+  customerView.hidden=true;pinView.hidden=true;
+  if(!adminBuilt){buildAdmin();adminBuilt=true;}
+  adminView.hidden=false;
+  renderAdmin();
+}
+pinForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=normDigits(pinInput.value).replace(/\D/g,'');
+  if(v==='1234'){unlockAdmin();return;}
+  pinError.textContent=v?'رمز درست نیست. رمز نمونهٔ این پنل ۱۲۳۴ است.':'رمز پنل را وارد کنید (رمز نمونه: ۱۲۳۴).';
+  pinError.hidden=false;
+  pinInput.select();
+});
+pinInput.addEventListener('input',()=>{pinError.hidden=true;});
+tabCustomer.addEventListener('click',()=>showCustomerView());
+tabAdmin.addEventListener('click',()=>{if(adminUnlocked){currentTab='admin';customerView.hidden=true;pinView.hidden=true;adminView.hidden=false;tabCustomer.classList.remove('active');tabAdmin.classList.add('active');tabCustomer.setAttribute('aria-selected','false');tabAdmin.setAttribute('aria-selected','true');renderAdmin();}else showPinView();});
 
 /* ---------- admin view ---------- */
 function parseMoney(raw){
@@ -775,80 +1234,261 @@ function nextCode(){
   store[type].forEach(o=>{const n=parseInt(o.code,10);if(n>max)max=n;});
   return String(max+1);
 }
-function buildSms(order,stepIdx){
-  const s=PRESETS[type].steps[stepIdx];
-  const P=PRESETS[type];
-  return 'سلام '+order.customer+' عزیز\n'+
-    'وضعیت سفارش «'+order.title+'» با کد پیگیری '+faDigits(order.code)+' در '+shop+':\n'+
-    s.label+'\n'+s.sms+'\n'+
-    'ساعت کاری: '+P.hours;
+function moneyField(id,label,placeholder){
+  return el('div',{class:'field'},el('label',{for:id,text:label}),el('input',{id:id,type:'text',inputmode:'numeric',autocomplete:'off',placeholder:placeholder||'۰'}));
 }
-function statusKind(order){
+function buildAdmin(){
+  adminView.replaceChildren();
+
+  /* --- new order form --- */
+  const form=el('form',{id:'newOrderForm',novalidate:true},
+    el('div',{class:'form-grid'},
+      el('div',{class:'field'},el('label',{for:'newCustomer',text:'نام مشتری'}),el('input',{id:'newCustomer',type:'text',maxlength:'60',autocomplete:'off',placeholder:'نام و نام خانوادگی'})),
+      el('div',{class:'field'},el('label',{for:'newMobile',text:'موبایل مشتری'}),el('input',{id:'newMobile',type:'text',inputmode:'numeric',autocomplete:'off',maxlength:'13',placeholder:'۰۹xxxxxxxxx'})),
+      el('div',{class:'field field-full'},el('label',{for:'newItem',text:'کالا / دستگاه'}),el('input',{id:'newItem',type:'text',maxlength:'80',autocomplete:'off',placeholder:'مثلاً گوشی یا لباس'})),
+      el('div',{class:'field field-full'},el('label',{for:'newTitle',text:'شرح سفارش / مشکل'}),el('input',{id:'newTitle',type:'text',maxlength:'90',autocomplete:'off',placeholder:'مثلاً تعویض باتری'})),
+      el('div',{class:'field field-full'},el('label',{for:'newNote',text:'توضیح پذیرش / لوازم همراه (اختیاری)'}),el('input',{id:'newNote',type:'text',maxlength:'120',autocomplete:'off',placeholder:'مثلاً بدون سیم‌کارت یا خط‌وخش روی قاب'}))
+    ),
+    el('div',{class:'money-grid'},
+      moneyField('newParts','قطعات (تومان)'),
+      moneyField('newFee','اجرت (تومان)'),
+      moneyField('newDeposit','بیعانه (تومان)')
+    ),
+    el('p',{id:'newOrderError',class:'field-error',role:'alert',hidden:true}),
+    el('button',{type:'submit',class:'btn btn-primary btn-block'},'ثبت سفارش و ساخت کد پیگیری'),
+    el('div',{id:'newOrderResult',class:'success-box',hidden:true})
+  );
+  const newOrderCard=el('div',{class:'card'},
+    el('h2',{class:'card-title',text:'ثبت سفارش جدید'}),
+    el('p',{class:'card-hint',text:'بعد از ثبت، کد پیگیری ساخته می‌شود و می‌توانید ریز هزینه‌ها را قلم‌به‌قلم ویرایش کنید.'}),
+    form
+  );
+
+  /* --- list card --- */
+  const searchInput=el('input',{id:'adminSearch',class:'search-input',type:'search',autocomplete:'off',placeholder:'جست‌وجو: نام، موبایل، کد پیگیری یا شرح', 'aria-label':'جست‌وجوی سفارش‌ها'});
+  searchInput.addEventListener('input',()=>{adminSearch=searchInput.value;renderAdminList();});
+  const filterRow=el('div',{id:'adminFilters',class:'filter-row',role:'group','aria-label':'فیلتر وضعیت سفارش‌ها'});
+  const ordersCard=el('div',{class:'card'},
+    el('div',{class:'list-head'},el('h2',{class:'card-title',text:'سفارش‌ها'}),el('span',{id:'adminCount',class:'list-count'})),
+    searchInput,
+    filterRow,
+    el('div',{id:'adminOrderList',class:'order-list'})
+  );
+
+  /* --- update card --- */
+  const updateCard=el('div',{class:'card'},
+    el('h2',{class:'card-title',text:'جزئیات و به‌روزرسانی سفارش'}),
+    el('div',{id:'updateBody'})
+  );
+
+  /* --- demo/production note card --- */
+  const noteCard=el('div',{class:'card note-card'},
+    el('h2',{class:'card-title',text:'این نسخه نمایشی است'}),
+    el('p',{text:'داده‌های این صفحه فقط در همین مرورگر (localStorage) ذخیره می‌شود و مشتری روی گوشی خودش آن را نمی‌بیند. برای «پیگیری آنلاین» واقعی، همین پنل به یک دیتابیس مرکزی روی هاست (مثلاً PHP + SQLite یا Supabase) وصل می‌شود و پنل پذیرش با رمز اختصاصی مغازه روی سرور محافظت می‌شود.'}),
+    el('div',{class:'price-line'},
+      el('div',null,el('span',{text:'نسخهٔ یک‌باره (نصب روی هاست/زیردامنهٔ خودتان + یک سال میزبانی پایه)'}),el('b',{text:'۱٫۸ تا ۱٫۹۵ میلیون تومان'})),
+      el('div',null,el('span',{text:'نسخهٔ حرفه‌ای (پیامک خودکار و گزارش مالی ماهانه)'}),el('b',{text:'۳٫۵ تا ۵ میلیون تومان'}))
+    ),
+    el('p',{text:'سفارش نسخهٔ اصلی: ehsaneramaroon@gmail.com'}),
+    el('div',{class:'note-actions'},
+      el('button',{type:'button',id:'lockBtn',class:'btn btn-ghost btn-sm',onclick:()=>{adminUnlocked=false;showCustomerView();toast('پنل پذیرش قفل شد');}},icon('lock'),'قفل کردن پنل'),
+      el('button',{type:'button',id:'resetBtn',class:'btn btn-soft btn-sm',onclick:resetSeeds},'بازگردانی داده‌های نمونه')
+    )
+  );
+
+  const colA=el('div',{class:'admin-col'},newOrderCard,ordersCard);
+  const colB=el('div',{class:'admin-col'},updateCard,noteCard);
+  adminView.append(el('div',{class:'admin-grid'},colA,colB));
+
+  /* events */
+  form.addEventListener('submit',handleNewOrder);
+  ['newParts','newFee','newDeposit','newCustomer','newMobile','newItem','newTitle'].forEach(id=>{
+    const inp=$('#'+id);if(inp)inp.addEventListener('input',()=>{const e1=$('#newOrderError');if(e1)e1.hidden=true;});
+  });
+}
+function resetSeeds(){
+  const label=PRESETS[type].label;
+  if(!window.confirm('سفارش‌های نمونهٔ «'+label+'» به حالت اولیه برمی‌گردد. ادامه می‌دهید؟'))return;
+  store[type]=seedType(type);
+  saveStore();
+  adminSelected=null;adminFilter='all';adminSearch='';
+  const si=$('#adminSearch');if(si)si.value='';
+  const nr=$('#newOrderResult');if(nr)nr.hidden=true;
+  renderQuickChips();
+  renderAdmin();
+  if(shownCode)doTrack(shownCode,true);
+  toast('داده‌های نمونه بازگردانی شد');
+}
+function handleNewOrder(e){
+  e.preventDefault();
+  const errP=$('#newOrderError'),resBox=$('#newOrderResult');
+  errP.hidden=true;resBox.hidden=true;
+  const customer=$('#newCustomer').value.trim();
+  const mobileRaw=normDigits($('#newMobile').value).replace(/[\s\-]/g,'');
+  const item=$('#newItem').value.trim();
+  const title=$('#newTitle').value.trim();
+  const note=$('#newNote').value.trim();
+  const parts=parseMoney($('#newParts').value);
+  const fee=parseMoney($('#newFee').value);
+  const deposit=parseMoney($('#newDeposit').value);
+  function fail(msg,id){errP.textContent=msg;errP.hidden=false;if(id){const f=$('#'+id);if(f)f.focus();}}
+  if(!customer){fail('نام مشتری را وارد کنید.','newCustomer');return;}
+  if(!/^09\d{9}$/.test(mobileRaw)){fail('شمارهٔ موبایل مشتری باید ۱۱ رقم و با ۰۹ شروع شود.','newMobile');return;}
+  if(!item){fail('نام کالا یا دستگاه را وارد کنید.','newItem');return;}
+  if(!title){fail('شرح سفارش یا مشکل را وارد کنید.','newTitle');return;}
+  if(isNaN(parts)||isNaN(fee)||isNaN(deposit)||parts<0||fee<0||deposit<0){fail('مبالغ باید فقط عدد باشند (به تومان).');return;}
+  const costs=[];
+  if(parts>0)costs.push({label:'قطعات',amount:parts});
+  if(fee>0)costs.push({label:'اجرت',amount:fee});
+  const total=parts+fee;
+  if(deposit>total&&total>0){fail('بیعانه نمی‌تواند بیشتر از جمع هزینه باشد.','newDeposit');return;}
+  const now=new Date();
+  const due=new Date(now.getTime());due.setDate(due.getDate()+2);due.setHours(12,0,0,0);
+  const order=normalizeOrder({
+    code:nextCode(),customer:customer,mobile:mobileRaw,item:item,title:title,note:note,step:0,
+    deposit:total>0?Math.min(deposit,total):deposit,settled:false,archived:false,estimate:total===0,
+    due:isoLocal(due),costs:costs,createdAt:isoLocal(now),
+    timeline:[{step:0,at:isoLocal(now),note:'سفارش در پذیرش ثبت شد.'}]
+  },type);
+  store[type].push(order);
+  saveStore();
+  adminSelected=order.code;
+  adminFilter='all';
+  const form=$('#newOrderForm');form.reset();
+  renderQuickChips();
+  renderAdminList();
+  renderUpdateCard();
+  const msg=buildMessage(order,0);
+  resBox.hidden=false;
+  resBox.replaceChildren(
+    el('div',{class:'success-head',text:'سفارش ثبت شد — کد پیگیری مشتری:'}),
+    el('div',{class:'success-code',text:faDigits(order.code)}),
+    el('div',{class:'success-actions'},
+      el('button',{type:'button',class:'btn btn-ghost btn-sm',onclick:async()=>{const ok=await copyText(order.code);toast(ok?'کد پیگیری کپی شد':'کپی نشد');}},icon('copy'),'کپی کد'),
+      el('button',{type:'button',class:'btn btn-ghost btn-sm',onclick:async()=>{const ok=await copyText(msg);toast(ok?'متن پیام کپی شد':'کپی نشد');}},icon('copy'),'کپی پیام'),
+      el('a',{class:'btn btn-ghost btn-sm',href:'sms:'+order.mobile+'?body='+encodeURIComponent(msg)},icon('message'),'پیامک'),
+      el('a',{class:'btn btn-ghost btn-sm',href:'https://wa.me/'+waNumber(order.mobile)+'?text='+encodeURIComponent(msg),target:'_blank',rel:'noopener'},icon('chat'),'واتساپ'),
+      el('button',{type:'button',class:'btn btn-soft btn-sm',onclick:()=>openReceipt(order.code)},icon('printer'),'قبض پذیرش')
+    )
+  );
+  try{resBox.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}
+  toast('سفارش جدید با کد '+faDigits(order.code)+' ثبت شد');
+}
+
+/* list & filters */
+const FILTERS=[['all','همه'],['working','در حال کار'],['ready','آماده تحویل'],['done','تحویل‌شده'],['archive','آرشیو']];
+function filteredOrders(){
   const P=PRESETS[type],n=P.steps.length;
-  return order.step===n-1?'done':order.step===P.readyIndex?'ready':order.step===0?'new':'progress';
+  let list=store[type].slice().sort((a,b)=>Number(b.code)-Number(a.code));
+  list=list.filter(o=>{
+    if(adminFilter==='archive')return o.archived===true;
+    if(o.archived)return false;
+    if(adminFilter==='working')return o.step<P.readyIndex;
+    if(adminFilter==='ready')return o.step===P.readyIndex;
+    if(adminFilter==='done')return o.step===n-1;
+    return true;
+  });
+  const qText=adminSearch.trim().toLowerCase();
+  const qDigits=normDigits(adminSearch).replace(/[\s\-]/g,'');
+  if(qText){
+    list=list.filter(o=>{
+      const hay=[o.code,o.customer,o.mobile,o.item,o.title,o.note||''].join(' ').toLowerCase();
+      if(hay.indexOf(qText)!==-1)return true;
+      if(!qDigits)return false;
+      const digits=normDigits(o.code+' '+o.mobile).replace(/[\s\-]/g,'');
+      return digits.indexOf(qDigits)!==-1;
+    });
+  }
+  return list;
+}
+function renderFilters(){
+  const box=$('#adminFilters');
+  box.replaceChildren();
+  FILTERS.forEach(f=>{
+    box.append(el('button',{type:'button',class:'filter-chip'+(adminFilter===f[0]?' active':''),text:f[1],'aria-pressed':adminFilter===f[0]?'true':'false',
+      onclick:()=>{adminFilter=f[0];renderAdminList();}}));
+  });
 }
 function renderAdminList(){
-  adminListTitle.textContent=PRESETS[type].label;
-  adminOrderList.replaceChildren();
-  const list=store[type].slice().sort((a,b)=>Number(b.code)-Number(a.code));
+  const listEl=$('#adminOrderList'),countEl=$('#adminCount'),P=PRESETS[type],n=P.steps.length;
+  if(!listEl)return;
+  renderFilters();
+  const list=filteredOrders();
+  countEl.textContent=faDigits(list.length)+' سفارش';
+  listEl.replaceChildren();
   if(list.length===0){
-    adminOrderList.append(el('p',{class:'card-hint',text:'هنوز سفارشی ثبت نشده است.'}));
+    listEl.append(el('p',{class:'card-hint',style:'margin:4px 0 0',text:adminSearch||adminFilter!=='all'?'سفارشی با این فیلتر یا جست‌وجو پیدا نشد.':'هنوز سفارشی ثبت نشده است.'}));
     return;
   }
   list.forEach(o=>{
-    adminOrderList.append(el('button',{
-      type:'button',class:'order-row'+(o.code===adminSelected?' selected':''),
-      onclick:()=>{adminSelected=o.code;renderAdminList();renderUpdateCard();}
-    },
+    const main=el('button',{type:'button',class:'order-main',onclick:()=>{adminSelected=o.code;renderAdminList();renderUpdateCard();}},
       el('span',{class:'order-code',text:faDigits(o.code)}),
       el('span',{class:'order-info'},
         el('span',{class:'order-name',text:o.customer+' — '+o.title}),
-        el('span',{class:'order-sub',text:o.item})
+        el('span',{class:'order-sub',text:'موبایل '+fmtMobile(o.mobile)+' · '+o.item})
       ),
-      el('span',{class:'order-status '+statusKind(o),text:PRESETS[type].steps[o.step].label})
-    ));
+      el('span',{class:'order-status '+statusKindOf(o),text:P.steps[o.step].label})
+    );
+    const row=el('div',{class:'order-row'+(o.code===adminSelected?' selected':'')},main);
+    if(o.step===n-1){
+      row.append(el('button',{type:'button',class:'order-act',text:o.archived?'بازگردانی':'آرشیو',onclick:()=>{
+        o.archived=!o.archived;saveStore();renderAdminList();toast(o.archived?'سفارش '+faDigits(o.code)+' آرشیو شد':'سفارش '+faDigits(o.code)+' از آرشیو برگشت');
+      }}));
+    }
+    listEl.append(row);
   });
 }
+function makeCostRow(label,amount,onChange){
+  const cb=typeof onChange==='function'?onChange:function(){};
+  const li=el('input',{class:'cost-label',type:'text',maxlength:'50',autocomplete:'off',placeholder:'شرح قلم (مثلاً باتری)',value:label||''});
+  const am=el('input',{class:'cost-amount',type:'text',inputmode:'numeric',autocomplete:'off',placeholder:'۰',value:amount?String(amount):''});
+  const row=el('div',{class:'cost-row'},li,am,
+    el('button',{type:'button',class:'cost-del','aria-label':'حذف این قلم',onclick:()=>{row.remove();cb();}},icon('trash'))
+  );
+  li.addEventListener('input',cb);
+  am.addEventListener('input',cb);
+  return row;
+}
 function renderUpdateCard(){
-  updateBody.replaceChildren();
+  const body=$('#updateBody');
+  if(!body)return;
+  body.replaceChildren();
+  const P=PRESETS[type],n=P.steps.length;
   const orders=store[type];
-  if(!adminSelected||!orders.some(o=>o.code===adminSelected)){
-    adminSelected=orders.length?orders.slice().sort((a,b)=>Number(b.code)-Number(a.code))[0].code:null;
-  }
-  const order=orders.find(o=>o.code===adminSelected);
+  let order=null;
+  if(adminSelected)order=orders.find(o=>o.code===adminSelected)||null;
   if(!order){
-    updateBody.append(el('p',{class:'card-hint',text:'برای به‌روزرسانی، ابتدا یک سفارش ثبت کنید.'}));
+    const vis=filteredOrders();
+    order=vis.length?vis[0]:(orders.length?orders.slice().sort((a,b)=>Number(b.code)-Number(a.code))[0]:null);
+    adminSelected=order?order.code:null;
+  }
+  if(!order){
+    body.append(el('p',{class:'card-hint',text:'برای به‌روزرسانی، ابتدا یک سفارش ثبت کنید.'}));
     return;
   }
-  const P=PRESETS[type];
-  updateBody.append(el('div',{class:'update-head'},
+  const kind=statusKindOf(order);
+  body.append(el('div',{class:'update-head'},
     el('span',{class:'order-code',text:'کد '+faDigits(order.code)}),
     el('strong',{text:order.customer}),
-    el('span',{text:'— '+order.title})
+    el('span',{text:'— '+order.title}),
+    el('span',{class:'order-status '+kind,text:P.steps[order.step].label})
   ));
 
+  /* status form */
   const sel=el('select',{id:'statusSelect','aria-label':'وضعیت جدید'});
   P.steps.forEach((s,i)=>sel.append(el('option',{value:String(i),text:s.label})));
   sel.value=String(order.step);
-  const noteInput=el('input',{id:'statusNote',type:'text',maxlength:'110',autocomplete:'off',placeholder:'مثلاً قطعه تعویض شد و آماده تست است'});
-  const errP=el('p',{class:'field-error',role:'alert',hidden:true});
-
-  const smsBox=el('textarea',{class:'sms-box',id:'smsBox',readonly:true,'aria-label':'متن پیامک مشتری'});
-  function refreshSms(){smsBox.value=buildSms(order,parseInt(sel.value,10)||0);}
-  sel.addEventListener('change',refreshSms);
-  refreshSms();
-
-  const saveBtn=el('button',{type:'button',class:'btn btn-primary btn-block',onclick:()=>{
+  const noteInput=el('input',{id:'statusNote',type:'text',maxlength:'110',autocomplete:'off',placeholder:'مثلاً قطعه تعویض شد و آمادهٔ تست است'});
+  const statusErr=el('p',{class:'field-error',role:'alert',hidden:true});
+  const statusBtn=el('button',{type:'button',class:'btn btn-primary btn-block',onclick:()=>{
     const newStep=parseInt(sel.value,10);
     const note=noteInput.value.trim();
-    if(newStep===order.step&&!note){
-      errP.textContent='وضعیت تغییری نکرده است؛ یک وضعیت دیگر انتخاب کنید یا توضیحی بنویسید.';
-      errP.hidden=false;return;
-    }
-    errP.hidden=true;
+    if(newStep===order.step&&!note){statusErr.textContent='وضعیت تغییری نکرده است؛ یک وضعیت دیگر انتخاب کنید یا توضیحی بنویسید.';statusErr.hidden=false;return;}
+    statusErr.hidden=true;
     order.step=newStep;
-    order.timeline.push({step:newStep,at:new Date().toISOString(),note:note||P.steps[newStep].sms});
+    order.timeline.push({step:newStep,at:nowIsoLocal(),note:note||'وضعیت سفارش به «'+P.steps[newStep].label+'» به‌روزرسانی شد.'});
     if(newStep===P.readyIndex)order.due=null;
+    if(newStep===n-1){order.settled=true;order.archived=false;}
     saveStore();
     adminSelected=order.code;
     renderAdminList();
@@ -857,27 +1497,105 @@ function renderUpdateCard(){
     toast('وضعیت سفارش '+faDigits(order.code)+' به‌روزرسانی شد');
   }},'ثبت وضعیت جدید');
 
-  updateBody.append(
+  /* costs editor */
+  const costRows=el('div',{id:'costRows'});
+  (order.costs.length?order.costs:[{label:'',amount:0}]).forEach(c=>costRows.append(makeCostRow(c.label,c.amount,()=>recalcCosts())));
+  const addRowBtn=el('button',{type:'button',class:'add-row-btn',onclick:()=>{const r=makeCostRow('',0,()=>recalcCosts());costRows.append(r);recalcCosts();try{r.querySelector('.cost-label').focus();}catch(e){}}},'+ افزودن قلم');
+  const depositInput=el('input',{id:'editDeposit',type:'text',inputmode:'numeric',autocomplete:'off',placeholder:'۰',value:String(order.deposit||0)});
+  const settledInput=el('input',{id:'editSettled',type:'checkbox'});
+  settledInput.checked=order.settled===true;
+  const estimateInput=el('input',{id:'editEstimate',type:'checkbox'});
+  estimateInput.checked=order.estimate===true;
+  const sumTotal=el('b'),sumDep=el('b'),sumRest=el('b');
+  const costSummary=el('div',{class:'cost-summary'},
+    el('div',null,el('span',{text:'جمع کل'}),sumTotal),
+    el('div',null,el('span',{text:'بیعانه'}),sumDep),
+    el('div',{class:'rest'},el('span',{text:'مانده قابل پرداخت'}),sumRest)
+  );
+  const costErr=el('p',{class:'field-error',role:'alert',hidden:true});
+  function recalcCosts(){
+    let total=0;
+    costRows.querySelectorAll('.cost-row').forEach(r=>{
+      const a=parseMoney(r.querySelector('.cost-amount').value);
+      if(!isNaN(a))total+=a;
+    });
+    const dep=parseMoney(depositInput.value);
+    const depVal=isNaN(dep)?0:dep;
+    const settled=settledInput.checked;
+    sumTotal.textContent=fmtToman(total);
+    sumDep.textContent=fmtToman(depVal);
+    sumRest.textContent=settled?'تسویه‌شده':fmtToman(Math.max(0,total-depVal));
+  }
+  costRows.addEventListener('input',recalcCosts);
+  depositInput.addEventListener('input',recalcCosts);
+  settledInput.addEventListener('change',recalcCosts);
+  const costSaveBtn=el('button',{type:'button',class:'btn btn-primary btn-block',onclick:()=>{
+    const rows=Array.from(costRows.querySelectorAll('.cost-row'));
+    const newCosts=[];let bad=false;
+    for(const r of rows){
+      const label=r.querySelector('.cost-label').value.trim();
+      const raw=r.querySelector('.cost-amount').value;
+      const amt=parseMoney(raw);
+      if(isNaN(amt)||amt<0){bad=true;break;}
+      if(!label&&amt===0)continue;
+      if(!label){bad=true;break;}
+      if(amt>0)newCosts.push({label:label,amount:amt});
+    }
+    if(bad){costErr.textContent='هر ردیف هزینه باید شرح و مبلغ عددی داشته باشد.';costErr.hidden=false;return;}
+    const dep=parseMoney(depositInput.value);
+    if(isNaN(dep)||dep<0){costErr.textContent='مبلغ بیعانه باید عدد باشد.';costErr.hidden=false;return;}
+    costErr.hidden=true;
+    order.costs=newCosts;
+    order.deposit=dep;
+    order.settled=settledInput.checked;
+    order.estimate=estimateInput.checked;
+    saveStore();
+    renderAdminList();
+    renderUpdateCard();
+    if(shownCode)doTrack(shownCode,true);
+    toast('هزینه‌ها و وضعیت تسویه ذخیره شد');
+  }},'ذخیرهٔ هزینه‌ها و تسویه');
+  recalcCosts();
+
+  /* message & actions */
+  const smsBox=el('textarea',{class:'sms-box',id:'smsBox',readonly:true,'aria-label':'متن پیام آماده برای مشتری'});
+  const smsLink=el('a',{class:'btn btn-ghost btn-sm',href:'sms:'+order.mobile},icon('message'),'ارسال پیامک');
+  const waLink=el('a',{class:'btn btn-ghost btn-sm',href:'https://wa.me/'+waNumber(order.mobile),target:'_blank',rel:'noopener'},icon('chat'),'واتساپ');
+  function refreshMessage(){
+    const msg=buildMessage(order,parseInt(sel.value,10));
+    smsBox.value=msg;
+    smsLink.setAttribute('href','sms:'+order.mobile+'?body='+encodeURIComponent(msg));
+    waLink.setAttribute('href','https://wa.me/'+waNumber(order.mobile)+'?text='+encodeURIComponent(msg));
+  }
+  sel.addEventListener('change',refreshMessage);
+  refreshMessage();
+
+  body.append(
     el('div',{class:'field'},el('label',{for:'statusSelect',text:'وضعیت جدید'}),sel),
     el('div',{class:'field',style:'margin-top:10px'},el('label',{for:'statusNote',text:'توضیح برای مشتری (اختیاری)'}),noteInput),
-    errP,
-    saveBtn,
-    el('label',{class:'sub-label',for:'smsBox',text:'متن پیامک آماده برای مشتری'}),
-    smsBox,
-    el('div',{class:'sms-actions'},
-      el('button',{type:'button',class:'btn btn-ghost',onclick:async()=>{
-        const ok=await copyText(smsBox.value);
-        toast(ok?'متن پیامک کپی شد':'کپی نشد؛ متن را دستی انتخاب کنید');
-      }},'کپی متن پیامک'),
-      el('button',{type:'button',class:'btn btn-ghost',onclick:()=>{
-        const pa=$('#printArea');
-        pa.replaceChildren(
-          el('div',{class:'pa-title',text:'متن پیامک مشتری — '+shop+' · کد پیگیری '+faDigits(order.code)}),
-          el('div',{class:'pa-body',text:smsBox.value}),
-          el('div',{class:'pa-foot',text:'ارتباط: ehsaneramaroon@gmail.com'})
-        );
-        try{window.print();}catch(e){toast('چاپ در این محیط ممکن نیست');}
-      }},'چاپ پیامک')
+    statusErr,
+    statusBtn,
+    el('div',{class:'sub-block'},
+      el('span',{class:'sub-label',style:'margin-top:0',text:'ویرایش ریز هزینه‌ها و تسویه'}),
+      costRows,
+      addRowBtn,
+      el('div',{class:'field',style:'margin-top:10px'},el('label',{for:'editDeposit',text:'بیعانهٔ دریافتی (تومان)'}),depositInput),
+      el('label',{class:'check-row',for:'editSettled'},settledInput,el('span',{text:'تسویه شد (مانده صفر)'})),
+      el('label',{class:'check-row',for:'editEstimate'},estimateInput,el('span',{text:'مبالغ فعلی تخمینی است'})),
+      costSummary,
+      costErr,
+      costSaveBtn
+    ),
+    el('div',{class:'sub-block'},
+      el('span',{class:'sub-label',style:'margin-top:0',text:'پیام آماده برای مشتری (کد + لینک پیگیری + مانده + نشانی)'}),
+      smsBox,
+      el('div',{class:'sms-actions'},
+        el('button',{type:'button',class:'btn btn-ghost btn-sm',onclick:async()=>{const ok=await copyText(smsBox.value);toast(ok?'متن پیام کپی شد':'کپی نشد؛ متن را دستی انتخاب کنید');}},icon('copy'),'کپی پیام'),
+        smsLink,
+        waLink,
+        el('button',{type:'button',class:'btn btn-ghost btn-sm',onclick:async()=>{const ok=await copyText(trackingUrl(order));toast(ok?'لینک پیگیری کپی شد':'کپی نشد');}},icon('copy'),'کپی لینک'),
+        el('button',{type:'button',class:'btn btn-primary btn-sm',onclick:()=>openReceipt(order.code)},icon('printer'),'قبض پذیرش')
+      )
     )
   );
 }
@@ -886,95 +1604,132 @@ function renderAdmin(){
   renderUpdateCard();
 }
 
-/* new order */
-newOrderForm.addEventListener('submit',e=>{
-  e.preventDefault();
-  newOrderError.hidden=true;newOrderResult.hidden=true;
-  const customer=$('#newCustomer').value.trim();
-  const item=$('#newItem').value.trim();
-  const title=$('#newTitle').value.trim();
-  const parts=parseMoney($('#newParts').value);
-  const fee=parseMoney($('#newFee').value);
-  const deposit=parseMoney($('#newDeposit').value);
-  function fail(msg){newOrderError.textContent=msg;newOrderError.hidden=false;}
-  if(!customer){fail('نام مشتری را وارد کنید.');$('#newCustomer').focus();return;}
-  if(!item){fail('نام کالا یا دستگاه را وارد کنید.');$('#newItem').focus();return;}
-  if(!title){fail('شرح سفارش یا مشکل را وارد کنید.');$('#newTitle').focus();return;}
-  if(isNaN(parts)||isNaN(fee)||isNaN(deposit)){fail('مبالغ باید فقط عدد باشند (به تومان).');return;}
-  const costs=[];
-  if(parts>0)costs.push({label:'قطعات / اقلام',amount:parts});
-  if(fee>0)costs.push({label:'اجرت',amount:fee});
-  const total=parts+fee;
-  if(deposit>total&&total>0){fail('بیعانه نمی‌تواند بیشتر از جمع هزینه باشد.');return;}
-  const now=new Date().toISOString();
-  const order={
-    code:nextCode(),customer:customer,item:item,title:title,step:0,deposit:Math.min(deposit,total||deposit),
-    due:new Date(Date.now()+48*3600e3).toISOString(),estimate:false,costs:costs,createdAt:now,
-    timeline:[{step:0,at:now,note:'سفارش در پذیرش ثبت شد.'}]
-  };
-  store[type].push(order);
-  saveStore();
-  adminSelected=order.code;
-  newOrderForm.reset();
-  renderQuickChips();
-  renderAdminList();
-  renderUpdateCard();
-  newOrderResult.hidden=false;
-  newOrderResult.replaceChildren(
-    el('div',{class:'success-head',text:'سفارش ثبت شد — کد پیگیری مشتری:'}),
-    el('div',{class:'success-code',text:faDigits(order.code)}),
-    el('div',{class:'success-actions'},
-      el('button',{type:'button',class:'btn btn-ghost',onclick:async()=>{
-        const ok=await copyText(order.code);toast(ok?'کد پیگیری کپی شد':'کپی نشد');
-      }},'کپی کد'),
-      el('button',{type:'button',class:'btn btn-ghost',onclick:async()=>{
-        const ok=await copyText(buildSms(order,0));toast(ok?'متن پیامک کپی شد':'کپی نشد');
-      }},'کپی متن پیامک')
-    )
-  );
-  newOrderResult.scrollIntoView({behavior:'smooth',block:'nearest'});
-  toast('سفارش جدید با کد '+faDigits(order.code)+' ثبت شد');
-});
-['newParts','newFee','newDeposit'].forEach(id=>{
-  const inp=$('#'+id);
-  inp.addEventListener('input',()=>{newOrderError.hidden=true;});
-});
-
-resetBtn.addEventListener('click',()=>{
-  const label=PRESETS[type].label;
-  if(!window.confirm('سفارش‌های نمونهٔ «'+label+'» به حالت اولیه برمی‌گردد. ادامه می‌دهید؟'))return;
-  store[type]=seedType(type);
-  saveStore();
-  adminSelected=null;
-  newOrderResult.hidden=true;
-  renderQuickChips();
-  renderAdmin();
-  doTrack('1042',true);
-  toast('داده‌های نمونه بازگردانی شد');
-});
-
-/* tabs */
-function setTab(tab){
-  currentTab=tab;
-  const isC=tab==='customer';
-  tabCustomer.classList.toggle('active',isC);
-  tabAdmin.classList.toggle('active',!isC);
-  tabCustomer.setAttribute('aria-selected',isC?'true':'false');
-  tabAdmin.setAttribute('aria-selected',!isC?'true':'false');
-  customerView.hidden=!isC;
-  adminView.hidden=isC;
-  if(!isC)renderAdmin();
-  else if(shownCode)doTrack(shownCode,true);
+/* ---------- receipt modal ---------- */
+function receiptOrder(){return store[type].find(o=>o.code===receiptOrderCode)||null;}
+function setReceiptMode(mode){
+  receiptMode=mode;
+  receiptModal.classList.toggle('mode-80',mode==='80');
+  receiptModal.classList.toggle('mode-a5',mode==='a5');
+  mode80Btn.classList.toggle('active',mode==='80');
+  modeA5Btn.classList.toggle('active',mode==='a5');
+  receiptSheet.className='receipt';
 }
-tabCustomer.addEventListener('click',()=>setTab('customer'));
-tabAdmin.addEventListener('click',()=>setTab('admin'));
+function rcRow(label,value,cls){
+  return el('div',{class:'rc-row'+(cls?' '+cls:'')},el('span',{text:label}),el('span',{text:value}));
+}
+function buildReceipt(order){
+  const P=PRESETS[type],n=P.steps.length;
+  const total=orderTotal(order),dep=Number(order.deposit)||0,rest=orderRest(order);
+  const url=trackingUrl(order);
+  const sheet=el('div',{class:'receipt'});
+  sheet.append(el('div',{class:'rc-head'},
+    el('span',{class:'rc-shop',text:shop}),
+    el('span',{class:'rc-type',text:'قبض پذیرش کالا'}),
+    el('span',{class:'rc-sub',text:P.label+' · '+P.hours})
+  ));
+  const qrBox=el('div',{class:'rc-qr'});
+  try{qrBox.append(renderQRSVG(url,'کد QR پیگیری سفارش'));}catch(e){qrBox.append(el('span',{text:'QR'}));}
+  sheet.append(el('div',{class:'rc-top'},
+    el('div',null,
+      el('div',{class:'rc-code-label',text:'کد پیگیری'}),
+      el('div',{class:'rc-code',text:faDigits(order.code)}),
+      el('div',{class:'rc-date',text:'تاریخ پذیرش: '+jDateTimeStr(dt(order.createdAt))}),
+      el('div',{class:'rc-date',text:'وضعیت فعلی: '+P.steps[order.step].label})
+    ),
+    qrBox
+  ));
+  sheet.append(el('div',{class:'rc-sec'},
+    el('div',{class:'rc-sec-title',text:'مشخصات'}),
+    rcRow('مشتری',order.customer),
+    rcRow('موبایل',fmtMobile(order.mobile)),
+    rcRow('کالا / دستگاه',order.item),
+    rcRow('شرح سفارش',order.title)
+  ));
+  if(order.note)sheet.append(el('div',{class:'rc-sec'},el('div',{class:'rc-sec-title',text:'توضیح پذیرش / لوازم همراه'}),el('div',{class:'rc-row'},el('span',{text:order.note}))));
+  const costSec=el('div',{class:'rc-sec'},el('div',{class:'rc-sec-title',text:'هزینه‌ها'+(order.estimate?' (تخمین اولیه)':'')}));
+  if(order.costs.length===0)costSec.append(rcRow('هزینه‌ای ثبت نشده',fmtToman(0)));
+  order.costs.forEach(c=>costSec.append(rcRow(c.label||'هزینه',fmtToman(c.amount))));
+  costSec.append(rcRow('جمع کل',fmtToman(total),'rc-total'));
+  if(order.settled||order.step===n-1){
+    costSec.append(rcRow('وضعیت پرداخت','تسویه‌شده'));
+  }else{
+    costSec.append(rcRow('بیعانهٔ دریافتی',fmtToman(dep)));
+    costSec.append(rcRow('مانده قابل پرداخت',fmtToman(rest),'rc-rest'));
+  }
+  sheet.append(costSec);
+  sheet.append(el('div',{class:'rc-terms'},
+    'برای دیدن مراحل کار و ریز هزینه، کد QR بالا را اسکن کنید یا کد پیگیری را در صفحهٔ پیگیری وارد کنید.',
+    el('div',{class:'rc-url',text:url})
+  ));
+  if(order.step===n-1){
+    sheet.append(el('div',{class:'rc-terms',text:'این سفارش تحویل شده است.'}));
+  }else{
+    sheet.append(el('div',{class:'rc-terms',text:'شرایط نگهداری: کالا تا ۳۰ روز پس از اعلام آماده‌به‌تحویل در مغازه نگهداری می‌شود. برای تحویل، همین قبض یا کد پیگیری را همراه داشته باشید.'}));
+  }
+  return sheet;
+}
+let receiptQrWrap=null;
+function renderReceipt(){
+  const order=receiptOrder();
+  if(!order)return;
+  setReceiptMode(receiptMode);
+  receiptSheet.replaceChildren();
+  receiptSheet.className='receipt';
+  /* buildReceipt returns a div.receipt; use its children inside receiptSheet */
+  /* (kept as separate container so print clone has a single .receipt root) */
+  const built=buildReceipt(order);
+  while(built.firstChild)receiptSheet.append(built.firstChild);
+  const msg=buildMessage(order);
+  receiptSms.setAttribute('href','sms:'+order.mobile+'?body='+encodeURIComponent(msg));
+  receiptWa.setAttribute('href','https://wa.me/'+waNumber(order.mobile)+'?text='+encodeURIComponent(msg));
+}
+function openReceipt(code){
+  const o=store[type].find(x=>x.code===code);
+  if(!o)return;
+  receiptOrderCode=code;
+  receiptMode='80';
+  renderReceipt();
+  receiptModal.hidden=false;
+  document.body.classList.add('modal-open');
+  try{receiptPrint.focus();}catch(e){}
+}
+function closeReceipt(){
+  receiptModal.hidden=true;
+  document.body.classList.remove('modal-open');
+}
+mode80Btn.addEventListener('click',()=>{setReceiptMode('80');});
+modeA5Btn.addEventListener('click',()=>{setReceiptMode('a5');});
+receiptClose.addEventListener('click',closeReceipt);
+receiptClose2.addEventListener('click',closeReceipt);
+receiptModal.addEventListener('click',e=>{if(e.target===receiptModal)closeReceipt();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!receiptModal.hidden)closeReceipt();});
+receiptPrint.addEventListener('click',()=>{
+  const order=receiptOrder();
+  if(!order)return;
+  const pa=$('#printArea');
+  pa.replaceChildren();
+  const built=buildReceipt(order);
+  const clone=built.cloneNode(true);
+  clone.className='receipt';
+  pa.append(clone);
+  pa.classList.remove('mode-80','mode-a5');
+  pa.classList.add('mode-'+(receiptMode==='80'?'80':'a5'));
+  const ps=$('#pageStyle');
+  ps.textContent=receiptMode==='80'?'@page{size:80mm 200mm;margin:3mm}':'@page{size:A5;margin:10mm}';
+  try{window.print();}catch(e){toast('چاپ در این محیط ممکن است');}
+});
 
-/* init */
+/* ---------- init ---------- */
 renderHeader();
 renderQuickChips();
 updateUrl();
-doTrack('1042',true);
-setTab('customer');
+if(initialCode!==null&&String(initialCode).trim()!==''){
+  codeInput.value=faDigits(String(initialCode).trim());
+  doTrack(initialCode,true);
+}else{
+  doTrack('1042',true);
+}
+showCustomerView();
 
 })();
 </script>
