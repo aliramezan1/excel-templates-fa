@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ویترین زندهٔ ابزارهای کسب‌وکار — ۱۱ دموی تعاملی فارسی</title>
+<meta name="description" content="۱۱ دموی زنده و تعاملی برای کسب‌وکارهای کوچک: پیگیری سفارش، رزرو نوبت QR، محاسبه‌گر قیمت، ربات صورت‌جلسه، رادار رقبا، تمیزساز اکسل، سئوی صفحهٔ محصول و کتابخانهٔ پرامپت فارسی — همین‌جا و بدون ثبت‌نام امتحان کنید.">
+<meta name="theme-color" content="#05201b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3b32'/%3E%3Crect x='12' y='12' width='40' height='40' rx='6' fill='none' stroke='%23f5c542' stroke-width='4'/%3E%3Cpath d='M12 26h40M12 38h40M26 12v40' stroke='%23f5c542' stroke-width='4'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ویترین زندهٔ ابزارهای کسب‌وکار — ۱۱ دموی تعاملی فارسی">
+<meta property="og:description" content="۸ ابزار تازه و ۳ دموی قبلی: همه را همین‌جا در مرورگر امتحان کنید؛ بدون ثبت‌نام و بدون نصب.">
+<meta property="og:url" content="https://aliramezan1.github.io/excel-templates-fa/suite/">
+<meta property="og:image" content="https://aliramezan1.github.io/excel-templates-fa/assets/banner-bundle-fa.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2)format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2)format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2)format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-ExtraBold.woff2)format("woff2");font-weight:800;font-style:normal;font-display:swap}
+:root{
+  --ink:#05201b; --pine:#0b3b32; --pine-2:#0e463b;
+  --gold:#f5c542; --gold-2:#ffe08a;
+  --text:#eaf3f0; --muted:#a9c0ba; --faint:#7f9a93;
+  --line:rgba(255,255,255,.08); --line-gold:rgba(245,197,66,.32);
+  --card:rgba(255,255,255,.045);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; color:var(--text);
+  font-family:Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif;
+  font-size:16px; line-height:1.85; -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(55% 38% at 88% -4%, rgba(245,197,66,.13), transparent 62%),
+    radial-gradient(48% 34% at 8% 10%, rgba(14,70,59,.85), transparent 70%),
+    var(--ink);
+  background-repeat:no-repeat;
+}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.skip{position:absolute;right:-9999px}
+.skip:focus{right:12px;top:12px;z-index:99;background:var(--gold);color:var(--ink);padding:8px 14px;border-radius:10px;font-weight:700}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(5,32,27,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:.98rem;letter-spacing:-.01em}
+.brand .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(145deg,var(--gold),#d9a520);display:grid;place-items:center;color:var(--ink);font-weight:800;font-size:1rem;box-shadow:0 4px 14px -6px rgba(245,197,66,.7)}
+.top-nav{display:flex;align-items:center;gap:6px}
+.top-nav a{text-decoration:none;font-size:.86rem;color:var(--muted);padding:7px 11px;border-radius:9px;white-space:nowrap}
+.top-nav a:hover{color:var(--gold-2);background:rgba(255,255,255,.05)}
+.top-nav a.home{border:1px solid var(--line);color:var(--text)}
+@media(max-width:620px){ .top-nav a.sec{display:none} }
+
+/* hero */
+.hero{padding:38px 0 6px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:500;color:var(--gold-2);background:rgba(245,197,66,.1);border:1px solid var(--line-gold);border-radius:999px;padding:5px 13px}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(245,197,66,.18)}
+h1{font-size:clamp(1.62rem,6.4vw,2.65rem);line-height:1.45;font-weight:800;margin:14px 0 0;color:#fff;letter-spacing:-.01em}
+h1 .hl{color:var(--gold)}
+.lead{color:var(--muted);font-size:clamp(.94rem,3.5vw,1.05rem);max-width:650px;margin:12px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.stat{display:flex;align-items:baseline;gap:6px;font-size:.84rem;color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:12px;padding:7px 12px}
+.stat b{color:#fff;font-weight:800;font-size:.98rem}
+
+/* sections */
+section{padding:34px 0 4px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.eyebrow{font-size:.76rem;font-weight:700;color:var(--gold);letter-spacing:.02em;margin:0 0 2px}
+h2{font-size:clamp(1.28rem,4.8vw,1.72rem);font-weight:800;color:#fff;margin:0;line-height:1.5}
+.sec-sub{color:var(--faint);font-size:.86rem;margin:5px 0 0}
+
+/* cards */
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){ .grid{grid-template-columns:repeat(2,1fr)} }
+@media(min-width:980px){ .grid.fresh{grid-template-columns:repeat(3,1fr)} }
+.card{
+  position:relative;display:flex;flex-direction:column;gap:8px;
+  padding:18px 18px 15px;border-radius:18px;text-decoration:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.062),rgba(255,255,255,.022));
+  border:1px solid var(--line);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;
+  overflow:hidden;isolation:isolate;
+}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .18s ease;background:radial-gradient(80% 60% at 90% 0%,rgba(245,197,66,.14),transparent 65%)}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--line-gold);box-shadow:0 18px 34px -22px rgba(0,0,0,.9),0 0 0 1px rgba(245,197,66,.12);outline:none}
+.card:hover::before,.card:focus-visible::before{opacity:1}
+.card-top{display:flex;align-items:center;gap:12px}
+.ico{flex:0 0 44px;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:linear-gradient(160deg,rgba(245,197,66,.18),rgba(245,197,66,.05));border:1px solid var(--line-gold)}
+.card h3{font-size:1rem;font-weight:700;color:#fff;margin:0;line-height:1.55}
+.card .tag{display:inline-block;font-size:.7rem;color:var(--gold-2);background:rgba(245,197,66,.08);border:1px solid rgba(245,197,66,.18);border-radius:999px;padding:1px 9px;margin-top:3px}
+.card p{color:var(--muted);font-size:.88rem;line-height:1.85;margin:2px 0 0;flex:1}
+.card .more{display:flex;align-items:center;gap:6px;color:var(--gold);font-size:.85rem;font-weight:700;margin-top:4px}
+.card .more svg{width:15px;height:15px;transition:transform .18s ease}
+.card:hover .more svg{transform:translateX(-4px)}
+.card.old{background:linear-gradient(180deg,rgba(14,70,59,.42),rgba(255,255,255,.02))}
+
+/* packages */
+.packs{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){ .packs{grid-template-columns:repeat(2,1fr)} }
+.pack{position:relative;padding:20px;border-radius:18px;background:linear-gradient(165deg,rgba(245,197,66,.1),rgba(255,255,255,.03) 55%);border:1px solid rgba(245,197,66,.24)}
+.pack h3{font-size:1.03rem;font-weight:800;color:#fff;margin:0 0 6px;line-height:1.6}
+.pack p{color:var(--muted);font-size:.88rem;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.chip{font-size:.74rem;font-weight:500;color:var(--gold-2);border:1px solid var(--line-gold);background:rgba(245,197,66,.08);border-radius:8px;padding:3px 9px;direction:ltr}
+.chip.fa{direction:rtl}
+
+/* cta */
+.cta-box{margin-top:16px;padding:22px 20px;border-radius:20px;text-align:center;background:linear-gradient(180deg,rgba(245,197,66,.12),rgba(245,197,66,.04));border:1px solid rgba(245,197,66,.3)}
+.cta-box p{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--ink);font-weight:800;font-size:.96rem;padding:13px 26px;border-radius:14px;box-shadow:0 14px 30px -14px rgba(245,197,66,.65);transition:transform .16s ease,box-shadow .16s ease;max-width:100%}
+.cta:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px rgba(245,197,66,.75)}
+.cta svg{width:18px;height:18px;flex:0 0 18px}
+.cta-note{display:block;color:var(--faint);font-size:.76rem;margin-top:10px}
+
+/* footer */
+footer{margin-top:44px;border-top:1px solid var(--line);background:rgba(0,0,0,.16)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:22px 0 30px;color:var(--faint);font-size:.8rem}
+.foot a{color:var(--muted);text-decoration:none}
+.foot a:hover{color:var(--gold-2)}
+@media(prefers-reduced-motion:reduce){ *{transition:none!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">پرش به محتوای اصلی</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./" aria-label="ویترین زندهٔ ابزارهای کسب‌وکار">
+      <span class="mark" aria-hidden="true">و</span>
+      <span>ویترین زندهٔ ابزارها</span>
+    </a>
+    <nav class="top-nav" aria-label="فهرست صفحه">
+      <a class="sec" href="#fresh">ابزارهای تازه</a>
+      <a class="sec" href="#earlier">دموهای قبلی</a>
+      <a class="sec" href="#packs">پکیج‌های سند</a>
+      <a class="home" href="../">صفحهٔ اصلی</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero" aria-label="معرفی">
+      <span class="pill"><span class="dot" aria-hidden="true"></span>دموی زنده و تعاملی • دی ۱۴۰۵</span>
+      <h1>ابزارهای آنلاین کسب‌وکار را <span class="hl">همین‌جا امتحان کنید</span></h1>
+      <p class="lead">۱۱ دموی فارسی و راست‌چین برای فروشگاه‌ها، کلینیک‌ها و اصناف: ۸ ابزار تازه و ۳ دموی قبلی. بدون ثبت‌نام و بدون نصب — روی هر کارت بزنید و همان لحظه با دادهٔ نمونه کارش را ببینید.</p>
+      <div class="stats">
+        <span class="stat"><b>۸</b> ابزار تازه</span>
+        <span class="stat"><b>۳</b> دموی قبلی</span>
+        <span class="stat"><b>۲</b> پکیج سند آماده</span>
+        <span class="stat"><b>۰</b> ثبت‌نام</span>
+      </div>
+    </section>
+
+    <section id="fresh" aria-labelledby="fresh-h">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">تازه‌ها</p>
+          <h2 id="fresh-h">۸ ابزار تازه</h2>
+          <p class="sec-sub">دموهای تعاملی که همین حالا می‌شود امتحان کرد</p>
+        </div>
+      </div>
+      <div class="grid fresh">
+
+        <a class="card" href="order-tracker/" target="_blank" rel="noopener" aria-label="مشاهدهٔ دموی پیگیری سفارش و تعمیرگاه">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true">📦</span>
+            <div><h3>پیگیری سفارش و تعمیرگاه</h3><span class="tag">فروشگاه موبایل</span></div>
+          </div>
+          <p>مشتری با کد پیگیری وضعیت سفارش، مراحل پیشرفت و ریز هزینه‌ها را می‌بیند؛ مدیر هم سفارش تازه ثبت می‌کند و پیامک آماده می‌گیرد.</p>
+          <span class="more">مشاهدهٔ دموی زنده <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+        </a>
+
+        <a class="card" href="qr-booking/" target="_blank" rel="noopener" aria-label="مشاهدهٔ دموی رزرو نوبت با کد QR">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true">📅</span>
+            <div><h3>رزرو نوبت با کد QR</h3><span class="tag">کلینیک، آرایشگاه، کارواش</span></div>
+          </div>
+          <p>انتخاب خدمت، روز و ساعت، بلیت QR برای مشتری و صف نوبت‌های امروز برای مدیر — بدون تماس تلفنی و بدون دفتر کاغذی.</p>
+          <span class="more">مشاهدهٔ دموی زنده <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+        </a>
+
+        <a class="card" href="trade-calc/" target="_blank" rel="noopener" aria-label="مشاهدهٔ دموی محاسبه‌گر قیمت اصناف فنی">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true">🧮</span>
+            <div><h3>محاسبه‌گر قیمت اصناف فنی</h3><span class="tag">کابینت، پرده، شیشه، بنر</span></div>
+          </div>
+          <p>قیمت کابینت، پرده، شیشهٔ دوجداره و چاپ بنر زنده حساب می‌شود؛ ریز اقلام، پیش‌فاکتور قابل چاپ و متن آمادهٔ کپی دارد.</p>
+          <span class="more">مشاهدهٔ دموی زنده <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+        </a>
+
+        <a class="card" href="voice-minutes/" target="_blank" rel="noopener" aria-label="مشاهدهٔ دموی ربات ویس به صورت‌جلسه">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true">🎙️</span>
+            <div><h3>ربات ویس به صورت‌جلسه</h3><span class="tag">جلسه و گزارش</span></div>
+          </div>
+          <p>متن پیاده‌شدهٔ جلسه را جای‌گذاری کن تا خلاصه، تصمیم‌ها و جدول تسک‌ها با مسئول و مهلت در چند لحظه ساخته شود.</p>
+          <span class="more">مشاهدهٔ دموی زنده <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+        </a>
+
+        <a class="card" href="competitor-radar/" target="_blank" rel="noopener" aria-label="مشاهدهٔ دموی رادار رقبا">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true">📡</span>
+            <div><h3>رادار رقبا — پایش هفتگی</h3><span class="tag">بازاریابی و قیمت</span></div>
+          </div>
+          <p>کاهش قیمت رقبا، کدهای تخفیف سنگین و پست‌های وایرال را در یک داشبورد ببین؛ فیلترها را عوض کن و هشدارها را دریافت کن.</p>
+          <span class="more">مشاهدهٔ دموی زنده <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+        </a>
+
+        <a class="card" href="excel-cleaner/" target="_blank" rel="noopener" aria-label="مشاهدهٔ دموی تمیزساز اکسل و بانک شماره مشتریان">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true">🧹</span>
+            <div><h3>تمیزساز اکسل و بانک شماره</h3><span class="tag">اکسل و مشتریان</span></div>
+          </div>
+          <p>فهرست آشفتهٔ شماره‌ها را بریز یا CSV آپلود کن: موبایل‌ها یکسان می‌شوند، تکراری‌ها حذف می‌شوند و ي/ك عربی اصلاح می‌شود.</p>
+          <span class="more">مشاهدهٔ دموی زنده <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+        </a>
+
+        <a class="card" href="product-seo/" target="_blank" rel="noopener" aria-label="مشاهدهٔ دموی ممیزی و بازنویسی صفحهٔ محصول">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true">🔎</span>
+            <div><h3>ممیزی و بازنویسی صفحهٔ محصول</h3><span class="tag">سئوی فروشگاه</span></div>
+          </div>
+          <p>سه نمونهٔ واقعی «قبل/بعد» برای دیجی‌کالا و باسلام، به‌همراه ابزار امتیازدهی زندهٔ عنوان و توضیحات با کلیدواژه و دعوت به اقدام.</p>
+          <span class="more">مشاهدهٔ دموی زنده <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+        </a>
+
+        <a class="card" href="prompt-library/" target="_blank" rel="noopener" aria-label="مشاهدهٔ دموی کتابخانهٔ پرامپت‌های فارسی تیم کوچک">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true">💬</span>
+            <div><h3>کتابخانهٔ پرامپت‌های فارسی</h3><span class="tag">هوش مصنوعی برای تیم کوچک</span></div>
+          </div>
+          <p>۳۰ پرامپت آماده برای فروش، پشتیبانی، حسابداری، گزارش مدیریتی و قرارداد؛ جست‌وجو کن، جای‌نگهدارها را پر کن و یک‌کلیکی کپی بگیر.</p>
+          <span class="more">مشاهدهٔ دموی زنده <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+        </a>
+
+      </div>
+    </section>
+
+    <section id="earlier" aria-labelledby="earlier-h">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">از قبل زنده</p>
+          <h2 id="earlier-h">۳ دموی قبلی</h2>
+          <p class="sec-sub">روی همین سایت و آمادهٔ امتحان</p>
+        </div>
+      </div>
+      <div class="grid">
+
+        <a class="card old" href="../qr-catalog/" target="_blank" rel="noopener" aria-label="مشاهدهٔ دموی کاتالوگ آنلاین QR">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true">🏷️</span>
+            <div><h3>کاتالوگ آنلاین QR — روشنایی آرام</h3><span class="tag">کاتالوگ محصول</span></div>
+          </div>
+          <p>کاتالوگ محصول با قیمت، سبد و فاکتور، حالت فروشنده، شخصی‌سازی با لینک و خروجی PNG برای اشتراک در واتساپ و تلگرام.</p>
+          <span class="more">مشاهدهٔ دموی زنده <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+        </a>
+
+        <a class="card old" href="../installment-calc/" target="_blank" rel="noopener" aria-label="مشاهدهٔ دموی محاسبه‌گر اقساط و چک صیادی">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true">📑</span>
+            <div><h3>محاسبه‌گر آنلاین اقساط و چک صیادی</h3><span class="tag">فروش اقساطی</span></div>
+          </div>
+          <p>جدول اقساط با تقویم شمسی، محاسبهٔ مبلغ چک صیادی، پیش‌فاکتور قابل کپی و خروجی PNG — با شخصی‌سازی نام فروشگاه.</p>
+          <span class="more">مشاهدهٔ دموی زنده <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+        </a>
+
+        <a class="card old" href="../tg-bot-demo/" target="_blank" rel="noopener" aria-label="مشاهدهٔ دموی ربات سفارش‌گیر تلگرام">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true">✈️</span>
+            <div><h3>ربات سفارش‌گیر و لیست قیمت روز تلگرام</h3><span class="tag">فروش در تلگرام</span></div>
+          </div>
+          <p>شبیه‌ساز چت تلگرام: لیست قیمت امروز، سبد خرید، ثبت سفارش با شماره کارت و اعلان لحظه‌ای مدیر؛ تغییر قیمت با دستور /price.</p>
+          <span class="more">مشاهدهٔ دموی زنده <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+        </a>
+
+      </div>
+    </section>
+
+    <section id="packs" aria-labelledby="packs-h">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">فایل‌های آمادهٔ فروش</p>
+          <h2 id="packs-h">۲ پکیج سند آماده</h2>
+          <p class="sec-sub">فایل Word، PDF و اکسل — برای فروش و ارائه به مشتری</p>
+        </div>
+      </div>
+      <div class="packs">
+
+        <div class="pack">
+          <h3>دفترچهٔ قرارداد و فرم‌های آمادهٔ اصناف</h3>
+          <p>۵ قالب حقوقی کاربردی با راهنمای تکمیل و چک‌لیست پیش از امضا: قرارداد خدمات دیجیتال، فروش اقساطی کالا با جدول ۱۲ چک صیادی، صورت‌جلسهٔ تحویل کار، رسید دریافت کالا برای تعمیر و قرارداد بازاریاب پورسانتی.</p>
+          <div class="chips"><span class="chip">Word</span><span class="chip">PDF</span><span class="chip fa">۵ قالب حقوقی</span></div>
+        </div>
+
+        <div class="pack">
+          <h3>پکیج پروپوزال و Pitch Deck + مدل مالی اکسل</h3>
+          <p>قالب ۸ اسلایدی ۱۶:۹ با یادداشت سخنران برای مناقصه و جذب سرمایه، پیش‌نمایش PDF و مدل مالی ۱۲ ماههٔ اکسل (فروردین تا اسفند) با ۲۷۹ فرمول زنده، نقطهٔ سربه‌سر و سه سناریو.</p>
+          <div class="chips"><span class="chip">PowerPoint</span><span class="chip">PDF</span><span class="chip">Excel ۱۲ ماهه</span></div>
+        </div>
+
+      </div>
+
+      <div class="cta-box">
+        <p>سفارش پکیج، نسخهٔ اختصاصی با نام کسب‌وکار شما، یا ساخت نسخهٔ سفارشی هر دمو — فقط با ایمیل.</p>
+        <a class="cta" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D9%BE%DA%A9%DB%8C%D8%AC%20%D8%A7%D8%B2%20%D9%88%DB%8C%D8%AA%D8%B1%DB%8C%D9%86%20%D8%B2%D9%86%D8%AF%D9%87">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+          <span>درخواست با ایمیل: ehsaneramaroon@gmail.com</span>
+        </a>
+        <span class="cta-note">در پیام ایمیل، نام پکیج یا دموی موردنظر را بنویسید تا فایل‌ها برایتان ارسال شود.</span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>ویترین زندهٔ ابزارهای کسب‌وکار • دی ۱۴۰۵</span>
+    <span>همهٔ دموها در مرورگر خودِ شما اجرا می‌شوند • <a href="../">صفحهٔ اصلی</a></span>
+  </div>
+</footer>
+</body>
+</html>
