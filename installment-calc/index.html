@@ -4,13 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>محاسبه‌گر آنلاین اقساط و چک صیادی</title>
-<meta name="description" content="محاسبه‌گر آنلاین اقساط و چک صیادی: محاسبهٔ زندهٔ قسط ماهانه، سود روی مانده یا مضربی، جدول سررسید شمسی چک‌ها، خروجی متن پیش‌فاکتور و عکس PNG برای فروشگاه‌ها.">
+<meta name="description" content="محاسبه‌گر آنلاین اقساط و چک صیادی برای فروشگاه‌ها: سود ثابت بازاری یا سود روی مانده، گرد کردن چک به ۵۰ یا ۱۰۰ هزار تومان، فاصلهٔ چک ۱ تا ۳ ماه، تاریخ شمسی خودکار، پرش از جمعه و نوروز، معادل ریالی و به حروف، خروجی PNG و متن پیش‌فاکتور.">
 <meta name="theme-color" content="#faf6ef">
 <meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="اقساط و چک">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f1a14'/%3E%3Crect x='18' y='11' width='28' height='42' rx='7' fill='none' stroke='%23f5c542' stroke-width='4'/%3E%3Cpath d='M25 21h14M25 31h5M34 31h5M25 41h5M34 41h5' stroke='%23f5c542' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="محاسبه‌گر آنلاین اقساط و چک صیادی">
-<meta property="og:description" content="مبلغ، پیش‌پرداخت و نرخ سود را وارد کنید؛ جدول اقساط و سررسید چک‌ها همان لحظه ساخته می‌شود.">
+<meta property="og:description" content="مبلغ، پیش‌پرداخت و نرخ سود را وارد کنید؛ جدول چک‌ها، سررسید شمسی، معادل ریالی و به حروف همان لحظه ساخته می‌شود.">
 <meta property="og:url" content="https://aliramezan1.github.io/excel-templates-fa/installment-calc/">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>
@@ -33,6 +39,7 @@
   --gold-soft:#fcf1de;
   --gold-light:#f6c76a;
   --err:#b03325;
+  --ok:#2f7a4b;
   --shadow-sm:0 10px 30px -18px rgba(60,40,10,.3);
   --shadow-md:0 20px 50px -28px rgba(60,40,10,.45);
   --radius:20px;
@@ -60,54 +67,59 @@ ul{list-style:none}
 
 /* ---------- demo strip (sticky) ---------- */
 .demo-strip{
-  position:sticky;top:0;z-index:45;height:36px;
-  background:var(--ink);color:#e9dfce;font-size:11.5px;line-height:1.5;
+  position:sticky;top:0;z-index:45;height:30px;
+  background:var(--ink);color:#e9dfce;font-size:11px;line-height:1.5;
 }
-.strip-inner{height:36px;display:flex;align-items:center;justify-content:center;gap:10px}
+.strip-inner{height:30px;display:flex;align-items:center;justify-content:center;gap:10px}
 .strip-note{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .strip-note b{color:var(--gold-light);font-weight:700;flex-shrink:0}
 .strip-long{display:none}
 @media(min-width:560px){.strip-long{display:inline}}
 .strip-cta{
-  flex-shrink:0;display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;
-  background:linear-gradient(180deg,#f6c76a,#e0a23c);color:#1f1a14;font-weight:800;font-size:11px;
+  flex-shrink:0;display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:999px;
+  background:linear-gradient(180deg,#f6c76a,#e0a23c);color:#1f1a14;font-weight:800;font-size:10.5px;
   text-decoration:none;white-space:nowrap;
 }
 .strip-cta:hover{filter:brightness(1.05)}
 
 /* ---------- header ---------- */
 .site-header{position:relative;z-index:40;background:rgba(250,246,239,.92);border-bottom:1px solid var(--line)}
-.header-inner{height:56px;display:flex;align-items:center;gap:10px}
-@media(min-width:640px){.header-inner{height:62px}}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.header-inner{height:44px;display:flex;align-items:center;gap:8px}
+@media(min-width:640px){.header-inner{height:54px}}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;min-width:0}
 .brand-logo{
-  width:38px;height:38px;border-radius:12px;flex-shrink:0;
+  width:30px;height:30px;border-radius:10px;flex-shrink:0;
   background:linear-gradient(145deg,#2c241b,#1f1a14);color:var(--gold-light);
   display:flex;align-items:center;justify-content:center;
   box-shadow:0 8px 18px -10px rgba(31,26,20,.6);
 }
-.brand-logo svg{width:21px;height:21px}
+@media(min-width:640px){.brand-logo{width:34px;height:34px;border-radius:11px}}
+.brand-logo svg{width:18px;height:18px}
 .brand-text{display:flex;flex-direction:column;line-height:1.4;min-width:0}
-.brand-name{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
-@media(min-width:640px){.brand-name{max-width:340px;font-size:16px}}
-.brand-sub{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.brand-name{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+@media(min-width:640px){.brand-name{max-width:340px;font-size:15.5px}}
+.brand-sub{font-size:10.5px;color:var(--muted);white-space:nowrap;display:none}
+@media(min-width:640px){.brand-sub{display:block}}
 .demo-badge{
-  display:inline-flex;align-items:center;flex-shrink:0;
+  display:none;align-items:center;flex-shrink:0;
   background:var(--gold-soft);color:var(--gold-2);border:1px solid #efd7ae;
   font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;
 }
+@media(min-width:640px){.demo-badge{display:inline-flex}}
 .header-actions{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
 .h-btn{
-  display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:12px;
-  border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:12.5px;
+  display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:11px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:12px;
   text-decoration:none;white-space:nowrap;transition:border-color .2s,box-shadow .2s;
 }
-.h-btn svg{width:16px;height:16px}
+@media(min-width:640px){.h-btn{height:38px;padding:0 12px;font-size:12.5px}}
+.h-btn svg{width:15px;height:15px}
 .h-btn:hover{border-color:#dccdb5;box-shadow:var(--shadow-sm)}
-@media(max-width:420px){.brand-sub{display:none}.h-btn{padding:0 9px}.h-btn .h-btn-text{display:none}.header-inner .demo-badge{display:none}}
+@media(max-width:420px){.h-btn{padding:0 8px}.h-btn .h-btn-text{display:none}}
 
-/* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;padding:16px 0 8px;background:linear-gradient(180deg,#fbf2e0 0%,#faf6ef 100%)}
+/* ---------- hero (compact on mobile) ---------- */
+.hero{position:relative;overflow:hidden;padding:6px 0 2px;background:linear-gradient(180deg,#fbf2e0 0%,#faf6ef 100%)}
+@media(min-width:640px){.hero{padding:16px 0 8px}}
 .hero::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;
   background:radial-gradient(circle,rgba(246,199,106,.4),rgba(246,199,106,0) 66%);
   top:-240px;inset-inline-start:-140px;pointer-events:none}
@@ -120,11 +132,15 @@ ul{list-style:none}
   background:rgba(255,255,255,.78);border:1px solid #ecd9b8;padding:4px 11px;border-radius:999px;margin-bottom:8px;
 }
 .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(194,131,46,.18)}
-.hero h1{font-size:clamp(21px,5.4vw,34px);font-weight:800;line-height:1.5;letter-spacing:-.2px}
+.hero h1{font-size:17px;font-weight:800;line-height:1.45;letter-spacing:-.2px}
+@media(min-width:640px){.hero h1{font-size:clamp(24px,5vw,34px)}}
 .hero h1 span{color:var(--gold-2)}
-.hero-sub{font-size:12.5px;color:var(--muted);line-height:1.9;margin-top:4px;max-width:620px}
-@media(min-width:640px){.hero-sub{font-size:13.5px}}
-.hero-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.hero-sub{display:none;font-size:12.5px;color:var(--muted);line-height:1.9;margin-top:4px;max-width:620px}
+@media(min-width:640px){.hero-sub{display:block;font-size:13.5px}}
+.hero-chips{display:none;flex-wrap:wrap;gap:6px;margin-top:9px}
+@media(min-width:640px){.hero-chips{display:flex}}
+.hero .eyebrow{display:none}
+@media(min-width:640px){.hero .eyebrow{display:inline-flex}}
 .status-chip{
   display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#4f4436;
   background:rgba(255,255,255,.82);border:1px solid var(--line);padding:4px 10px;border-radius:999px;
@@ -132,29 +148,44 @@ ul{list-style:none}
 .status-chip svg{width:13px;height:13px;color:var(--gold-2)}
 
 /* ---------- calculator layout ---------- */
-.calc-layout{display:block;padding-top:12px;padding-bottom:8px}
-@media(min-width:1024px){
-  .calc-layout{display:grid;grid-template-columns:400px minmax(0,1fr);gap:22px;align-items:start;padding-top:16px}
+.calc-layout{
+  display:grid;grid-template-areas:"summary" "form" "table" "formula";
+  row-gap:10px;padding-top:8px;padding-bottom:8px;
 }
+@media(min-width:1024px){
+  .calc-layout{
+    grid-template-columns:400px minmax(0,1fr);
+    grid-template-areas:"form summary" "form table" "form formula";
+    column-gap:22px;row-gap:14px;align-items:start;padding-top:16px;
+  }
+}
+.form-card{grid-area:form}
+.summary-card{grid-area:summary}
+.table-card{grid-area:table}
+.formula-card{grid-area:formula}
+
 .card{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   box-shadow:var(--shadow-sm);
 }
 .form-card{overflow:hidden}
-.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:15px 16px 0}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 14px 0}
+@media(min-width:640px){.card-head{padding:15px 16px 0}}
 .card-head h2,.table-head h2,.formula-card h2{font-size:15px;font-weight:800;line-height:1.6}
-.card-sub{font-size:11px;color:var(--muted);line-height:1.7;margin-top:1px}
+.card-sub{display:none;font-size:11px;color:var(--muted);line-height:1.7;margin-top:1px}
+@media(min-width:640px){.card-sub{display:block}}
 .live-chip{
   flex-shrink:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   font-size:11px;font-weight:700;color:var(--gold-2);background:var(--gold-soft);
-  border:1px solid #efd7ae;border-radius:999px;padding:5px 11px;font-variant-numeric:tabular-nums;
+  border:1px solid #efd7ae;border-radius:999px;padding:4px 10px;font-variant-numeric:tabular-nums;
 }
-.form-body{padding:13px 16px 18px;display:flex;flex-direction:column;gap:14px}
+.form-body{padding:8px 14px 16px;display:flex;flex-direction:column;gap:10px}
+@media(min-width:640px){.form-body{padding:13px 16px 18px;gap:14px}}
 .field{min-width:0}
-.field-label,.field label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#5c5040;margin-bottom:6px}
+.field-label,.field label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#5c5040;margin-bottom:5px}
 .unit-tag{font-size:10px;font-weight:600;color:var(--muted);background:#f6efe4;border:1px solid var(--line);padding:1px 7px;border-radius:999px;line-height:1.6}
 .input{
-  width:100%;height:46px;border-radius:13px;border:1px solid #e6dccb;background:#fcfaf6;
+  width:100%;height:44px;border-radius:13px;border:1px solid #e6dccb;background:#fcfaf6;
   padding:0 13px;font-size:14px;color:var(--ink);
   transition:border-color .2s,box-shadow .2s,background .2s;
 }
@@ -164,6 +195,8 @@ ul{list-style:none}
 .input.invalid{border-color:var(--err);box-shadow:0 0 0 3px rgba(176,51,37,.12)}
 .field-error{margin-top:5px;font-size:11px;color:var(--err);font-weight:600;line-height:1.7}
 .field-hint{margin-top:4px;font-size:10.5px;color:var(--muted);line-height:1.85}
+.field-hint.words{margin-top:3px;font-size:11px;font-weight:600;color:var(--gold-2)}
+.down-equiv{margin-top:4px;font-size:11.5px;font-weight:700;color:var(--gold-2);line-height:1.7;font-variant-numeric:tabular-nums}
 
 .down-row{display:flex;gap:8px;align-items:stretch}
 .down-row .input{flex:1;min-width:0}
@@ -174,21 +207,24 @@ ul{list-style:none}
 }
 .unit-toggle button.active{background:var(--ink);color:#fff;box-shadow:0 4px 10px -6px rgba(31,26,20,.6)}
 
-.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .mode-btn{
   display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;
-  padding:9px 11px;border-radius:13px;border:1.5px solid var(--line);background:#fcfaf6;color:var(--ink);
-  line-height:1.55;transition:border-color .18s,background .18s,box-shadow .18s;
+  padding:7px 8px;border-radius:12px;border:1.5px solid var(--line);background:#fcfaf6;color:var(--ink);
+  line-height:1.5;transition:border-color .18s,background .18s,box-shadow .18s;
 }
-.mode-btn b{font-size:12px;font-weight:800}
-.mode-btn small{font-size:10px;color:var(--muted);font-weight:500;line-height:1.65}
+.mode-btn b{font-size:11px;font-weight:800;line-height:1.5}
+.mode-btn small{font-size:9px;color:var(--muted);font-weight:500;line-height:1.55}
 .mode-btn.active{border-color:var(--gold);background:var(--gold-soft);box-shadow:0 0 0 3px rgba(194,131,46,.12)}
 .mode-btn.active small{color:var(--gold-2)}
+@media(min-width:640px){.mode-btn b{font-size:12.5px}.mode-btn small{font-size:10.5px}}
 
-.months-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.sub-option{margin-top:7px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fcfaf6}
+
+.months-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
 .months-head label{font-size:12px;font-weight:700;color:#5c5040}
 .months-value{display:inline-flex;align-items:baseline;gap:4px}
-.months-big{font-size:22px;font-weight:800;color:var(--gold-2);font-variant-numeric:tabular-nums;line-height:1.4}
+.months-big{font-size:21px;font-weight:800;color:var(--gold-2);font-variant-numeric:tabular-nums;line-height:1.4}
 .months-ctl{display:flex;align-items:center;gap:10px}
 .step-btn{
   width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:#fff;
@@ -198,9 +234,9 @@ ul{list-style:none}
 .step-btn:hover{border-color:#d8c9b1;background:#fdfaf5}
 .step-btn:active{transform:scale(.96)}
 input[type=range]{flex:1;min-width:0;height:30px;accent-color:var(--gold);cursor:pointer}
-.preset-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.preset-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
 .chip-btn{
-  height:28px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:#fff;
+  height:30px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:#fff;
   font-size:11px;font-weight:700;color:var(--ink-2);transition:background .18s,color .18s,border-color .18s;
 }
 .chip-btn:hover{border-color:#d8c9b1}
@@ -208,7 +244,7 @@ input[type=range]{flex:1;min-width:0;height:30px;accent-color:var(--gold);cursor
 
 .date-row{display:grid;grid-template-columns:1fr 1.4fr 1.15fr;gap:7px}
 .select{
-  width:100%;height:44px;border-radius:12px;border:1px solid #e6dccb;background-color:#fcfaf6;
+  width:100%;height:42px;border-radius:12px;border:1px solid #e6dccb;background-color:#fcfaf6;
   padding:0 10px;font-size:13px;font-weight:600;color:var(--ink);appearance:none;-webkit-appearance:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237c7164' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:left 11px center;
@@ -216,15 +252,26 @@ input[type=range]{flex:1;min-width:0;height:30px;accent-color:var(--gold);cursor
 }
 .select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(194,131,46,.15);background-color:#fff}
 
-/* ---------- result column ---------- */
-.result-col{min-width:0;margin-top:14px}
-@media(min-width:1024px){.result-col{margin-top:0}}
+.adv-details{border:1px solid var(--line);border-radius:13px;background:#fcfaf6;overflow:hidden}
+.adv-details summary{list-style:none;cursor:pointer;padding:9px 12px;font-size:12px;font-weight:700;color:#5c5040;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.adv-details summary::-webkit-details-marker{display:none}
+.adv-details summary::after{content:"+";font-size:16px;font-weight:800;color:var(--gold-2);line-height:1}
+.adv-details[open] summary::after{content:"−"}
+.adv-details[open] summary{border-bottom:1px solid var(--line-soft)}
+.adv-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px}
 
+.check-row{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;font-weight:600;color:#4f4436;line-height:1.8;cursor:pointer}
+.check-row input{width:18px;height:18px;margin-top:3px;accent-color:var(--gold);flex-shrink:0}
+.check-row small{display:block;font-size:10px;font-weight:500;color:var(--muted);line-height:1.7}
+
+/* ---------- summary card ---------- */
+.result-col{min-width:0}
 .summary-card{
-  position:relative;overflow:hidden;border-radius:22px;padding:17px 17px 16px;
+  position:relative;overflow:hidden;border-radius:18px;padding:9px 12px 9px;
   background:linear-gradient(145deg,#2e261d 0%,#1f1a14 58%,#17130e 100%);
   color:#fff;box-shadow:0 24px 50px -28px rgba(31,26,20,.75);
 }
+@media(min-width:640px){.summary-card{border-radius:22px;padding:17px 17px 16px}}
 .summary-card::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;
   background:radial-gradient(circle,rgba(246,199,106,.22),rgba(246,199,106,0) 65%);
   top:-180px;inset-inline-end:-90px;pointer-events:none}
@@ -232,45 +279,53 @@ input[type=range]{flex:1;min-width:0;height:30px;accent-color:var(--gold);cursor
   background:radial-gradient(circle,rgba(194,131,46,.18),rgba(194,131,46,0) 65%);
   bottom:-190px;inset-inline-start:-110px;pointer-events:none}
 .summary-card > *{position:relative;z-index:1}
-.sum-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.sum-eyebrow{font-size:11.5px;font-weight:700;color:#cbbba3}
+.sum-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.sum-eyebrow{font-size:11px;font-weight:700;color:#cbbba3}
 .sum-badge{
-  font-size:10.5px;font-weight:700;color:#f6c76a;background:rgba(246,199,106,.12);
-  border:1px solid rgba(246,199,106,.32);padding:4px 10px;border-radius:999px;white-space:nowrap;
+  font-size:10px;font-weight:700;color:#f6c76a;background:rgba(246,199,106,.12);
+  border:1px solid rgba(246,199,106,.32);padding:3px 9px;border-radius:999px;white-space:nowrap;
+  max-width:72%;overflow:hidden;text-overflow:ellipsis;
 }
-.sum-label{display:block;font-size:12px;color:#cbbba3;font-weight:600}
-.sum-big{display:flex;align-items:baseline;gap:6px;margin-top:1px;flex-wrap:wrap}
+@media(min-width:640px){.sum-badge{font-size:10.5px;padding:4px 10px;max-width:none}}
+.sum-label{display:block;font-size:11.5px;color:#cbbba3;font-weight:600}
+.sum-big{display:flex;align-items:baseline;gap:6px;margin-top:0;flex-wrap:wrap}
 .sum-big #sum-big{
-  font-size:clamp(27px,7.2vw,38px);font-weight:800;color:var(--gold-light);line-height:1.4;
+  font-size:clamp(24px,6.4vw,38px);font-weight:800;color:var(--gold-light);line-height:1.35;
   font-variant-numeric:tabular-nums;letter-spacing:.2px;
 }
-.sum-big small{font-size:13px;color:#e9dfce;font-weight:600}
-.sum-sub{font-size:11.5px;color:#cbbba3;line-height:1.85;margin-top:1px}
+.sum-big small{font-size:12.5px;color:#e9dfce;font-weight:600}
+.sum-sub{font-size:11px;color:#cbbba3;line-height:1.8;margin-top:0}
+@media(min-width:640px){.sum-sub{font-size:11.5px}}
 .sum-shop-note{
-  margin-top:9px;font-size:12px;color:#f3e7d2;background:rgba(255,255,255,.07);
-  border:1px dashed rgba(246,199,106,.36);padding:7px 11px;border-radius:11px;line-height:1.85;
+  margin-top:5px;font-size:10.5px;color:#f3e7d2;background:rgba(255,255,255,.07);
+  border:1px dashed rgba(246,199,106,.36);padding:4px 9px;border-radius:10px;line-height:1.7;
 }
-.sum-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
-.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:8px 11px;min-width:0}
-.stat span{display:block;font-size:10.5px;color:#b9ac99;font-weight:500;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stat b{display:block;font-size:12.5px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sum-stats{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px}
+@media(min-width:640px){.sum-stats{gap:8px;margin-top:13px}}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:4px 8px;min-width:0}
+@media(min-width:640px){.stat{padding:8px 11px;border-radius:13px}}
+.stat span{display:block;font-size:10px;color:#b9ac99;font-weight:500;margin-bottom:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat b{display:block;font-size:12px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:640px){.stat span{font-size:10.5px}.stat b{font-size:12.5px}}
 
 /* ---------- table card ---------- */
-.table-card{margin-top:14px;overflow:hidden}
-.table-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px 16px 10px}
+.table-card{overflow:hidden}
+.table-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 14px 8px}
+@media(min-width:640px){.table-head{padding:14px 16px 10px}}
 .table-count{
   flex-shrink:0;font-size:11px;font-weight:700;color:var(--gold-2);background:var(--gold-soft);
   border:1px solid #efd7ae;padding:4px 10px;border-radius:999px;white-space:nowrap;
 }
 .table-wrap{border-top:1px solid var(--line);overflow-x:auto;overflow-y:visible;overscroll-behavior:contain}
 @media(min-width:1024px){.table-wrap{max-height:700px;overflow-y:auto}}
-.sched{width:100%;border-collapse:separate;border-spacing:0;font-size:12px}
+.sched{width:100%;min-width:540px;border-collapse:separate;border-spacing:0;font-size:12px}
 .sched thead th{
   position:sticky;top:0;z-index:2;background:#fbf5ea;color:#7c7164;font-size:10.5px;font-weight:700;
   padding:9px 6px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);
 }
 .sched th:first-child,.sched td:first-child{text-align:center;width:34px;padding-inline:4px}
 .sched td{padding:7px 6px;border-bottom:1px solid var(--line-soft);white-space:nowrap;vertical-align:middle}
+.sched td.cell-wrap{white-space:normal}
 .sched tbody tr:nth-child(even){background:#fdfaf5}
 .sched tbody tr:last-child td{border-bottom:0}
 .sched tbody tr.last-row{background:#fdf4e4}
@@ -278,8 +333,13 @@ input[type=range]{flex:1;min-width:0;height:30px;accent-color:var(--gold);cursor
 .cell-date{display:block;font-weight:700;font-size:12px;color:var(--ink);line-height:1.6}
 .cell-wd{display:block;font-size:10px;color:var(--muted);line-height:1.5}
 .cell-num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink-2);font-size:12px}
-.cell-inst{font-weight:800;color:var(--ink)}
+.cell-inst{display:block;font-weight:800;color:var(--ink)}
+.cell-rial{display:block;font-size:10.5px;color:#5c5040;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.75}
+.cell-words{display:block;font-size:9.5px;color:var(--muted);font-weight:500;line-height:1.7;white-space:normal;max-width:170px}
 tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
+.hol-badge{display:inline-flex;align-items:center;margin-top:3px;font-size:9px;font-weight:700;border-radius:999px;padding:2px 7px;line-height:1.6;white-space:nowrap}
+.hol-badge.warn{background:#fdeae6;color:var(--err);border:1px solid #f3c4bb}
+.hol-badge.ok{background:#fcf1de;color:var(--gold-2);border:1px solid #efd7ae}
 @media(min-width:640px){
   .sched{font-size:13px}
   .sched thead th{font-size:11.5px;padding:10px 10px}
@@ -287,15 +347,21 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
   .cell-date{font-size:13px}
   .cell-num{font-size:13px}
   .cell-wd{font-size:10.5px}
+  .cell-rial{font-size:11px}
+  .cell-words{font-size:10px;max-width:210px}
 }
 .table-empty{padding:30px 18px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.9}
-.table-actions{display:flex;flex-direction:column;gap:8px;padding:13px 16px 0}
-@media(min-width:640px){.table-actions{flex-direction:row}.table-actions .btn{flex:1}}
-.table-hint{padding:9px 16px 14px;font-size:10.5px;color:var(--muted);line-height:1.85}
+.proforma-options{padding:10px 14px 0}
+@media(min-width:640px){.proforma-options{padding:12px 16px 0}}
+.table-actions{display:flex;flex-direction:column;gap:8px;padding:11px 14px 0}
+@media(min-width:640px){.table-actions{flex-direction:row;padding:13px 16px 0}.table-actions .btn{flex:1}}
+.table-hint{padding:9px 14px 13px;font-size:10.5px;color:var(--muted);line-height:1.85}
+.table-scroll-hint{display:block;padding:6px 14px 0;font-size:10px;font-weight:600;color:var(--gold-2);line-height:1.7}
+@media(min-width:640px){.table-scroll-hint{display:none}}
 
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;height:45px;padding:0 16px;border-radius:13px;border:0;
-  font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:13px;border:0;
+  font-weight:700;font-size:12.5px;text-decoration:none;white-space:nowrap;
   transition:transform .12s,box-shadow .2s,background .2s,opacity .2s;
 }
 .btn svg{width:17px;height:17px;flex-shrink:0}
@@ -306,22 +372,25 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:#d8c9b1;box-shadow:var(--shadow-sm)}
 .btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
-.btn:focus-visible,.chip-btn:focus-visible,.mode-btn:focus-visible,.unit-toggle button:focus-visible,.step-btn:focus-visible,.h-btn:focus-visible,.select:focus-visible,.input:focus-visible{
+.btn:focus-visible,.chip-btn:focus-visible,.mode-btn:focus-visible,.unit-toggle button:focus-visible,.step-btn:focus-visible,.h-btn:focus-visible,.select:focus-visible,.input:focus-visible,.check-row input:focus-visible{
   outline:3px solid rgba(194,131,46,.45);outline-offset:2px;
 }
 
 /* ---------- formula card ---------- */
-.formula-card{margin-top:14px;padding:15px 16px 14px}
-.formula-text{font-size:12px;color:var(--ink-2);line-height:2;margin-top:5px}
+.formula-card{padding:13px 14px 12px}
+@media(min-width:640px){.formula-card{padding:15px 16px 14px}}
+.formula-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.seller-tag{font-size:10px;font-weight:700;color:var(--gold-2);background:var(--gold-soft);border:1px solid #efd7ae;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.formula-text{font-size:11.5px;color:var(--ink-2);line-height:2;margin-top:4px}
 .formula-live{
-  margin-top:9px;padding:9px 12px;border-radius:13px;background:#fbf5ea;
+  margin-top:8px;padding:9px 12px;border-radius:13px;background:#fbf5ea;
   border-inline-start:3px solid var(--gold);font-size:11.5px;font-weight:600;color:#4f4436;
   line-height:2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
 }
-.formula-note{font-size:10.5px;color:var(--muted);line-height:1.9;margin-top:8px}
+.formula-note{font-size:10.5px;color:var(--muted);line-height:1.9;margin-top:7px}
 
 /* ---------- CTA ---------- */
-.cta-wrap{padding-top:20px;padding-bottom:6px}
+.cta-wrap{padding-top:18px;padding-bottom:6px}
 .cta-card{
   position:relative;overflow:hidden;border-radius:22px;padding:18px;
   background:linear-gradient(135deg,#ffffff 0%,#fdf5e6 100%);
@@ -345,6 +414,19 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
 .cta-action .btn{width:100%}
 .cta-mail{font-size:11px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.9}
 .cta-mail a{color:var(--gold-2);font-weight:700;text-decoration:none;direction:ltr;unicode-bidi:embed}
+
+/* ---------- PWA / install ---------- */
+.pwa-wrap{padding-top:14px}
+.pwa-card{padding:14px;display:grid;gap:10px}
+@media(min-width:640px){.pwa-card{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:16px 18px}}
+.pwa-copy h2{font-size:14.5px;font-weight:800;line-height:1.6}
+.pwa-copy p{font-size:11.5px;color:var(--ink-2);line-height:1.9;margin-top:2px}
+.pwa-card .btn{width:100%}
+@media(min-width:640px){.pwa-card .btn{width:auto}}
+.install-guide{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px}
+.install-guide ol{padding-inline-start:18px;display:grid;gap:6px}
+.install-guide li{font-size:12px;color:var(--ink-2);line-height:1.95}
+.install-guide b{color:var(--ink)}
 
 /* ---------- footer ---------- */
 .site-footer{border-top:1px solid var(--line);margin-top:20px;padding:16px 0 26px;text-align:center}
@@ -398,10 +480,10 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     <div class="container hero-inner">
       <span class="eyebrow"><span class="dot"></span>محاسبه‌گر آنلاین فروش اقساطی</span>
       <h1>محاسبه‌گر آنلاین اقساط و <span>چک صیادی</span></h1>
-      <p class="hero-sub">مبلغ، پیش‌پرداخت و نرخ سود را وارد کنید؛ جدول اقساط و تاریخ سررسید چک‌ها همان لحظه ساخته می‌شود.</p>
+      <p class="hero-sub">مبلغ، پیش‌پرداخت و نرخ سود را وارد کنید؛ جدول چک‌ها، سررسید شمسی، معادل ریالی و به حروف همان لحظه ساخته می‌شود.</p>
       <div class="hero-chips">
-        <span class="status-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>تقویم شمسی دقیق</span>
-        <span class="status-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>سود روی مانده یا مضربی</span>
+        <span class="status-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>گرد کردن چک و معادل ریالی</span>
+        <span class="status-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>فاصلهٔ چک و پرش از جمعه و نوروز</span>
         <span class="status-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>خروجی متن و عکس PNG</span>
       </div>
     </div>
@@ -416,14 +498,15 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
           <h2 id="form-title">اطلاعات فروش</h2>
           <p class="card-sub">همه‌چیز زنده و همان لحظه محاسبه می‌شود</p>
         </div>
-        <span class="live-chip" id="chip-installment">قسط: —</span>
+        <span class="live-chip" id="chip-installment">چک: —</span>
       </div>
 
       <div class="form-body">
         <!-- total -->
         <div class="field">
           <label for="total-input">مبلغ کل <span class="unit-tag">تومان</span></label>
-          <input class="input money" id="total-input" type="text" inputmode="numeric" autocomplete="off" dir="ltr" value="100,000,000" aria-describedby="total-error">
+          <input class="input money" id="total-input" type="text" inputmode="numeric" autocomplete="off" dir="ltr" value="۱۰۰٬۰۰۰٬۰۰۰" aria-describedby="total-words total-error">
+          <p class="field-hint words" id="total-words">به حروف: —</p>
           <p class="field-error" id="total-error" hidden></p>
         </div>
 
@@ -431,12 +514,13 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
         <div class="field">
           <label for="down-input">پیش‌پرداخت <span class="unit-tag" id="down-unit-tag">درصد</span></label>
           <div class="down-row">
-            <input class="input money" id="down-input" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="30" aria-describedby="down-error">
+            <input class="input money" id="down-input" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="۳۰" aria-describedby="down-equiv down-error">
             <div class="unit-toggle" role="group" aria-label="واحد پیش‌پرداخت">
               <button type="button" id="unit-amount" aria-pressed="false">تومان</button>
               <button type="button" id="unit-percent" class="active" aria-pressed="true">درصد</button>
             </div>
           </div>
+          <p class="down-equiv" id="down-equiv">معادل ۳۰٬۰۰۰٬۰۰۰ تومان</p>
           <p class="field-error" id="down-error" hidden></p>
         </div>
 
@@ -444,50 +528,49 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
         <div class="field">
           <span class="field-label" id="mode-label">روش محاسبه</span>
           <div class="mode-grid" role="radiogroup" aria-labelledby="mode-label">
-            <button type="button" class="mode-btn active" id="mode-simple" role="radio" aria-checked="true">
-              <b>سود ساده روی مانده</b>
-              <small>هر ماه سود فقط روی ماندهٔ بدهی؛ اقساط کمی کم‌شونده</small>
+            <button type="button" class="mode-btn active" id="mode-market" role="radio" aria-checked="true">
+              <b>سود ثابت بازاری (اقساط مساوی / پلکانی)</b>
+              <small>سود ماهانه روی کل مبلغ قابل تقسیط؛ چک‌ها مساوی (یا با افزایش سالانه).</small>
             </button>
-            <button type="button" class="mode-btn" id="mode-multiplier" role="radio" aria-checked="false">
-              <b>مضربی / پلکانی</b>
-              <small>سود ثابت روی مبلغ قابل تقسیط؛ اقساط مساوی یا افزایشی</small>
+            <button type="button" class="mode-btn" id="mode-balance" role="radio" aria-checked="false">
+              <b>سود روی مانده (اقساط نزولی)</b>
+              <small>هر ماه فقط روی بدهی باقی‌مانده سود می‌آید؛ چک اول بیشتر و چک آخر کمتر است.</small>
             </button>
           </div>
-        </div>
-
-        <!-- step (multiplier only) -->
-        <div class="field" id="step-field" hidden>
-          <label for="step-input">افزایش سالانهٔ قسط <span class="unit-tag">درصد در سال</span></label>
-          <input class="input" id="step-input" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="0" aria-describedby="step-hint step-error">
-          <p class="field-hint" id="step-hint">۰ یعنی اقساط مساوی (مضربی ساده). مثلاً ۲۰ یعنی هر ۱۲ ماه، قسط ۲۰٪ بیشتر می‌شود (پلکانی از قسط ۱۳ به بعد).</p>
-          <p class="field-error" id="step-error" hidden></p>
+          <div class="sub-option" id="equal-split-wrap" hidden>
+            <label class="check-row" for="equal-split">
+              <input type="checkbox" id="equal-split">
+              <span>تقسیم مساوی روی همهٔ چک‌ها <small>سود همان روش «روی مانده» می‌ماند؛ فقط جمع بازپرداخت بین چک‌ها مساوی تقسیم می‌شود تا نوشتن چک‌ها یک‌شکل باشد.</small></span>
+            </label>
+          </div>
         </div>
 
         <!-- months -->
         <div class="field">
           <div class="months-head">
-            <label for="months-range">تعداد اقساط</label>
-            <span class="months-value"><span class="months-big" id="months-val">۱۲</span><span class="unit-tag">ماه</span></span>
+            <label for="months-range">تعداد چک‌ها (اقساط)</label>
+            <span class="months-value"><span class="months-big" id="months-val">۱۲</span><span class="unit-tag">چک</span></span>
           </div>
           <div class="months-ctl">
-            <button type="button" class="step-btn" id="months-minus" aria-label="یک قسط کمتر">−</button>
-            <input type="range" id="months-range" min="1" max="36" step="1" value="12" aria-label="تعداد اقساط از ۱ تا ۳۶ ماه">
-            <button type="button" class="step-btn" id="months-plus" aria-label="یک قسط بیشتر">+</button>
+            <button type="button" class="step-btn" id="months-minus" aria-label="یک چک کمتر">−</button>
+            <input type="range" id="months-range" min="1" max="36" step="1" value="12" aria-label="تعداد چک‌ها از ۱ تا ۳۶">
+            <button type="button" class="step-btn" id="months-plus" aria-label="یک چک بیشتر">+</button>
           </div>
-          <div class="preset-chips" id="month-presets" role="group" aria-label="انتخاب سریع تعداد اقساط">
-            <button type="button" class="chip-btn" data-months="6" aria-pressed="false">۶ ماه</button>
-            <button type="button" class="chip-btn active" data-months="12" aria-pressed="true">۱۲ ماه</button>
-            <button type="button" class="chip-btn" data-months="18" aria-pressed="false">۱۸ ماه</button>
-            <button type="button" class="chip-btn" data-months="24" aria-pressed="false">۲۴ ماه</button>
-            <button type="button" class="chip-btn" data-months="36" aria-pressed="false">۳۶ ماه</button>
+          <div class="preset-chips" id="month-presets" role="group" aria-label="انتخاب سریع تعداد چک‌ها">
+            <button type="button" class="chip-btn" data-months="6" aria-pressed="false">۶ چک</button>
+            <button type="button" class="chip-btn active" data-months="12" aria-pressed="true">۱۲ چک</button>
+            <button type="button" class="chip-btn" data-months="18" aria-pressed="false">۱۸ چک</button>
+            <button type="button" class="chip-btn" data-months="24" aria-pressed="false">۲۴ چک</button>
+            <button type="button" class="chip-btn" data-months="36" aria-pressed="false">۳۶ چک</button>
           </div>
+          <p class="field-hint" id="term-hint">مدت بازپرداخت: ۱۲ ماه</p>
           <p class="field-error" id="months-error" hidden></p>
         </div>
 
         <!-- rate -->
         <div class="field">
           <label for="rate-input">نرخ سود / کارمزد ماهانه <span class="unit-tag">درصد در ماه</span></label>
-          <input class="input" id="rate-input" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="3" aria-describedby="rate-error">
+          <input class="input" id="rate-input" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="۳" aria-describedby="rate-error">
           <div class="preset-chips" id="rate-presets" role="group" aria-label="انتخاب سریع نرخ سود ماهانه">
             <button type="button" class="chip-btn" data-rate="2" aria-pressed="false">۲٪</button>
             <button type="button" class="chip-btn" data-rate="2.5" aria-pressed="false">۲٫۵٪</button>
@@ -498,81 +581,177 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
           <p class="field-error" id="rate-error" hidden></p>
         </div>
 
+        <!-- interval -->
+        <div class="field">
+          <span class="field-label" id="interval-label">فاصلهٔ چک‌ها</span>
+          <div class="preset-chips" id="interval-group" role="group" aria-labelledby="interval-label" style="margin-top:0">
+            <button type="button" class="chip-btn active" data-interval="1" aria-pressed="true">هر ۱ ماه</button>
+            <button type="button" class="chip-btn" data-interval="2" aria-pressed="false">هر ۲ ماه</button>
+            <button type="button" class="chip-btn" data-interval="3" aria-pressed="false">هر ۳ ماه</button>
+          </div>
+        </div>
+
+        <!-- fee -->
+        <div class="field">
+          <label for="fee-input">کارمزد / بیمه <span class="unit-tag">تومان — اختیاری</span></label>
+          <input class="input money" id="fee-input" type="text" inputmode="numeric" autocomplete="off" dir="ltr" value="" placeholder="۰" aria-describedby="fee-hint fee-error">
+          <p class="field-hint" id="fee-hint">اختیاری — در صورت وجود به مبلغ قابل تقسیط اضافه می‌شود و جدا در پیش‌فاکتور می‌آید.</p>
+          <p class="field-error" id="fee-error" hidden></p>
+        </div>
+
+        <!-- step (market only) -->
+        <details class="adv-details" id="step-field">
+          <summary>افزایش سالانهٔ قسط (پلکانی) — اختیاری</summary>
+          <div class="adv-body">
+            <div class="field">
+              <label for="step-input">افزایش سالانهٔ قسط <span class="unit-tag">درصد در سال</span></label>
+              <input class="input" id="step-input" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="۰" aria-describedby="step-hint step-error">
+              <p class="field-hint" id="step-hint">۰ یعنی چک‌ها مساوی. مثلاً ۲۰ یعنی از سال دوم (هر ۱۲ ماه) هر چک ۲۰٪ بیشتر می‌شود.</p>
+              <p class="field-error" id="step-error" hidden></p>
+            </div>
+          </div>
+        </details>
+
         <!-- first date -->
         <div class="field">
-          <span class="field-label">تاریخ اولین چک / قسط <span class="unit-tag">شمسی</span></span>
+          <span class="field-label">تاریخ اولین چک <span class="unit-tag">شمسی</span></span>
           <div class="date-row">
             <select class="select" id="date-day" aria-label="روز سررسید"></select>
             <select class="select" id="date-month" aria-label="ماه سررسید"></select>
             <select class="select" id="date-year" aria-label="سال سررسید"></select>
           </div>
-          <p class="field-hint">سررسید هر قسط همان روزِ ماه‌های بعد است؛ در ماه‌های ۲۹ یا ۳۰ روزه، به آخرین روز همان ماه تنظیم می‌شود.</p>
+          <div class="preset-chips" id="start-chips" role="group" aria-label="انتخاب سریع تاریخ شروع">
+            <button type="button" class="chip-btn" data-offset="0" aria-pressed="false">امروز</button>
+            <button type="button" class="chip-btn active" data-offset="1" aria-pressed="true">دورهٔ بعد</button>
+            <button type="button" class="chip-btn" data-offset="2" aria-pressed="false">۲ دوره بعد</button>
+          </div>
+          <p class="field-hint">پیش‌فرض از روی تاریخ امروز گوشی شما و یک دوره بعد از آن ساخته می‌شود؛ سررسید هر چک، به‌اندازهٔ فاصلهٔ چک‌ها جلوتر می‌رود.</p>
           <p class="field-error" id="date-error" hidden></p>
         </div>
+
+        <!-- holiday skip -->
+        <div class="sub-option" style="margin-top:0">
+          <label class="check-row" for="skip-holidays">
+            <input type="checkbox" id="skip-holidays" checked>
+            <span>انتقال خودکار به اولین روز کاری بعد <small>چک‌های افتاده روی جمعه یا تعطیلات نوروز (۱ تا ۴ فروردین) به شنبه یا ۵ فروردین منتقل می‌شوند. اگر خاموش باشد، کنار همان ردیف هشدار نشان داده می‌شود.</small></span>
+          </label>
+        </div>
+
+        <!-- rounding -->
+        <div class="field">
+          <span class="field-label" id="round-label">گرد کردن مبلغ چک‌ها</span>
+          <div class="preset-chips" id="round-group" role="group" aria-labelledby="round-label" style="margin-top:0">
+            <button type="button" class="chip-btn" data-round="0" aria-pressed="false">بدون گرد کردن</button>
+            <button type="button" class="chip-btn" data-round="50000" aria-pressed="false">رُند ۵۰ هزار تومان</button>
+            <button type="button" class="chip-btn active" data-round="100000" aria-pressed="true">رُند ۱۰۰ هزار تومان</button>
+          </div>
+          <p class="field-hint">مبلغ چک‌ها رُند می‌شود و اختلاف گرد کردن در چک آخر اعمال می‌شود تا جمع چک‌ها دقیقاً همان جمع بازپرداخت بماند.</p>
+        </div>
+
+        <!-- proforma info -->
+        <details class="adv-details" id="proforma-details">
+          <summary>اطلاعات روی پیش‌فاکتور (مشتری، کالا، فروشگاه) — اختیاری</summary>
+          <div class="adv-body">
+            <div class="field">
+              <label for="customer-input">نام مشتری</label>
+              <input class="input" id="customer-input" type="text" autocomplete="off" maxlength="40" placeholder="مثلاً آقای رضایی">
+            </div>
+            <div class="field">
+              <label for="item-input">مدل کالا / خودرو یا پلاک</label>
+              <input class="input" id="item-input" type="text" autocomplete="off" maxlength="60" placeholder="مثلاً پژو ۲۰۶ تیپ ۲ مدل ۹۹">
+            </div>
+            <div class="field">
+              <label for="shop-input">نام فروشگاه</label>
+              <input class="input" id="shop-input" type="text" autocomplete="off" maxlength="40" placeholder="فروشگاه شما">
+            </div>
+            <div class="field">
+              <label for="shop-phone-input">تلفن فروشگاه</label>
+              <input class="input" id="shop-phone-input" type="text" autocomplete="off" maxlength="30" placeholder="تلفن فروشگاه">
+            </div>
+            <div class="field">
+              <label for="shop-address-input">آدرس فروشگاه</label>
+              <input class="input" id="shop-address-input" type="text" autocomplete="off" maxlength="80" placeholder="آدرس فروشگاه">
+            </div>
+            <div class="field">
+              <label for="note-input">جملهٔ اعتبار پیش‌فاکتور</label>
+              <input class="input" id="note-input" type="text" autocomplete="off" maxlength="200" value="اعتبار ۲۴ ساعته — ملاک قیمت روز معامله">
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
-    <!-- ===================== RESULT ===================== -->
-    <div class="result-col">
-      <section class="summary-card" id="result" aria-label="خلاصهٔ محاسبه">
-        <div class="sum-top">
-          <span class="sum-eyebrow">خلاصهٔ محاسبه</span>
-          <span class="sum-badge" id="sum-mode-badge">سود ساده روی مانده</span>
-        </div>
-        <span class="sum-label" id="sum-label">قسط اول</span>
-        <div class="sum-big"><span id="sum-big">—</span><small>تومان</small></div>
-        <p class="sum-sub" id="sum-sub">—</p>
-        <p class="sum-shop-note" id="sum-shop-note" hidden></p>
-        <div class="sum-stats">
-          <div class="stat"><span>مبلغ قابل تقسیط</span><b id="stat-financed">—</b></div>
-          <div class="stat"><span>مجموع سود / کارمزد</span><b id="stat-interest">—</b></div>
-          <div class="stat"><span>جمع بازپرداخت</span><b id="stat-total">—</b></div>
-          <div class="stat"><span>پیش‌پرداخت</span><b id="stat-down">—</b></div>
-        </div>
-      </section>
+    <!-- ===================== SUMMARY ===================== -->
+    <section class="summary-card" id="result" aria-label="خلاصهٔ محاسبه">
+      <div class="sum-top">
+        <span class="sum-eyebrow">خلاصهٔ محاسبه</span>
+        <span class="sum-badge" id="sum-mode-badge">سود ثابت بازاری (اقساط مساوی)</span>
+      </div>
+      <span class="sum-label" id="sum-label">مبلغ چک اول</span>
+      <div class="sum-big"><span id="sum-big">—</span><small>تومان</small></div>
+      <p class="sum-sub" id="sum-sub">—</p>
+      <p class="sum-shop-note" id="sum-shop-note" hidden></p>
+      <div class="sum-stats">
+        <div class="stat"><span>مبلغ قابل تقسیط</span><b id="stat-financed">—</b></div>
+        <div class="stat"><span>مجموع سود / کارمزد</span><b id="stat-interest">—</b></div>
+        <div class="stat"><span>جمع بازپرداخت</span><b id="stat-total">—</b></div>
+        <div class="stat"><span>کل تمام‌شده با پیش‌پرداخت</span><b id="stat-completed">—</b></div>
+      </div>
+    </section>
 
-      <section class="card table-card" aria-labelledby="table-title">
-        <div class="table-head">
-          <div>
-            <h2 id="table-title">جدول چک‌ها و اقساط</h2>
-            <p class="card-sub" id="schedule-meta">—</p>
-          </div>
-          <span class="table-count" id="rows-count">—</span>
+    <!-- ===================== TABLE ===================== -->
+    <section class="card table-card" aria-labelledby="table-title">
+      <div class="table-head">
+        <div>
+          <h2 id="table-title">جدول چک‌ها و اقساط</h2>
+          <p class="card-sub" id="schedule-meta">—</p>
         </div>
-        <div class="table-wrap" id="table-wrap">
-          <table class="sched" id="sched-table">
-            <thead>
-              <tr>
-                <th scope="col">ردیف</th>
-                <th scope="col">تاریخ سررسید</th>
-                <th scope="col">مبلغ قسط (تومان)</th>
-                <th scope="col">مانده (تومان)</th>
-              </tr>
-            </thead>
-            <tbody id="schedule-body"></tbody>
-          </table>
-          <div class="table-empty" id="table-empty" hidden></div>
-        </div>
-        <div class="table-actions">
-          <button class="btn ghost" id="copy-btn" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2.5"/><path d="M5 15.5V6.5A2.5 2.5 0 0 1 7.5 4h7"/></svg>
-            کپی متن پیش‌فاکتور برای مشتری
-          </button>
-          <button class="btn gold" id="png-btn" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg>
-            <span id="png-btn-label">ذخیرهٔ عکس پیش‌فاکتور (PNG)</span>
-          </button>
-        </div>
-        <p class="table-hint">متن کپی‌شده آمادهٔ ارسال در واتساپ، تلگرام و پیامک است. عکس PNG برای اشتراک‌گذاری در واتساپ و اینستاگرام مناسب است.</p>
-      </section>
+        <span class="table-count" id="rows-count">—</span>
+      </div>
+      <div class="table-wrap" id="table-wrap">
+        <table class="sched" id="sched-table">
+          <thead>
+            <tr>
+              <th scope="col">ردیف</th>
+              <th scope="col">تاریخ سررسید</th>
+              <th scope="col">مبلغ چک (تومان و ریال)</th>
+              <th scope="col">ماندهٔ اصل بدهی</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+        <div class="table-empty" id="table-empty" hidden></div>
+      </div>
+      <div class="proforma-options">
+        <label class="check-row" for="hide-rate">
+          <input type="checkbox" id="hide-rate" checked>
+          <span>مخفی‌کردن نرخ و مجموع سود در پیش‌فاکتور مشتری <small>فقط در عکس PNG و متن کپی‌شده اعمال می‌شود؛ در همین صفحه برای فروشنده نمایش داده می‌شود.</small></span>
+        </label>
+      </div>
+      <p class="table-scroll-hint">برای دیدن ستون «ماندهٔ اصل بدهی» جدول را افقی بکشید.</p>
+      <div class="table-actions">
+        <button class="btn ghost" id="copy-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2.5"/><path d="M5 15.5V6.5A2.5 2.5 0 0 1 7.5 4h7"/></svg>
+          کپی متن پیش‌فاکتور برای مشتری
+        </button>
+        <button class="btn gold" id="png-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg>
+          <span id="png-btn-label">ذخیرهٔ عکس پیش‌فاکتور (PNG)</span>
+        </button>
+      </div>
+      <p class="table-hint">متن کپی‌شده آمادهٔ ارسال در واتساپ، ایتا، تلگرام و پیامک است؛ اعداد فارسی، مبلغ تومان و ریال و به حروف در آن آمده. عکس PNG هم برای ارسال در واتساپ و ایتا مناسب است.</p>
+    </section>
 
-      <section class="card formula-card" aria-labelledby="formula-title">
+    <!-- ===================== FORMULA ===================== -->
+    <section class="card formula-card" aria-labelledby="formula-title">
+      <div class="formula-head">
         <h2 id="formula-title">روش محاسبه</h2>
-        <p class="formula-text" id="formula-text"></p>
-        <div class="formula-live" id="formula-live">—</div>
-        <p class="formula-note">مبالغ به تومان و به‌صورت عدد صحیح محاسبه می‌شوند؛ گرد کردن به نزدیک‌ترین تومان انجام می‌شود و اختلاف گرد کردن در چند قسط اول (یا قسط آخر) طوری تنظیم می‌شود که جمع اقساط دقیقاً با جمع بازپرداخت برابر باشد و مانده در پایان صفر شود.</p>
-      </section>
-    </div>
+        <span class="seller-tag">فقط برای فروشنده</span>
+      </div>
+      <p class="formula-text" id="formula-text"></p>
+      <div class="formula-live" id="formula-live">—</div>
+      <p class="formula-note">این بخش فقط در صفحهٔ شماست و در عکس و متن ارسالی به مشتری نمی‌آید. مبالغ به تومان و به‌صورت عدد صحیح محاسبه می‌شوند؛ در حالت گرد کردن، اختلاف در چک آخر اعمال می‌شود تا جمع چک‌ها دقیقاً با جمع بازپرداخت برابر باشد و ماندهٔ اصل بدهی در پایان صفر شود.</p>
+    </section>
   </div>
 
   <!-- ===================== CTA ===================== -->
@@ -583,9 +762,9 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
         <h2>همین محاسبه‌گر، با نام، لوگو و شرایط فروشگاه شما</h2>
         <p>نسخهٔ اختصاصی با لوگو، رنگ برند، شرایط فروش خودتان (پیش‌پرداخت، نرخ، قواعد فروش) و لینک و QR اختصاصی برای قرار دادن روی میز فروشگاه — آمادهٔ تحویل ۲۴ ساعته.</p>
         <ul class="cta-points">
-          <li>لوگو و نام فروشگاه شما در بالای صفحه و داخل عکس پیش‌فاکتور</li>
-          <li>نرخ، پیش‌پرداخت و متن پیش‌فاکتور با شرایط و اطلاعات تماس خودتان</li>
-          <li>لینک اختصاصی + QR برای مشتریان، بدون نصب هیچ برنامه‌ای</li>
+          <li>گرد کردن چک به ۵۰ یا ۱۰۰ هزار تومان، فاصلهٔ چک ۱ تا ۳ ماه، معادل ریالی و به حروف</li>
+          <li>مخفی‌کردن نرخ و سود در پیش‌فاکتور مشتری، نام مشتری و کالا/پلاک و تماس فروشگاه روی PNG</li>
+          <li>لینک اختصاصی + QR برای مشتریان، حالت آفلاین و نصب روی گوشی بدون هیچ برنامه‌ای</li>
         </ul>
         <p class="sample-note">محاسبهٔ نمونه — نسخهٔ اختصاصی با لوگو و شرایط فروشگاه شما تحویل ۲۴ ساعته</p>
       </div>
@@ -595,6 +774,24 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
           سفارش نسخهٔ اختصاصی
         </a>
         <p class="cta-mail">ایمیل سفارش: <a href="mailto:ehsaneramaroon@gmail.com">ehsaneramaroon@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PWA / OFFLINE ===================== -->
+  <section class="container pwa-wrap" aria-labelledby="pwa-title">
+    <div class="card pwa-card">
+      <div class="pwa-copy">
+        <h2 id="pwa-title">حالت آفلاین و نصب روی گوشی</h2>
+        <p>بعد از اولین باز شدن، این صفحه روی گوشی ذخیره می‌شود و بدون اینترنت هم باز می‌شود. با نصب، آیکون محاسبه‌گر روی صفحهٔ گوشی می‌آید.</p>
+      </div>
+      <button class="btn ghost" id="install-btn" type="button">نصب روی گوشی / راهنمای آفلاین</button>
+      <div class="install-guide" id="install-guide" hidden>
+        <ol>
+          <li><b>آیفون (Safari):</b> دکمهٔ اشتراک‌گذاری ← «افزودن به صفحهٔ اصلی».</li>
+          <li><b>اندروید (Chrome):</b> منوی سه‌نقطه ← «Install app» یا «افزودن به صفحهٔ اصلی».</li>
+          <li><b>بدون نصب هم:</b> همین صفحه را باز کنید؛ بعد از بار اول، بدون اینترنت هم کار می‌کند.</li>
+        </ol>
       </div>
     </div>
   </section>
@@ -625,7 +822,12 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
   function enDigits(v){
     return String(v)
       .replace(/[۰-۹]/g, function(d){ return String(FA_DIGITS.indexOf(d)); })
-      .replace(/[٠-٩]/g, function(d){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); });
+      .replace(/[٠-٩]/g, function(d){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); })
+      .replace(/[٫]/g, '.')
+      .replace(/[٬,]/g, '');
+  }
+  function faDecStr(raw){
+    return faDigits(String(raw)).replace('.', '٫');
   }
   function groupDigits(n){
     return String(Math.abs(Math.trunc(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -641,6 +843,43 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
   function sanitizeText(v, max){
     if (typeof v !== 'string') return '';
     return v.replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max).trim();
+  }
+
+  /* ============================================================
+     Persian number words (به حروف)
+  ============================================================ */
+  var FA_ONES = ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه'];
+  var FA_TEENS = ['ده', 'یازده', 'دوازده', 'سیزده', 'چهارده', 'پانزده', 'شانزده', 'هفده', 'هجده', 'نوزده'];
+  var FA_TENS = ['', '', 'بیست', 'سی', 'چهل', 'پنجاه', 'شصت', 'هفتاد', 'هشتاد', 'نود'];
+  var FA_HUNDREDS = ['', 'صد', 'دویست', 'سیصد', 'چهارصد', 'پانصد', 'ششصد', 'هفتصد', 'هشتصد', 'نهصد'];
+  var FA_SCALES = ['', 'هزار', 'میلیون', 'میلیارد', 'تریلیون'];
+
+  function threeDigitsWords(n){
+    var parts = [];
+    var h = Math.floor(n / 100), r = n % 100;
+    if (h) parts.push(FA_HUNDREDS[h]);
+    if (r >= 10 && r < 20){
+      parts.push(FA_TEENS[r - 10]);
+    } else {
+      var t = Math.floor(r / 10), o = r % 10;
+      if (t) parts.push(FA_TENS[t]);
+      if (o) parts.push(FA_ONES[o]);
+    }
+    return parts.join(' و ');
+  }
+  function faWords(num){
+    var n = Math.floor(Math.abs(Number(num) || 0));
+    if (!n) return 'صفر';
+    var groups = [];
+    while (n > 0){ groups.push(n % 1000); n = Math.floor(n / 1000); }
+    var out = [];
+    for (var i = groups.length - 1; i >= 0; i--){
+      if (!groups[i]) continue;
+      var w = threeDigitsWords(groups[i]);
+      if (i > 0 && i < FA_SCALES.length) w += ' ' + FA_SCALES[i];
+      out.push(w);
+    }
+    return out.join(' و ');
   }
 
   /* ============================================================
@@ -726,6 +965,9 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     var len = jMonthLength(ny, nm);
     return { jy: ny, jm: nm, jd: Math.min(j.jd, len) };
   }
+  function addJDays(j, n){
+    return d2j(j2d(j.jy, j.jm, j.jd) + n);
+  }
   function weekdayIndex(j){
     var jdn = j2d(j.jy, j.jm, j.jd);
     return mod(jdn + 1, 7);
@@ -740,62 +982,113 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     return d2j(g2d(n.getFullYear(), n.getMonth() + 1, n.getDate()));
   }
 
+  /* ---------- Friday + Nowruz (1..4 Farvardin) holiday handling ---------- */
+  function isHoliday(j){
+    if (!j) return '';
+    if (weekdayIndex(j) === 5) return 'friday';
+    if (j.jm === 1 && j.jd >= 1 && j.jd <= 4) return 'nowruz';
+    return '';
+  }
+  function resolveHoliday(j, skip){
+    var reason = isHoliday(j);
+    if (!reason) return { date: j, shifted: false, holiday: false, reason: '' };
+    if (!skip) return { date: j, shifted: false, holiday: true, reason: reason };
+    var d = j, guard = 0;
+    while (isHoliday(d) && guard < 12){ d = addJDays(d, 1); guard++; }
+    return { date: d, shifted: true, holiday: true, reason: reason };
+  }
+  function holidayBadgeText(row){
+    if (!row || !row.holiday) return '';
+    if (row.shifted){
+      return row.reason === 'friday' ? 'جمعه بود ← منتقل شد' : 'تعطیل نوروز بود ← منتقل شد';
+    }
+    return row.reason === 'friday' ? 'جمعه — تعطیل بانک' : 'تعطیل نوروز — تعطیل بانک';
+  }
+
+  /* ============================================================
+     rounding cheques
+  ============================================================ */
+  function applyRounding(rawInst, totalPay, unit){
+    var n = rawInst.length;
+    var out = rawInst.slice();
+    if (!unit || unit <= 0 || n <= 1) {
+      return { installments: out, applied: false };
+    }
+    var i, acc = 0;
+    for (i = 0; i < n - 1; i++){
+      var r = Math.round(rawInst[i] / unit) * unit;
+      if (r <= 0 && rawInst[i] > 0) r = unit;
+      out[i] = r;
+      acc += r;
+    }
+    var last = totalPay - acc;
+    var guard = 0;
+    while (last <= 0 && guard < n * 4){
+      var idx = -1;
+      for (i = 0; i < n - 1; i++){
+        if (out[i] > unit && (idx === -1 || out[i] > out[idx])) idx = i;
+      }
+      if (idx === -1) break;
+      out[idx] -= unit;
+      acc -= unit;
+      last = totalPay - acc;
+      guard++;
+    }
+    if (last <= 0){
+      // cannot build a positive rounded schedule: fall back to exact amounts
+      return { installments: rawInst.slice(), applied: false };
+    }
+    out[n - 1] = last;
+    return { installments: out, applied: true };
+  }
+
   /* ============================================================
      calculator core
   ============================================================ */
+  function distributeEqual(total, months){
+    var base = Math.floor(total / months);
+    var extra = total - base * months;
+    var arr = [];
+    for (var k = 0; k < months; k++) arr.push(base + (k < extra ? 1 : 0));
+    return arr;
+  }
+
   function calculate(inp){
     var total = Math.round(inp.total);
-    var down = Math.round(inp.down);
-    var financed = total - down;
+    var down = Math.round(inp.down || 0);
+    var fee = Math.round(inp.fee || 0);
+    var financed = total - down + fee;
     var months = inp.months;
     var rate = inp.rate;
+    var interval = Math.max(1, Math.round(inp.interval || 1));
+    var termMonths = months * interval;
     var start = inp.start;
     var step = inp.step || 0;
-    var rows = [];
-    var totalInterest = 0;
-    var totalPay = 0;
+    var rounding = inp.rounding || 0;
+    var holidaySkip = !!inp.holidaySkip;
+    var mode = (inp.mode === 'multiplier') ? 'market' : inp.mode;
+    var equalSplit = !!inp.equalSplit && mode !== 'market';
+    var basis = [];
     var k, q;
 
-    if (inp.mode === 'simple'){
-      var base = Math.floor(financed / months);
-      var extra = financed - base * months;
-      var remaining = financed;
-      for (k = 0; k < months; k++){
-        var principal = base + (k < extra ? 1 : 0);
-        var interest = Math.round(remaining * rate / 100);
-        var installment = principal + interest;
-        remaining -= principal;
-        rows.push({
-          no: k + 1,
-          date: addJMonths(start, k),
-          principal: principal,
-          interest: interest,
-          installment: installment,
-          remaining: remaining
-        });
-      }
-      totalInterest = rows.reduce(function(s, r){ return s + r.interest; }, 0);
-      totalPay = financed + totalInterest;
-    } else {
-      var interestTotal = Math.round(financed * rate * months / 100);
-      totalPay = financed + interestTotal;
+    if (mode === 'market'){
+      var interestTotal = Math.round(financed * rate * termMonths / 100);
+      var totalPayM = financed + interestTotal;
       var g = step / 100;
-      var weights = [];
-      var sumW = 0;
+      var weights = [], sumW = 0;
       for (k = 0; k < months; k++){
-        var w = Math.pow(1 + g, Math.floor(k / 12));
+        var w = Math.pow(1 + g, Math.floor((k * interval) / 12));
         weights.push(w);
         sumW += w;
       }
-      var raw = weights.map(function(weight){ return totalPay * weight / sumW; });
+      var raw = weights.map(function(weight){ return totalPayM * weight / sumW; });
       var inst = raw.map(function(x){ return Math.floor(x); });
-      var rem = totalPay - inst.reduce(function(s, x){ return s + x; }, 0);
-      var order = raw.map(function(x, i){ return { i: i, frac: x - Math.floor(x) }; })
+      var remM = totalPayM - inst.reduce(function(s, x){ return s + x; }, 0);
+      var orderM = raw.map(function(x, i){ return { i: i, frac: x - Math.floor(x) }; })
         .sort(function(a, b){ return (b.frac - a.frac) || (a.i - b.i); });
-      for (q = 0; q < rem; q++){ inst[order[q].i] += 1; }
+      for (q = 0; q < remM; q++){ inst[orderM[q].i] += 1; }
 
-      // principal share proportional to installment, rounded with largest remainder so sum == financed
-      var pRaw = inst.map(function(x){ return financed * x / totalPay; });
+      var pRaw = inst.map(function(x){ return financed * x / totalPayM; });
       var pFloor = pRaw.map(function(x){ return Math.floor(x); });
       var pRem = financed - pFloor.reduce(function(s, x){ return s + x; }, 0);
       var pOrder = pRaw.map(function(x, i){ return { i: i, frac: x - Math.floor(x) }; })
@@ -804,19 +1097,65 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
 
       var principalCum = 0;
       for (k = 0; k < months; k++){
-        var pr = pFloor[k];
-        var ins = inst[k];
-        principalCum += pr;
-        rows.push({
-          no: k + 1,
-          date: addJMonths(start, k),
-          principal: pr,
-          interest: ins - pr,
-          installment: ins,
-          remaining: financed - principalCum
+        principalCum += pFloor[k];
+        basis.push({
+          principal: pFloor[k],
+          interest: inst[k] - pFloor[k],
+          remaining: financed - principalCum,
+          rawInstallment: inst[k]
         });
       }
-      totalInterest = totalPay - financed;
+    } else {
+      // balance: interest on remaining principal each period
+      var base = Math.floor(financed / months);
+      var extra = financed - base * months;
+      var remaining = financed;
+      for (k = 0; k < months; k++){
+        var principal = base + (k < extra ? 1 : 0);
+        var interest = Math.round(remaining * rate / 100 * interval);
+        remaining -= principal;
+        basis.push({
+          principal: principal,
+          interest: interest,
+          remaining: remaining,
+          rawInstallment: principal + interest
+        });
+      }
+      if (equalSplit){
+        var eq = distributeEqual(basis.reduce(function(s, b){ return s + b.rawInstallment; }, 0), months);
+        for (k = 0; k < months; k++) basis[k].rawInstallment = eq[k];
+      }
+    }
+
+    var totalPay = basis.reduce(function(s, b){ return s + b.rawInstallment; }, 0);
+    var totalInterest = totalPay - financed;
+    var rawInst = basis.map(function(b){ return b.rawInstallment; });
+    var rnd = applyRounding(rawInst, totalPay, rounding);
+    var finalInst = rnd.installments;
+
+    var rows = [];
+    var shiftedCount = 0, holidayCount = 0;
+    for (k = 0; k < months; k++){
+      var rawDate = addJMonths(start, k * interval);
+      var h = resolveHoliday(rawDate, holidaySkip);
+      if (h.holiday) holidayCount++;
+      if (h.shifted) shiftedCount++;
+      var row = {
+        no: k + 1,
+        rawDate: rawDate,
+        date: h.date,
+        holiday: h.holiday,
+        shifted: h.shifted,
+        reason: h.reason,
+        principal: basis[k].principal,
+        interest: basis[k].interest,
+        remaining: basis[k].remaining,
+        rawInstallment: basis[k].rawInstallment,
+        installment: finalInst[k],
+        rial: finalInst[k] * 10,
+        wordsRial: faWords(finalInst[k] * 10)
+      };
+      rows.push(row);
     }
 
     var maxInst = rows.reduce(function(m, r){ return Math.max(m, r.installment); }, -Infinity);
@@ -825,19 +1164,32 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
       ok: true,
       total: total,
       down: down,
+      fee: fee,
       financed: financed,
       months: months,
       rate: rate,
-      mode: inp.mode,
-      step: step,
+      mode: mode,
+      step: (mode === 'market') ? step : 0,
       start: start,
+      interval: interval,
+      termMonths: termMonths,
+      rounding: rounding,
+      roundingApplied: rnd.applied,
+      equalSplit: equalSplit,
+      holidaySkip: holidaySkip,
       rows: rows,
       totalInterest: totalInterest,
       totalPay: totalPay,
-      first: rows[0].installment,
-      last: rows[rows.length - 1].installment,
+      totalCompleted: down + totalPay,
+      first: finalInst[0],
+      last: finalInst[months - 1],
+      rawFirst: rawInst[0],
+      rawLast: rawInst[months - 1],
       equalInstallments: (maxInst - minInst) <= 1,
-      exactEqual: maxInst === minInst
+      exactEqual: maxInst === minInst,
+      shiftedCount: shiftedCount,
+      holidayCount: holidayCount,
+      sumInstallments: finalInst.reduce(function(s, x){ return s + x; }, 0)
     };
   }
 
@@ -852,41 +1204,72 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
       else if (s.downPercent >= 100) e.down = 'درصد پیش‌پرداخت باید کمتر از ۱۰۰ باشد.';
       else if (s.total > 0 && Math.round(s.total * s.downPercent / 100) >= s.total) e.down = 'پیش‌پرداخت باید کمتر از مبلغ کل باشد.';
     }
-    if (!Number.isInteger(s.months) || s.months < 1 || s.months > 36) e.months = 'تعداد اقساط باید بین ۱ تا ۳۶ ماه باشد.';
+    if (!(s.fee >= 0) || !isFinite(s.fee)) e.fee = 'کارمزد / بیمه نامعتبر است.';
+    else if (s.fee > 10000000000000) e.fee = 'مبلغ کارمزد / بیمه بیش از حد مجاز است.';
+    if (!Number.isInteger(s.months) || s.months < 1 || s.months > 36) e.months = 'تعداد چک‌ها باید بین ۱ تا ۳۶ باشد.';
     if (!(s.rate >= 0) || !isFinite(s.rate)) e.rate = 'نرخ سود ماهانه را وارد کنید (مثلاً ۳).';
     else if (s.rate > 100) e.rate = 'نرخ سود ماهانه حداکثر ۱۰۰ درصد است.';
-    if (s.mode === 'multiplier'){
+    if (s.mode === 'market'){
       if (!(s.step >= 0) || !isFinite(s.step)) e.step = 'درصد افزایش سالانه را وارد کنید (۰ تا ۱۰۰).';
       else if (s.step > 100) e.step = 'افزایش سالانه حداکثر ۱۰۰ درصد است.';
     }
     var d = s.start;
-    if (!d || d.jy < 1400 || d.jy > 1420 || d.jm < 1 || d.jm > 12 || d.jd < 1 || d.jd > jMonthLength(d.jy, d.jm)){
+    if (!d || d.jy < 1400 || d.jy > 1425 || d.jm < 1 || d.jm > 12 || d.jd < 1 || d.jd > jMonthLength(d.jy, d.jm)){
       e.date = 'تاریخ شروع نامعتبر است.';
     }
     return e;
   }
 
+  function intervalPhrase(r){
+    return r.interval === 1 ? 'هر ۱ ماه یک چک' : ('هر ' + faDigits(r.interval) + ' ماه یک چک');
+  }
+  function intervalShort(r){
+    return r.interval === 1 ? 'هر ۱ ماه' : ('هر ' + faDigits(r.interval) + ' ماه');
+  }
+  function roundingLabel(unit){
+    if (unit === 50000) return '۵۰ هزار تومان';
+    if (unit === 100000) return '۱۰۰ هزار تومان';
+    return 'بدون گرد کردن';
+  }
   function modeLabel(r){
-    if (r.mode === 'simple') return 'سود ساده روی مانده';
-    return (r.step > 0) ? 'مضربی پلکانی' : 'مضربی (اقساط مساوی)';
+    if (r.mode === 'market'){
+      return r.step > 0 ? 'سود ثابت بازاری (پلکانی)' : 'سود ثابت بازاری (اقساط مساوی)';
+    }
+    return r.equalSplit ? 'سود روی مانده (اقساط مساوی)' : 'سود روی مانده (اقساط نزولی)';
   }
 
   /* ============================================================
      state
   ============================================================ */
+  var DEFAULT_NOTE = 'اعتبار ۲۴ ساعته — ملاک قیمت روز معامله';
   var state = {
     total: 100000000,
     downMode: 'percent',
     downAmount: 30000000,
     downPercent: 30,
+    fee: 0,
     months: 12,
     rate: 3,
-    mode: 'simple',
+    mode: 'market',
     step: 0,
-    start: { jy: 1405, jm: 11, jd: 1 }
+    interval: 1,
+    rounding: 100000,
+    holidaySkip: true,
+    equalSplit: false,
+    start: null,
+    startAuto: true,
+    startOffset: 1
   };
-  var currentShop = 'فروشگاه شما';
-  var currentNote = '';
+  var proforma = {
+    customer: '',
+    item: '',
+    shop: 'فروشگاه شما',
+    shopPhone: '',
+    shopAddress: '',
+    note: DEFAULT_NOTE,
+    hideRate: true,
+    paid: false
+  };
   var lastResult = null;
 
   function getDown(){
@@ -898,34 +1281,46 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
   }
 
   /* ============================================================
-     params (?shop=...&note=...) — textContent only, XSS-safe
+     params (?shop=...&note=...&paid=1) — textContent only, XSS-safe
   ============================================================ */
+  function updateBrandTitle(){
+    var custom = proforma.shop && proforma.shop !== 'فروشگاه شما';
+    document.title = custom ? ('محاسبه‌گر اقساط و چک صیادی — ' + proforma.shop) : 'محاسبه‌گر آنلاین اقساط و چک صیادی';
+  }
+  function renderNote(){
+    var el = byId('sum-shop-note');
+    if (proforma.note){
+      el.textContent = proforma.note;
+      el.hidden = false;
+    } else {
+      el.textContent = '';
+      el.hidden = true;
+    }
+  }
   function setupParams(){
-    var shopRaw = '', noteRaw = '';
+    var shopRaw = '', noteRaw = '', paidRaw = '';
     try {
       var qs = new URLSearchParams(window.location.search);
       shopRaw = qs.get('shop') || '';
       noteRaw = qs.get('note') || '';
+      paidRaw = qs.get('paid') || '';
     } catch (err){}
     var shop = sanitizeText(shopRaw, 40);
-    currentNote = sanitizeText(noteRaw, 200);
-    currentShop = shop || 'فروشگاه شما';
-    byId('brand-shop').textContent = currentShop;
-    document.title = shop ? ('محاسبه‌گر اقساط و چک صیادی — ' + shop) : 'محاسبه‌گر آنلاین اقساط و چک صیادی';
-    var noteEl = byId('sum-shop-note');
-    if (currentNote){
-      noteEl.textContent = 'یادداشت فروشگاه: ' + currentNote;
-      noteEl.hidden = false;
-    } else {
-      noteEl.textContent = '';
-      noteEl.hidden = true;
-    }
+    var note = sanitizeText(noteRaw, 200);
+    proforma.shop = shop || 'فروشگاه شما';
+    proforma.note = note || DEFAULT_NOTE;
+    proforma.paid = (paidRaw === '1');
+    byId('shop-input').value = shop;
+    byId('note-input').value = proforma.note;
+    byId('brand-shop').textContent = proforma.shop;
+    updateBrandTitle();
+    renderNote();
   }
 
   /* ============================================================
      rendering
   ============================================================ */
-  var ERR_IDS = { total: 'total-error', down: 'down-error', months: 'months-error', rate: 'rate-error', step: 'step-error', date: 'date-error' };
+  var ERR_IDS = { total: 'total-error', down: 'down-error', fee: 'fee-error', months: 'months-error', rate: 'rate-error', step: 'step-error', date: 'date-error' };
 
   function showErrors(errors){
     Object.keys(ERR_IDS).forEach(function(k){
@@ -935,59 +1330,92 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     });
     byId('total-input').classList.toggle('invalid', !!errors.total);
     byId('down-input').classList.toggle('invalid', !!errors.down);
+    byId('fee-input').classList.toggle('invalid', !!errors.fee);
     byId('rate-input').classList.toggle('invalid', !!errors.rate);
     byId('step-input').classList.toggle('invalid', !!errors.step);
   }
 
   function formulaTitle(r){
-    if (r.mode === 'simple') return 'روش محاسبه: سود ساده روی مانده';
-    return (r.step > 0) ? 'روش محاسبه: سود مضربی پلکانی' : 'روش محاسبه: سود مضربی (اقساط مساوی)';
+    if (r.mode === 'market') return r.step > 0 ? 'روش محاسبه — سود ثابت بازاری (پلکانی)' : 'روش محاسبه — سود ثابت بازاری (اقساط مساوی)';
+    return r.equalSplit ? 'روش محاسبه — سود روی مانده (اقساط مساوی)' : 'روش محاسبه — سود روی مانده (اقساط نزولی)';
   }
-  function formulaBody(mode){
-    if (mode === 'simple'){
-      return 'در این روش سود هر ماه فقط روی ماندهٔ بدهی حساب می‌شود، نه روی کل مبلغ: سود ماه = ماندهٔ ابتدای ماه × نرخ سود ماهانه. اصل بدهی به نسبت مساوی بین اقساط تقسیم می‌شود؛ پس هر ماه که بدهی کم می‌شود، سود آن ماه هم کمتر می‌شود و قسط‌ها به‌تدریج کم می‌شوند.';
+  function formulaBody(r){
+    if (r.mode === 'market'){
+      return 'سود به‌صورت ثابت روی کل مبلغ قابل تقسیط برای تمام مدت بازپرداخت حساب می‌شود: سود کل = مبلغ قابل تقسیط × نرخ ماهانه × تعداد ماه‌های بازپرداخت (تعداد چک × فاصلهٔ چک‌ها). اگر افزایش سالانه صفر باشد، چک‌ها مساوی‌اند؛ اگر بیشتر باشد، از سال دوم (هر ۱۲ ماه) مبلغ چک به همان درصد بیشتر می‌شود.';
     }
-    return 'در این روش سود به‌صورت ثابت (مضربی) روی مبلغ قابل تقسیط برای همهٔ ماه‌ها حساب می‌شود: سود کل = مبلغ قابل تقسیط × نرخ ماهانه × تعداد اقساط. اگر افزایش سالانه ۰ باشد اقساط مساوی‌اند؛ اگر بیشتر باشد، هر ۱۲ ماه قسط به همان درصد بیشتر می‌شود (پلکانی) و سهم هر قسط طوری تنظیم می‌شود که جمع اقساط دقیقاً برابر جمع بازپرداخت باشد.';
+    return 'سود هر دوره فقط روی ماندهٔ اصل بدهی همان دوره حساب می‌شود: سود دوره = ماندهٔ اصل بدهی × نرخ ماهانه × فاصلهٔ چک‌ها. اصل بدهی بین چک‌ها مساوی تقسیم می‌شود؛ پس هرچه جلوتر می‌رویم سود کمتر و مبلغ چک سبک‌تر می‌شود.';
+  }
+
+  function updateTotalWords(){
+    var el = byId('total-words');
+    if (state.total > 0) el.textContent = 'به حروف: ' + faWords(state.total) + ' تومان';
+    else el.textContent = 'به حروف: —';
+  }
+  function updateDownEquiv(){
+    var el = byId('down-equiv');
+    if (state.downMode === 'percent'){
+      if (isFinite(state.downPercent) && state.total > 0){
+        el.textContent = 'معادل ' + faNum(Math.round(state.total * state.downPercent / 100)) + ' تومان';
+        el.hidden = false;
+      } else { el.textContent = ''; el.hidden = true; }
+    } else {
+      if (state.total > 0){
+        var p = state.downAmount / state.total * 100;
+        el.textContent = 'معادل ' + faPct(Math.round(p * 100) / 100) + '٪ از مبلغ کل';
+        el.hidden = false;
+      } else { el.textContent = ''; el.hidden = true; }
+    }
+  }
+  function updateTermHint(){
+    var tm = state.months * state.interval;
+    var t = 'مدت بازپرداخت: ' + faDigits(tm) + ' ماه';
+    if (state.interval > 1) t += ' (' + faDigits(state.months) + ' چک، هر ' + faDigits(state.interval) + ' ماه)';
+    byId('term-hint').textContent = t;
   }
 
   function renderEmpty(errors){
-    byId('sum-mode-badge').textContent = modeLabel({ mode: state.mode, step: state.step || 0 });
-    byId('sum-label').textContent = 'مبلغ قسط';
+    byId('sum-mode-badge').textContent = modeLabel({ mode: state.mode, step: state.step || 0, equalSplit: state.equalSplit });
+    byId('sum-label').textContent = 'مبلغ چک';
     byId('sum-big').textContent = '—';
     byId('sum-sub').textContent = 'با تکمیل اطلاعات، نتیجه همین‌جا نمایش داده می‌شود.';
-    ['stat-financed', 'stat-interest', 'stat-total', 'stat-down'].forEach(function(id){ byId(id).textContent = '—'; });
-    byId('chip-installment').textContent = 'قسط: —';
+    ['stat-financed', 'stat-interest', 'stat-total', 'stat-completed'].forEach(function(id){ byId(id).textContent = '—'; });
+    byId('chip-installment').textContent = 'چک: —';
     byId('schedule-body').replaceChildren();
     byId('rows-count').textContent = '—';
     byId('schedule-meta').textContent = 'جدول پس از وارد کردن اطلاعات معتبر ساخته می‌شود.';
     byId('sched-table').hidden = true;
     var empty = byId('table-empty');
     empty.hidden = false;
-    empty.textContent = errors.total || errors.down || errors.rate || errors.step || errors.months || errors.date || 'اطلاعات واردشده را بررسی کنید.';
+    empty.textContent = errors.total || errors.down || errors.fee || errors.rate || errors.step || errors.months || errors.date || 'اطلاعات واردشده را بررسی کنید.';
     byId('copy-btn').disabled = true;
     byId('png-btn').disabled = true;
-    byId('formula-title').textContent = formulaTitle({ mode: state.mode, step: state.step || 0 });
-    byId('formula-text').textContent = formulaBody(state.mode);
+    byId('formula-title').textContent = formulaTitle({ mode: state.mode, step: state.step || 0, equalSplit: state.equalSplit });
+    byId('formula-text').textContent = formulaBody({ mode: state.mode });
     byId('formula-live').textContent = '—';
   }
 
   function renderResult(r){
     byId('sum-mode-badge').textContent = modeLabel(r);
     if (r.equalInstallments){
-      byId('sum-label').textContent = 'مبلغ هر قسط';
-      byId('sum-big').textContent = faNum(r.first);
-      byId('sum-sub').textContent = faDigits(r.months) + ' قسط ماهانه · ' + modeLabel(r) + (r.exactEqual ? '' : ' · اختلاف ۱ تومانی از گرد کردن');
-      byId('chip-installment').textContent = 'هر قسط: ' + faNum(r.first) + ' تومان';
+      byId('sum-label').textContent = 'مبلغ هر چک';
     } else {
-      byId('sum-label').textContent = 'قسط اول';
-      byId('sum-big').textContent = faNum(r.first);
-      byId('sum-sub').textContent = 'قسط آخر: ' + faNum(r.last) + ' تومان · ' + faDigits(r.months) + ' قسط ماهانه';
-      byId('chip-installment').textContent = 'قسط اول: ' + faNum(r.first) + ' تومان';
+      byId('sum-label').textContent = 'مبلغ چک اول';
     }
+    byId('sum-big').textContent = faNum(r.first);
+    var pieces = [];
+    pieces.push(faDigits(r.months) + ' چک');
+    pieces.push(intervalPhrase(r));
+    pieces.push('پیش‌پرداخت ' + faNum(r.down) + ' تومان');
+    if (!r.equalInstallments) pieces.push('چک آخر ' + faNum(r.last) + ' تومان');
+    var sub = pieces.join(' · ');
+    if (r.equalInstallments && !r.exactEqual) sub += ' · اختلاف ۱ تومانی از گرد کردن';
+    if (r.shiftedCount) sub += ' · ' + faDigits(r.shiftedCount) + ' چک به روز کاری منتقل شد';
+    byId('sum-sub').textContent = sub;
+    byId('chip-installment').textContent = (r.equalInstallments ? 'هر چک: ' : 'چک اول: ') + faNum(r.first) + ' تومان';
     byId('stat-financed').textContent = faNum(r.financed) + ' تومان';
     byId('stat-interest').textContent = faNum(r.totalInterest) + ' تومان';
     byId('stat-total').textContent = faNum(r.totalPay) + ' تومان';
-    byId('stat-down').textContent = faNum(r.down) + ' تومان';
+    byId('stat-completed').textContent = faNum(r.totalCompleted) + ' تومان';
   }
 
   function renderTable(r){
@@ -1005,6 +1433,7 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
       tdNo.appendChild(sNo);
 
       var tdDate = document.createElement('td');
+      tdDate.className = 'cell-wrap';
       var sDate = document.createElement('span');
       sDate.className = 'cell-date';
       sDate.textContent = dateShort(row.date);
@@ -1013,12 +1442,27 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
       sWd.className = 'cell-wd';
       sWd.textContent = weekdayName(row.date);
       tdDate.appendChild(sWd);
+      if (row.holiday){
+        var badge = document.createElement('span');
+        badge.className = 'hol-badge ' + (row.shifted ? 'ok' : 'warn');
+        badge.textContent = holidayBadgeText(row);
+        tdDate.appendChild(badge);
+      }
 
       var tdInst = document.createElement('td');
+      tdInst.className = 'cell-wrap';
       var sInst = document.createElement('span');
       sInst.className = 'cell-num cell-inst';
       sInst.textContent = faNum(row.installment);
       tdInst.appendChild(sInst);
+      var sRial = document.createElement('span');
+      sRial.className = 'cell-rial';
+      sRial.textContent = faNum(row.rial) + ' ریال';
+      tdInst.appendChild(sRial);
+      var sWords = document.createElement('span');
+      sWords.className = 'cell-words';
+      sWords.textContent = row.wordsRial + ' ریال';
+      tdInst.appendChild(sWords);
 
       var tdRem = document.createElement('td');
       var sRem = document.createElement('span');
@@ -1035,34 +1479,49 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     body.appendChild(frag);
     byId('sched-table').hidden = false;
     byId('table-empty').hidden = true;
-    byId('rows-count').textContent = faDigits(r.months) + ' قسط';
-    byId('schedule-meta').textContent = modeLabel(r) + ' · ' + faPct(r.rate) + '٪ ماهانه';
+    byId('rows-count').textContent = faDigits(r.months) + ' چک';
+    var meta = modeLabel(r) + ' · ' + faPct(r.rate) + '٪ ماهانه · ' + intervalShort(r) + ' · ' + (r.rounding > 0 ? ('رُند ' + roundingLabel(r.rounding)) : 'بدون گرد کردن');
+    if (r.shiftedCount) meta += ' · ' + faDigits(r.shiftedCount) + ' چک منتقل شد';
+    byId('schedule-meta').textContent = meta;
     byId('copy-btn').disabled = false;
     byId('png-btn').disabled = false;
   }
 
   function renderFormula(r){
     byId('formula-title').textContent = formulaTitle(r);
-    byId('formula-text').textContent = formulaBody(r.mode);
+    byId('formula-text').textContent = formulaBody(r);
     var live = '';
-    if (r.mode === 'simple'){
-      live = 'نمونهٔ اعداد شما: سود ماه ۱ = ' + faNum(r.financed) + ' × ' + faPct(r.rate) + '٪ = ' + faNum(r.rows[0].interest) +
-        ' تومان · اصل هر قسط ≈ ' + faNum(Math.floor(r.financed / r.months)) +
-        ' تومان · مجموع سود = ' + faNum(r.totalInterest) + ' تومان';
-    } else {
-      live = 'نمونهٔ اعداد شما: سود کل = ' + faNum(r.financed) + ' × ' + faPct(r.rate) + '٪ × ' + faDigits(r.months) + ' = ' + faNum(r.totalInterest) +
-        ' تومان · جمع بازپرداخت = ' + faNum(r.financed) + ' + ' + faNum(r.totalInterest) + ' = ' + faNum(r.totalPay) + ' تومان';
-      if (r.step > 0){
-        live += ' · افزایش سالانه: ' + faPct(r.step) + '٪ از قسط ۱۳ به بعد';
-        if (r.months <= 12) live += ' (با ' + faDigits(r.months) + ' قسط، افزایش سالانه اثری ندارد)';
-      } else {
-        live += ' · هر قسط = ' + faNum(r.totalPay) + ' ÷ ' + faDigits(r.months) + ' = ' + faNum(r.first) + ' تومان';
-      }
+    if (r.fee > 0){
+      live += 'مبلغ قابل تقسیط = ' + faNum(r.total) + ' − ' + faNum(r.down) + ' + ' + faNum(r.fee) + ' کارمزد = ' + faNum(r.financed) + ' تومان · ';
     }
+    if (r.mode === 'market'){
+      live += 'سود = ' + faNum(r.financed) + ' × ' + faPct(r.rate) + '٪ × ' + faDigits(r.termMonths) + ' ماه';
+      if (r.interval > 1) live += ' (' + faDigits(r.months) + ' چک، هر ' + faDigits(r.interval) + ' ماه)';
+      live += ' = ' + faNum(r.totalInterest) + ' تومان';
+      live += ' · جمع بازپرداخت = ' + faNum(r.financed) + ' + ' + faNum(r.totalInterest) + ' = ' + faNum(r.totalPay) + ' تومان';
+      live += ' · مبلغ کل تمام‌شده با پیش‌پرداخت = ' + faNum(r.down) + ' + ' + faNum(r.totalPay) + ' = ' + faNum(r.totalCompleted) + ' تومان';
+      if (r.step > 0){
+        live += ' · افزایش سالانه ' + faPct(r.step) + '٪';
+        if (r.termMonths <= 12) live += ' (با ' + faDigits(r.termMonths) + ' ماه، افزایش سالانه اثری ندارد)';
+      }
+    } else {
+      live += 'سود دوره ۱ = ' + faNum(r.financed) + ' × ' + faPct(r.rate) + '٪' + (r.interval > 1 ? ' × ' + faDigits(r.interval) + ' ماه' : '') + ' = ' + faNum(r.rows[0].interest) + ' تومان';
+      if (r.rows.length > 1){
+        live += ' · سود دوره ۲ = ' + faNum(r.rows[0].remaining) + ' × ' + faPct(r.rate) + '٪' + (r.interval > 1 ? ' × ' + faDigits(r.interval) + ' ماه' : '') + ' = ' + faNum(r.rows[1].interest) + ' تومان';
+      }
+      live += ' · مجموع سود = ' + faNum(r.totalInterest) + ' تومان';
+      live += ' · جمع بازپرداخت = ' + faNum(r.financed) + ' + ' + faNum(r.totalInterest) + ' = ' + faNum(r.totalPay) + ' تومان';
+      live += ' · مبلغ کل تمام‌شده با پیش‌پرداخت = ' + faNum(r.down) + ' + ' + faNum(r.totalPay) + ' = ' + faNum(r.totalCompleted) + ' تومان';
+      if (r.equalSplit) live += ' · تقسیم مساوی چک‌ها روی جمع بازپرداخت (' + faNum(r.totalPay) + ' ÷ ' + faDigits(r.months) + ')';
+    }
+    if (r.rounding > 0) live += ' · گرد کردن هر چک به ' + roundingLabel(r.rounding) + ' (اختلاف در چک آخر)';
     byId('formula-live').textContent = live;
   }
 
   function update(){
+    updateTotalWords();
+    updateDownEquiv();
+    updateTermHint();
     var errors = validate(state);
     showErrors(errors);
     var hasError = Object.keys(errors).length > 0;
@@ -1075,10 +1534,15 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     var result = calculate({
       total: state.total,
       down: down,
+      fee: state.fee,
       months: state.months,
       rate: state.rate,
       mode: state.mode,
-      step: state.mode === 'multiplier' ? state.step : 0,
+      step: state.mode === 'market' ? state.step : 0,
+      interval: state.interval,
+      rounding: state.rounding,
+      holidaySkip: state.holidaySkip,
+      equalSplit: state.mode === 'balance' ? state.equalSplit : false,
       start: state.start
     });
     lastResult = result;
@@ -1091,9 +1555,9 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
      form controls
   ============================================================ */
   function onTotalInput(e){
-    var digits = enDigits(e.target.value).replace(/[^\d]/g, '').slice(0, 13);
-    state.total = digits ? Number(digits) : 0;
-    e.target.value = digits ? groupDigits(state.total) : '';
+    var raw = enDigits(e.target.value).replace(/[^\d]/g, '').slice(0, 13);
+    state.total = raw ? Number(raw) : 0;
+    e.target.value = raw ? faNum(state.total) : '';
     if (state.downMode === 'amount' && state.total > 0){
       state.downPercent = state.downAmount / state.total * 100;
     }
@@ -1105,7 +1569,7 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     if (state.downMode === 'amount'){
       var digits = rawIn.replace(/[^\d]/g, '').slice(0, 13);
       state.downAmount = digits ? Number(digits) : 0;
-      e.target.value = digits ? groupDigits(state.downAmount) : '';
+      e.target.value = digits ? faNum(state.downAmount) : '';
       state.downPercent = state.total > 0 ? state.downAmount / state.total * 100 : NaN;
     } else {
       var raw = rawIn.replace(/[^\d.]/g, '');
@@ -1117,7 +1581,7 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
       } else {
         raw = raw.slice(0, 3);
       }
-      e.target.value = raw;
+      e.target.value = raw === '' ? '' : faDecStr(raw);
       state.downPercent = (raw === '' || raw === '.') ? NaN : Number(raw);
       state.downAmount = isFinite(state.downPercent) ? Math.round(state.total * state.downPercent / 100) : 0;
     }
@@ -1133,7 +1597,7 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     p.classList.toggle('active', !isAmt);
     p.setAttribute('aria-pressed', !isAmt ? 'true' : 'false');
     input.setAttribute('inputmode', isAmt ? 'numeric' : 'decimal');
-    input.setAttribute('placeholder', isAmt ? 'مثلاً 30,000,000' : 'مثلاً 30');
+    input.setAttribute('placeholder', isAmt ? 'مبلغ به تومان' : 'مثلاً ۳۰');
     tag.textContent = isAmt ? 'تومان' : 'درصد';
   }
 
@@ -1143,11 +1607,11 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     if (mode === 'percent'){
       var pct = state.total > 0 ? Math.round(state.downAmount / state.total * 10000) / 100 : 0;
       state.downPercent = pct;
-      input.value = String(pct);
+      input.value = faDecStr(String(pct));
     } else {
       var amt = isFinite(state.downPercent) ? Math.round(state.total * state.downPercent / 100) : 0;
       state.downAmount = amt;
-      input.value = amt ? groupDigits(amt) : '';
+      input.value = amt ? faNum(amt) : '';
     }
     state.downMode = mode;
     syncUnitButtons();
@@ -1164,7 +1628,7 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     } else {
       raw = raw.slice(0, 3);
     }
-    e.target.value = raw;
+    e.target.value = raw === '' ? '' : faDecStr(raw);
     state.rate = (raw === '' || raw === '.') ? NaN : Number(raw);
     updateRatePresets();
     update();
@@ -1180,8 +1644,15 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     } else {
       raw = raw.slice(0, 3);
     }
-    e.target.value = raw;
+    e.target.value = raw === '' ? '' : faDecStr(raw);
     state.step = (raw === '') ? 0 : ((raw === '.') ? NaN : Number(raw));
+    update();
+  }
+
+  function onFeeInput(e){
+    var digits = enDigits(e.target.value).replace(/[^\d]/g, '').slice(0, 13);
+    state.fee = digits ? Number(digits) : 0;
+    e.target.value = digits ? faNum(state.fee) : '';
     update();
   }
 
@@ -1194,7 +1665,7 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
   }
   function setRate(v){
     state.rate = v;
-    byId('rate-input').value = String(v);
+    byId('rate-input').value = faDecStr(String(v));
     updateRatePresets();
     update();
   }
@@ -1207,6 +1678,7 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    updateTermHint();
     update();
   }
   function setMonths(n){
@@ -1214,40 +1686,66 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     updateMonthsUI();
   }
 
+  function updateIntervalUI(){
+    document.querySelectorAll('#interval-group button').forEach(function(b){
+      var on = Number(b.dataset.interval) === state.interval;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    updateTermHint();
+  }
+
+  function updateRoundUI(){
+    document.querySelectorAll('#round-group button').forEach(function(b){
+      var on = Number(b.dataset.round) === state.rounding;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
   function setMode(mode){
     state.mode = mode;
-    var simple = byId('mode-simple'), mult = byId('mode-multiplier');
-    simple.classList.toggle('active', mode === 'simple');
-    simple.setAttribute('aria-checked', mode === 'simple' ? 'true' : 'false');
-    mult.classList.toggle('active', mode === 'multiplier');
-    mult.setAttribute('aria-checked', mode === 'multiplier' ? 'true' : 'false');
-    byId('step-field').hidden = mode !== 'multiplier';
+    var market = byId('mode-market'), balance = byId('mode-balance');
+    market.classList.toggle('active', mode === 'market');
+    market.setAttribute('aria-checked', mode === 'market' ? 'true' : 'false');
+    balance.classList.toggle('active', mode === 'balance');
+    balance.setAttribute('aria-checked', mode === 'balance' ? 'true' : 'false');
+    byId('step-field').hidden = mode !== 'market';
+    byId('equal-split-wrap').hidden = mode !== 'balance';
     update();
   }
 
-  /* ---------- date selects ---------- */
+  /* ---------- start date (auto from today) ---------- */
+  function updateStartChips(){
+    document.querySelectorAll('#start-chips button').forEach(function(b){
+      var off = Number(b.dataset.offset);
+      var on = state.startOffset !== null && state.startOffset === off;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
   function buildDateSelects(){
+    var ty = todayJalali().jy;
     var yearSel = byId('date-year'), monthSel = byId('date-month');
-    for (var y = 1405; y <= 1409; y++){
+    yearSel.replaceChildren();
+    for (var y = ty - 1; y <= ty + 12; y++){
       var o = document.createElement('option');
       o.value = String(y);
       o.textContent = faDigits(y);
       yearSel.appendChild(o);
     }
+    monthSel.replaceChildren();
     J_MONTHS.forEach(function(name, i){
       var om = document.createElement('option');
       om.value = String(i + 1);
       om.textContent = name;
       monthSel.appendChild(om);
     });
-    yearSel.value = String(state.start.jy);
-    monthSel.value = String(state.start.jm);
-    refreshDaySelect(state.start.jd);
+    syncDateSelectsFromState();
   }
-  function refreshDaySelect(preferredDay){
+  function setDayOptions(len, day){
     var daySel = byId('date-day');
-    var y = Number(byId('date-year').value), m = Number(byId('date-month').value);
-    var len = jMonthLength(y, m);
     daySel.replaceChildren();
     for (var d = 1; d <= len; d++){
       var o = document.createElement('option');
@@ -1255,13 +1753,86 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
       o.textContent = faDigits(d);
       daySel.appendChild(o);
     }
-    var day = Math.min(preferredDay || 1, len);
     daySel.value = String(day);
+  }
+  function syncDateSelectsFromState(){
+    var s = state.start;
+    var yearSel = byId('date-year'), monthSel = byId('date-month');
+    var has = false;
+    for (var i = 0; i < yearSel.options.length; i++){
+      if (Number(yearSel.options[i].value) === s.jy) { has = true; break; }
+    }
+    if (!has){
+      var o = document.createElement('option');
+      o.value = String(s.jy);
+      o.textContent = faDigits(s.jy);
+      yearSel.appendChild(o);
+    }
+    yearSel.value = String(s.jy);
+    monthSel.value = String(s.jm);
+    var len = jMonthLength(s.jy, s.jm);
+    setDayOptions(len, Math.min(s.jd, len));
+  }
+  function refreshDaySelect(preferredDay){
+    var y = Number(byId('date-year').value), m = Number(byId('date-month').value);
+    var len = jMonthLength(y, m);
+    var day = Math.min(preferredDay || 1, len);
+    setDayOptions(len, day);
     return { jy: y, jm: m, jd: day };
   }
   function onDateChange(){
-    state.start = refreshDaySelect(Number(byId('date-day').value) || state.start.jd);
+    var y = Number(byId('date-year').value), m = Number(byId('date-month').value);
+    var len = jMonthLength(y, m);
+    var daySel = byId('date-day');
+    var curDay = Number(daySel.value) || state.start.jd;
+    if (daySel.options.length !== len) setDayOptions(len, Math.min(curDay, len));
+    var day = Math.min(curDay, len);
+    daySel.value = String(day);
+    state.start = { jy: y, jm: m, jd: day };
+    state.startAuto = false;
+    state.startOffset = null;
+    updateStartChips();
     update();
+  }
+  function applyStartOffset(offset){
+    state.startOffset = offset;
+    state.startAuto = (offset === 1);
+    state.start = addJMonths(todayJalali(), offset * state.interval);
+    syncDateSelectsFromState();
+    updateStartChips();
+    update();
+  }
+
+  function initStartDate(){
+    state.start = addJMonths(todayJalali(), state.interval);
+    state.startOffset = 1;
+    state.startAuto = true;
+  }
+
+  /* ---------- proforma fields ---------- */
+  function bindProformaInputs(){
+    byId('customer-input').addEventListener('input', function(e){
+      proforma.customer = sanitizeText(e.target.value, 40);
+    });
+    byId('item-input').addEventListener('input', function(e){
+      proforma.item = sanitizeText(e.target.value, 60);
+    });
+    byId('shop-input').addEventListener('input', function(e){
+      var v = sanitizeText(e.target.value, 40);
+      proforma.shop = v || 'فروشگاه شما';
+      byId('brand-shop').textContent = proforma.shop;
+      updateBrandTitle();
+    });
+    byId('shop-phone-input').addEventListener('input', function(e){
+      proforma.shopPhone = sanitizeText(e.target.value, 30);
+    });
+    byId('shop-address-input').addEventListener('input', function(e){
+      proforma.shopAddress = sanitizeText(e.target.value, 80);
+    });
+    byId('note-input').addEventListener('input', function(e){
+      proforma.note = sanitizeText(e.target.value, 200);
+      renderNote();
+    });
   }
 
   /* ============================================================
@@ -1269,26 +1840,41 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
   ============================================================ */
   function buildInvoiceText(r){
     var lines = [];
-    lines.push('پیش‌فاکتور اقساط — ' + currentShop);
+    lines.push('پیش‌فاکتور اقساط و چک صیادی — ' + proforma.shop);
     lines.push('تاریخ صدور: ' + dateShort(todayJalali()));
+    if (proforma.customer) lines.push('مشتری: ' + proforma.customer);
+    if (proforma.item) lines.push('کالا / خودرو / پلاک: ' + proforma.item);
     lines.push('');
     lines.push('مبلغ کل: ' + faNum(r.total) + ' تومان');
     lines.push('پیش‌پرداخت: ' + faNum(r.down) + ' تومان' + (state.downMode === 'percent' && isFinite(state.downPercent) ? ' (' + faPct(state.downPercent) + '٪)' : ''));
+    if (r.fee > 0) lines.push('کارمزد / بیمه: ' + faNum(r.fee) + ' تومان');
     lines.push('مبلغ قابل تقسیط: ' + faNum(r.financed) + ' تومان');
-    lines.push('روش محاسبه: ' + modeLabel(r) + ' · ' + faPct(r.rate) + '٪ ماهانه');
-    lines.push('تعداد اقساط: ' + faDigits(r.months) + ' قسط ماهانه');
-    lines.push('مجموع سود / کارمزد: ' + faNum(r.totalInterest) + ' تومان');
-    lines.push('جمع بازپرداخت: ' + faNum(r.totalPay) + ' تومان');
-    lines.push('');
-    lines.push('جدول سررسید چک‌ها:');
-    r.rows.forEach(function(row){
-      lines.push(faDigits(row.no) + ') ' + dateSlash(row.date) + ' | ' + weekdayName(row.date) + ' | ' + faNum(row.installment) + ' تومان');
-    });
-    if (currentNote){
-      lines.push('');
-      lines.push('یادداشت: ' + currentNote);
+    if (!proforma.hideRate){
+      lines.push('روش محاسبه: ' + modeLabel(r) + ' · ' + faPct(r.rate) + '٪ ماهانه');
+      lines.push('مجموع سود / کارمزد: ' + faNum(r.totalInterest) + ' تومان');
+      lines.push('جمع بازپرداخت: ' + faNum(r.totalPay) + ' تومان');
+      lines.push('مبلغ کل تمام‌شده با پیش‌پرداخت: ' + faNum(r.totalCompleted) + ' تومان');
     }
+    lines.push('تعداد چک‌ها: ' + faDigits(r.months) + ' چک — ' + intervalPhrase(r));
+    if (r.rounding > 0) lines.push('گرد کردن: هر چک رُند ' + roundingLabel(r.rounding) + ' (اختلاف در چک آخر)');
     lines.push('');
+    lines.push('جدول سررسید چک‌ها (تومان | ریال | به حروف):');
+    r.rows.forEach(function(row){
+      var suffix = '';
+      if (row.holiday){
+        if (row.shifted){
+          suffix = row.reason === 'friday' ? ' [جمعه بود؛ به روز کاری بعد منتقل شد]' : ' [تعطیل نوروز بود؛ به روز کاری بعد منتقل شد]';
+        } else {
+          suffix = row.reason === 'friday' ? ' [جمعه — تعطیل بانک]' : ' [تعطیل نوروز — تعطیل بانک]';
+        }
+      }
+      lines.push(faDigits(row.no) + ') ' + dateSlash(row.date) + ' | ' + weekdayName(row.date) + ' | ' + faNum(row.installment) + ' تومان | ' + faNum(row.rial) + ' ریال | به حروف: ' + row.wordsRial + ' ریال' + suffix);
+    });
+    lines.push('');
+    if (r.rounding > 0) lines.push('مبالغ چک‌ها رُند شده و اختلاف گرد کردن در چک آخر اعمال شده است.');
+    if (proforma.shopPhone) lines.push('تلفن فروشگاه: ' + proforma.shopPhone);
+    if (proforma.shopAddress) lines.push('آدرس فروشگاه: ' + proforma.shopAddress);
+    if (proforma.note) lines.push(proforma.note);
     lines.push('محاسبه‌گر آنلاین اقساط و چک صیادی');
     return lines.join('\n');
   }
@@ -1364,8 +1950,8 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     var s = size;
     var f = weight + ' ' + s + 'px ' + family;
     ctx.font = f;
-    while (ctx.measureText(text).width > maxW && s > 12){
-      s -= 2;
+    while (ctx.measureText(text).width > maxW && s > 10){
+      s -= 1;
       f = weight + ' ' + s + 'px ' + family;
       ctx.font = f;
     }
@@ -1385,40 +1971,85 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
       }
     } catch (err){}
 
-    var W = 1080, M = 56;
-    var innerW = W - M * 2;
-    var canvas = document.createElement('canvas');
-    var ctx = canvas.getContext('2d');
+    var W = 1080, M = 56, innerW = W - M * 2;
     var FONT = 'Vazirmatn, Tahoma, sans-serif';
-    ctx.direction = 'rtl';
-    ctx.textBaseline = 'middle';
-    ctx.textAlign = 'right';
+    var isHidden = !!proforma.hideRate;
 
-    ctx.font = '500 19px ' + FONT;
-    var noteLines = currentNote ? wrapCanvasText(ctx, 'یادداشت: ' + currentNote, innerW - 8) : [];
-    var sampleText = 'محاسبهٔ نمونه — نسخهٔ اختصاصی با لوگو و شرایط فروشگاه شما تحویل ۲۴ ساعته';
-    ctx.font = '500 15px ' + FONT;
-    var sampleLines = wrapCanvasText(ctx, sampleText, innerW - 8);
+    var measure = document.createElement('canvas').getContext('2d');
+    measure.direction = 'rtl';
 
-    var HEADER_H = 158, TILE_H = 82, TILE_GAP = 14, BAR_H = 86, TH = 46, ROW_H = 44;
-    var yHeader = M;
-    var yTiles = yHeader + HEADER_H + 22;
-    var tilesH = 2 * TILE_H + TILE_GAP;
-    var yBar = yTiles + tilesH + 16;
-    var yTable = yBar + BAR_H + 22;
-    var tableH = TH + r.rows.length * ROW_H;
-    var yFooter = yTable + tableH + 24;
-    var footerH = noteLines.length * 30 + sampleLines.length * 24 + 14;
-    var H = Math.ceil(yFooter + footerH + 64);
+    var wordsTexts = r.rows.map(function(row){ return row.wordsRial + ' ریال'; });
+    var cols = isHidden ? [52, 190, 178, 190, 358] : [50, 176, 150, 160, 300, 132];
+    var headers = isHidden
+      ? ['ردیف', 'تاریخ سررسید', 'مبلغ چک (تومان)', 'معادل ریال', 'به حروف']
+      : ['ردیف', 'تاریخ سررسید', 'مبلغ چک (تومان)', 'معادل ریال', 'به حروف', 'ماندهٔ اصل بدهی'];
+    var TH = 50;
+    measure.font = '500 14px ' + FONT;
+    var wordsLines = wordsTexts.map(function(t){ return wrapCanvasText(measure, t, cols[4] - 22); });
+    var rowHeights = r.rows.map(function(row, i){
+      var h = 48;
+      if (wordsLines[i].length > 1) h = Math.max(h, 22 + wordsLines[i].length * 19);
+      if (row.holiday) h = Math.max(h, 62);
+      return h;
+    });
+    var tableH = TH + rowHeights.reduce(function(a, b){ return a + b; }, 0);
 
+    var infoLines = [];
+    if (proforma.customer) infoLines.push(['مشتری', proforma.customer]);
+    if (proforma.item) infoLines.push(['کالا / خودرو / پلاک', proforma.item]);
+    var infoH = infoLines.length ? (22 + infoLines.length * 38) : 0;
+
+    measure.font = '700 19px ' + FONT;
+    var noteLines = proforma.note ? wrapCanvasText(measure, proforma.note, innerW - 8) : [];
+    var contactText = '';
+    if (proforma.shopPhone) contactText += 'تلفن: ' + proforma.shopPhone;
+    if (proforma.shopAddress) contactText += (contactText ? ' · ' : '') + 'آدرس: ' + proforma.shopAddress;
+    measure.font = '500 16px ' + FONT;
+    var contactLines = contactText ? wrapCanvasText(measure, contactText, innerW - 8) : [];
+    var roundingNoteText = r.rounding > 0 ? 'مبالغ چک‌ها رُند شده و اختلاف گرد کردن در چک آخر اعمال شده است.' : '';
+    var sampleText = 'نسخهٔ نمونه — سفارش نسخهٔ اختصاصی با لوگو و شرایط فروشگاه شما';
+    measure.font = '500 15px ' + FONT;
+    var sampleLines = proforma.paid ? [] : wrapCanvasText(measure, sampleText, innerW - 8);
+
+    var HEADER_H = 150, TILE_H = 76, TILE_GAP = 12, BAR_H = 84, GAP = 16;
+    var y = M;
+    var yInfo = y;
+    if (infoLines.length) y += infoH + GAP;
+    var yHeader = y; y += HEADER_H + GAP;
+    var yTiles = y; y += 2 * TILE_H + TILE_GAP + GAP;
+    var yBar = y; y += BAR_H + GAP;
+    var yTable = y; y += tableH + 20;
+    var yFooter = y;
+    var footerH = 16 + noteLines.length * 30 + contactLines.length * 26 + (roundingNoteText ? 26 : 0) + (sampleLines.length ? (sampleLines.length * 24 + 4) : 0) + 30;
+    var H = Math.ceil(yFooter + footerH + 30);
+
+    var canvas = document.createElement('canvas');
     canvas.width = W;
     canvas.height = H;
+    var ctx = canvas.getContext('2d');
     ctx.direction = 'rtl';
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'right';
 
     ctx.fillStyle = '#faf6ef';
     ctx.fillRect(0, 0, W, H);
+    var rightX = W - M - 30;
+    var rightEdge = W - M;
+
+    /* info strip: customer + item/plate */
+    if (infoLines.length){
+      rrPath(ctx, M, yInfo, innerW, infoH, 18);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.strokeStyle = '#e2d5c0';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      var iy = yInfo + 22 + 19;
+      infoLines.forEach(function(pair){
+        drawFit(ctx, pair[0] + ': ' + pair[1], rightEdge - 22, iy, innerW - 44, '700', 21, '#1f1a14', FONT);
+        iy += 38;
+      });
+    }
 
     /* header */
     rrPath(ctx, M, yHeader, innerW, HEADER_H, 28);
@@ -1428,39 +2059,48 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     hg.addColorStop(1, '#17130e');
     ctx.fillStyle = hg;
     ctx.fill();
-    var rightX = W - M - 30;
 
     ctx.fillStyle = '#f6c76a';
-    ctx.font = '700 22px ' + FONT;
-    ctx.fillText('پیش‌فاکتور اقساط و چک صیادی', rightX, yHeader + 42);
+    ctx.font = '700 21px ' + FONT;
+    ctx.fillText('پیش‌فاکتور اقساط و چک صیادی', rightX, yHeader + 36);
 
-    var shopSize = 40;
+    var shopSize = 36;
     ctx.font = '800 ' + shopSize + 'px ' + FONT;
-    while (ctx.measureText(currentShop).width > innerW - 60 && shopSize > 20){
+    while (ctx.measureText(proforma.shop).width > innerW - 60 && shopSize > 18){
       shopSize -= 2;
       ctx.font = '800 ' + shopSize + 'px ' + FONT;
     }
     ctx.fillStyle = '#ffffff';
-    ctx.fillText(currentShop, rightX, yHeader + 88);
+    ctx.fillText(proforma.shop, rightX, yHeader + 82);
 
-    ctx.fillStyle = '#cbbba3';
-    ctx.font = '500 19px ' + FONT;
-    ctx.fillText('تاریخ صدور: ' + dateShort(todayJalali()) + ' · ' + faDigits(r.months) + ' قسط ماهانه · ' + modeLabel(r), rightX, yHeader + 128);
+    var metaText = 'تاریخ صدور: ' + dateShort(todayJalali()) + ' · ' + faDigits(r.months) + ' چک — ' + intervalPhrase(r);
+    if (!isHidden) metaText += ' · ' + modeLabel(r) + ' · ' + faPct(r.rate) + '٪ ماهانه';
+    drawFit(ctx, metaText, rightX, yHeader + 124, innerW - 60, '500', 17, '#cbbba3', FONT);
 
     /* tiles 2x2 */
     var tileW = (innerW - TILE_GAP) / 2;
-    var tiles = [
-      ['مبلغ کل', faNum(r.total) + ' تومان'],
-      ['پیش‌پرداخت', faNum(r.down) + ' تومان'],
-      ['مبلغ قابل تقسیط', faNum(r.financed) + ' تومان'],
-      ['مجموع سود / کارمزد', faNum(r.totalInterest) + ' تومان']
-    ];
+    var tiles;
+    if (isHidden){
+      tiles = [
+        ['مبلغ کل', faNum(r.total) + ' تومان'],
+        ['پیش‌پرداخت', faNum(r.down) + ' تومان'],
+        ['مبلغ قابل تقسیط', faNum(r.financed) + ' تومان'],
+        ['تعداد چک‌ها', faDigits(r.months) + ' چک — ' + intervalShort(r)]
+      ];
+    } else {
+      tiles = [
+        ['مبلغ کل', faNum(r.total) + ' تومان'],
+        ['پیش‌پرداخت', faNum(r.down) + ' تومان'],
+        ['مبلغ قابل تقسیط', faNum(r.financed) + ' تومان'],
+        ['مجموع سود / کارمزد', faNum(r.totalInterest) + ' تومان']
+      ];
+    }
     tiles.forEach(function(t, i){
       var col = i % 2;
       var rowIdx = Math.floor(i / 2);
       var x = col === 0 ? (M + innerW - tileW) : M;
-      var y = yTiles + rowIdx * (TILE_H + TILE_GAP);
-      rrPath(ctx, x, y, tileW, TILE_H, 18);
+      var ty = yTiles + rowIdx * (TILE_H + TILE_GAP);
+      rrPath(ctx, x, ty, tileW, TILE_H, 18);
       ctx.fillStyle = '#ffffff';
       ctx.fill();
       ctx.strokeStyle = '#ebe2d4';
@@ -1468,12 +2108,12 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
       ctx.stroke();
       var tx = x + tileW - 20;
       ctx.fillStyle = '#7c7164';
-      ctx.font = '500 18px ' + FONT;
-      ctx.fillText(t[0], tx, y + 26);
-      drawFit(ctx, t[1], tx, y + 57, tileW - 40, '800', 27, '#1f1a14', FONT);
+      ctx.font = '500 17px ' + FONT;
+      ctx.fillText(t[0], tx, ty + 24);
+      drawFit(ctx, t[1], tx, ty + 53, tileW - 40, '800', 26, '#1f1a14', FONT);
     });
 
-    /* summary bar: total pay + installment */
+    /* summary bar */
     rrPath(ctx, M, yBar, innerW, BAR_H, 20);
     ctx.fillStyle = '#fcf1de';
     ctx.fill();
@@ -1483,23 +2123,32 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     var halfW = innerW / 2;
     var rightBarX = M + innerW - 24;
     var leftBarX = M + halfW - 24;
-
+    var rightLabel, rightVal, rightSize;
+    var leftLabel, leftVal;
+    if (isHidden){
+      rightLabel = r.equalInstallments ? 'مبلغ هر چک' : 'مبلغ چک (اول تا آخر)';
+      rightVal = r.equalInstallments ? (faNum(r.first) + ' تومان') : (faNum(r.first) + ' تا ' + faNum(r.last) + ' تومان');
+      rightSize = r.equalInstallments ? 27 : 22;
+      leftLabel = 'فاصلهٔ چک‌ها';
+      leftVal = faDigits(r.months) + ' چک — ' + intervalPhrase(r);
+    } else {
+      rightLabel = 'جمع بازپرداخت';
+      rightVal = faNum(r.totalPay) + ' تومان';
+      rightSize = 26;
+      leftLabel = 'مبلغ کل تمام‌شده با پیش‌پرداخت';
+      leftVal = faNum(r.totalCompleted) + ' تومان';
+    }
     ctx.fillStyle = '#8a6a3a';
-    ctx.font = '600 17px ' + FONT;
-    ctx.fillText('جمع بازپرداخت', rightBarX, yBar + 25);
-    drawFit(ctx, faNum(r.totalPay) + ' تومان', rightBarX, yBar + 58, halfW - 48, '800', 28, '#1f1a14', FONT);
-
+    ctx.font = '600 16px ' + FONT;
+    ctx.fillText(rightLabel, rightBarX, yBar + 24);
+    drawFit(ctx, rightVal, rightBarX, yBar + 56, halfW - 48, '800', rightSize, '#1f1a14', FONT);
     ctx.fillStyle = '#8a6a3a';
-    ctx.font = '600 17px ' + FONT;
-    ctx.fillText(r.equalInstallments ? 'مبلغ هر قسط' : 'مبلغ قسط (اول تا آخر)', leftBarX, yBar + 25);
-    var instText = r.equalInstallments
-      ? (faNum(r.first) + ' تومان')
-      : (faNum(r.first) + ' تا ' + faNum(r.last) + ' تومان');
-    drawFit(ctx, instText, leftBarX, yBar + 58, halfW - 48, '800', r.equalInstallments ? 28 : 23, '#1f1a14', FONT);
+    ctx.font = '600 16px ' + FONT;
+    ctx.fillText(leftLabel, leftBarX, yBar + 24);
+    drawFit(ctx, leftVal, leftBarX, yBar + 56, halfW - 48, '800', 22, '#1f1a14', FONT);
 
-    /* table clipped to rounded rect */
+    /* table */
     var tableX = M, tableW = innerW;
-    var cols = [86, 292, 300, 290];
     var edges = [tableX + tableW];
     cols.forEach(function(w){ edges.push(edges[edges.length - 1] - w); });
 
@@ -1512,48 +2161,111 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     ctx.fillRect(tableX, yTable, tableW, TH);
 
     ctx.fillStyle = '#f6d9a0';
-    ctx.font = '700 18px ' + FONT;
-    var headers = ['ردیف', 'تاریخ سررسید', 'مبلغ قسط (تومان)', 'مانده (تومان)'];
+    ctx.font = '700 15px ' + FONT;
     headers.forEach(function(h, i){
       if (i === 0){
         ctx.textAlign = 'center';
         ctx.fillText(h, (edges[0] + edges[1]) / 2, yTable + TH / 2 + 1);
       } else {
         ctx.textAlign = 'right';
-        ctx.fillText(h, edges[i] - 16, yTable + TH / 2 + 1);
+        ctx.fillText(h, edges[i] - 10, yTable + TH / 2 + 1);
       }
     });
     ctx.textAlign = 'right';
 
+    var ry = yTable + TH;
     r.rows.forEach(function(row, idx){
-      var ry = yTable + TH + idx * ROW_H;
+      var rh = rowHeights[idx];
       if (idx % 2 === 1){
         ctx.fillStyle = '#fdfaf5';
-        ctx.fillRect(tableX, ry, tableW, ROW_H);
+        ctx.fillRect(tableX, ry, tableW, rh);
+      }
+      if (idx === r.rows.length - 1){
+        ctx.fillStyle = '#fdf4e4';
+        ctx.fillRect(tableX, ry, tableW, rh);
       }
       ctx.fillStyle = '#f0e8da';
-      ctx.fillRect(tableX, ry + ROW_H - 1, tableW, 1);
-      var midY = ry + ROW_H / 2 + 1;
+      ctx.fillRect(tableX, ry + rh - 1, tableW, 1);
+      var midY = ry + rh / 2 + 1;
 
+      /* no */
       ctx.fillStyle = '#7c7164';
-      ctx.font = '600 18px ' + FONT;
+      ctx.font = '600 16px ' + FONT;
       ctx.textAlign = 'center';
       ctx.fillText(faDigits(row.no), (edges[0] + edges[1]) / 2, midY);
       ctx.textAlign = 'right';
 
-      ctx.fillStyle = '#1f1a14';
-      ctx.font = '700 19px ' + FONT;
-      ctx.fillText(dateShort(row.date) + ' · ' + weekdayName(row.date), edges[1] - 16, midY);
+      /* date + weekday (+ holiday badge) */
+      var dateX = edges[1] - 10;
+      if (row.holiday){
+        ctx.fillStyle = '#1f1a14';
+        ctx.font = '700 16px ' + FONT;
+        ctx.fillText(dateShort(row.date), dateX, midY - 17);
+        ctx.fillStyle = '#7c7164';
+        ctx.font = '500 13px ' + FONT;
+        ctx.fillText(weekdayName(row.date), dateX, midY);
+        ctx.fillStyle = row.shifted ? '#a36a1f' : '#b03325';
+        ctx.font = '700 12px ' + FONT;
+        ctx.fillText(holidayBadgeText(row), dateX, midY + 17);
+      } else {
+        ctx.fillStyle = '#1f1a14';
+        ctx.font = '700 16px ' + FONT;
+        ctx.fillText(dateShort(row.date), dateX, midY - 8);
+        ctx.fillStyle = '#7c7164';
+        ctx.font = '500 12px ' + FONT;
+        ctx.fillText(weekdayName(row.date), dateX, midY + 9);
+      }
 
+      /* cheque amount (Toman) */
       ctx.fillStyle = '#1f1a14';
-      ctx.font = '800 20px ' + FONT;
-      ctx.fillText(faNum(row.installment), edges[2] - 16, midY);
+      ctx.font = '800 19px ' + FONT;
+      ctx.fillText(faNum(row.installment), edges[2] - 10, midY);
 
-      var isLast = idx === r.rows.length - 1;
-      ctx.fillStyle = isLast ? '#a36a1f' : '#3b3126';
-      ctx.font = (isLast ? '800 ' : '600 ') + '19px ' + FONT;
-      ctx.fillText(faNum(row.remaining), edges[3] - 16, midY);
+      /* rial */
+      ctx.fillStyle = '#3b3126';
+      ctx.font = '700 16px ' + FONT;
+      ctx.fillText(faNum(row.rial) + ' ریال', edges[3] - 10, midY);
+
+      /* words */
+      var wl = wordsLines[idx];
+      ctx.fillStyle = '#5c5040';
+      ctx.font = '500 14px ' + FONT;
+      var wy0 = midY - (wl.length - 1) * 9.5;
+      wl.forEach(function(line, li){
+        ctx.fillText(line, edges[4] - 10, wy0 + li * 19);
+      });
+
+      /* remaining principal (shown only when rate is not hidden) */
+      if (!isHidden){
+        var isLast = idx === r.rows.length - 1;
+        ctx.fillStyle = isLast ? '#a36a1f' : '#3b3126';
+        ctx.font = (isLast ? '800 ' : '600 ') + '16px ' + FONT;
+        ctx.fillText(faNum(row.remaining), edges[5] - 10, midY);
+      }
+      ry += rh;
     });
+
+    /* subtle diagonal «نمونه» watermark across the table (demo only, not with ?paid=1) */
+    if (!proforma.paid){
+      ctx.save();
+      ctx.globalAlpha = 0.13;
+      ctx.fillStyle = '#a36a1f';
+      ctx.font = '800 132px ' + FONT;
+      ctx.textAlign = 'center';
+      var cxm = tableX + tableW / 2;
+      var cym = yTable + tableH / 2;
+      var span = Math.ceil(tableH / 430) + 1;
+      for (var wi = -span; wi <= span; wi++){
+        var wy = cym + wi * 430;
+        if (wy < yTable + 70 || wy > yTable + tableH - 40) continue;
+        ctx.save();
+        ctx.translate(cxm, wy);
+        ctx.rotate(-Math.PI / 6);
+        ctx.fillText('نمونه', 0, 0);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
     ctx.restore();
 
     rrPath(ctx, tableX, yTable, tableW, tableH, 18);
@@ -1562,27 +2274,45 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     ctx.stroke();
 
     /* footer */
-    var fy = yFooter;
+    var fy = yFooter + 14;
     ctx.textAlign = 'right';
     if (noteLines.length){
       ctx.fillStyle = '#3b3126';
-      ctx.font = '600 19px ' + FONT;
+      ctx.font = '700 19px ' + FONT;
       noteLines.forEach(function(line){
-        ctx.fillText(line, W - M - 4, fy + 12);
+        ctx.fillText(line, rightEdge - 4, fy);
         fy += 30;
       });
       fy += 2;
     }
-    ctx.fillStyle = '#8a7b67';
-    ctx.font = '500 15px ' + FONT;
-    sampleLines.forEach(function(line){
-      ctx.fillText(line, W - M - 4, fy + 11);
-      fy += 24;
-    });
+    if (contactLines.length){
+      ctx.fillStyle = '#5c5040';
+      ctx.font = '500 16px ' + FONT;
+      contactLines.forEach(function(line){
+        ctx.fillText(line, rightEdge - 4, fy);
+        fy += 26;
+      });
+      fy += 2;
+    }
+    if (roundingNoteText){
+      ctx.fillStyle = '#8a7b67';
+      ctx.font = '500 15px ' + FONT;
+      ctx.fillText(roundingNoteText, rightEdge - 4, fy);
+      fy += 26;
+    }
+    if (sampleLines.length){
+      ctx.fillStyle = '#8a7b67';
+      ctx.font = '500 15px ' + FONT;
+      sampleLines.forEach(function(line){
+        ctx.fillText(line, rightEdge - 4, fy);
+        fy += 24;
+      });
+      fy += 4;
+    }
     ctx.textAlign = 'center';
     ctx.fillStyle = '#a39684';
     ctx.font = '500 14px ' + FONT;
-    ctx.fillText('محاسبه‌گر آنلاین اقساط و چک صیادی', W / 2, H - 32);
+    ctx.fillText('محاسبه‌گر آنلاین اقساط و چک صیادی', W / 2, H - 28);
 
     return canvas;
   }
@@ -1601,7 +2331,7 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
           var url = URL.createObjectURL(blob);
           var a = document.createElement('a');
           a.href = url;
-          a.download = 'installment-plan.png';
+          a.download = 'pishfactor-aqsat.png';
           document.body.appendChild(a);
           a.click();
           a.remove();
@@ -1619,6 +2349,32 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
   }
 
   /* ============================================================
+     PWA basics: install button + offline guide + service worker
+  ============================================================ */
+  var deferredPrompt = null;
+  function bindPwa(){
+    window.addEventListener('beforeinstallprompt', function(e){
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+    byId('install-btn').addEventListener('click', function(){
+      if (deferredPrompt && deferredPrompt.prompt){
+        try { deferredPrompt.prompt(); } catch (err){}
+        deferredPrompt = null;
+      }
+      var g = byId('install-guide');
+      g.hidden = !g.hidden;
+    });
+    if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)){
+      window.addEventListener('load', function(){
+        try {
+          navigator.serviceWorker.register('./sw.js').catch(function(){});
+        } catch (err){}
+      });
+    }
+  }
+
+  /* ============================================================
      events + init
   ============================================================ */
   function bindEvents(){
@@ -1628,6 +2384,7 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     byId('unit-percent').addEventListener('click', function(){ setDownMode('percent'); });
     byId('rate-input').addEventListener('input', onRateInput);
     byId('step-input').addEventListener('input', onStepInput);
+    byId('fee-input').addEventListener('input', onFeeInput);
     byId('months-range').addEventListener('input', function(e){ setMonths(Number(e.target.value)); });
     byId('months-minus').addEventListener('click', function(){ setMonths(state.months - 1); });
     byId('months-plus').addEventListener('click', function(){ setMonths(state.months + 1); });
@@ -1641,30 +2398,72 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
       if (!b) return;
       setRate(Number(b.dataset.rate));
     });
-    byId('mode-simple').addEventListener('click', function(){ setMode('simple'); });
-    byId('mode-multiplier').addEventListener('click', function(){ setMode('multiplier'); });
+    byId('interval-group').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-interval]');
+      if (!b) return;
+      state.interval = Number(b.dataset.interval);
+      updateIntervalUI();
+      if (state.startAuto || state.startOffset === 1){
+        state.start = addJMonths(todayJalali(), state.interval);
+        state.startOffset = 1;
+        state.startAuto = true;
+        syncDateSelectsFromState();
+        updateStartChips();
+      } else if (state.startOffset !== null){
+        state.startOffset = null;
+        updateStartChips();
+      }
+      update();
+    });
+    byId('round-group').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-round]');
+      if (!b) return;
+      state.rounding = Number(b.dataset.round);
+      updateRoundUI();
+      update();
+    });
+    byId('start-chips').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-offset]');
+      if (!b) return;
+      applyStartOffset(Number(b.dataset.offset));
+    });
+    byId('mode-market').addEventListener('click', function(){ setMode('market'); });
+    byId('mode-balance').addEventListener('click', function(){ setMode('balance'); });
+    byId('equal-split').addEventListener('change', function(e){ state.equalSplit = !!e.target.checked; update(); });
+    byId('skip-holidays').addEventListener('change', function(e){ state.holidaySkip = !!e.target.checked; update(); });
+    byId('hide-rate').addEventListener('change', function(e){ proforma.hideRate = !!e.target.checked; });
     byId('date-day').addEventListener('change', onDateChange);
     byId('date-month').addEventListener('change', onDateChange);
     byId('date-year').addEventListener('change', onDateChange);
     byId('copy-btn').addEventListener('click', copyInvoice);
     byId('png-btn').addEventListener('click', downloadPng);
+    bindProformaInputs();
+    bindPwa();
   }
 
   function init(){
     setupParams();
+    initStartDate();
     buildDateSelects();
     bindEvents();
     syncUnitButtons();
     updateRatePresets();
+    updateIntervalUI();
+    updateRoundUI();
+    updateStartChips();
     updateMonthsUI();
   }
 
   window.CalcApp = {
-    version: '1.0',
+    version: '2.0',
     state: state,
+    proforma: proforma,
     calculate: calculate,
     validate: validate,
+    applyRounding: applyRounding,
+    faWords: faWords,
     addJMonths: addJMonths,
+    addJDays: addJDays,
     jMonthLength: jMonthLength,
     jalCal: jalCal,
     g2d: g2d,
@@ -1672,10 +2471,18 @@ tr.last-row .cell-rem{color:var(--gold-2);font-weight:800}
     j2d: j2d,
     d2j: d2j,
     weekdayIndex: weekdayIndex,
+    weekdayName: weekdayName,
+    isHoliday: isHoliday,
+    resolveHoliday: resolveHoliday,
+    todayJalali: todayJalali,
     dateShort: dateShort,
+    dateSlash: dateSlash,
     faNum: faNum,
     faDigits: faDigits,
     enDigits: enDigits,
+    faPct: faPct,
+    buildInvoiceText: buildInvoiceText,
+    buildInvoiceCanvas: buildInvoiceCanvas,
     getLastResult: function(){ return lastResult; },
     refresh: update
   };
