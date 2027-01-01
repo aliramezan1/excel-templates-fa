@@ -303,7 +303,7 @@ a{color:inherit}
       </button>
     </div>
     <div class="modal-body" id="setBody">
-      <p class="set-note">این اطلاعات فقط در حافظهٔ همین مرورگر (localStorage روی همین دستگاه) ذخیره می‌شود؛ روی گوشی یا رایانهٔ دیگر در دسترس نیست و با پاک‌شدن حافظهٔ مرورگر از بین می‌رود. برای اطمینان یا انتقال، از «ذخیرهٔ فایل تنظیمات» بکاپ بگیرید. اطلاعات پیش‌فرض نمایشی است؛ قبل از استفاده، نام، تلفن، آدرس و شماره کارت خودتان را وارد کنید.</p>
+      <p class="set-note">نرخ‌ها و اطلاعات مغازه در حافظهٔ همین مرورگر ذخیره می‌شود و با بستن صفحه از بین نمی‌رود. برای انتقال به گوشی یا رایانهٔ دیگر، با «ذخیرهٔ فایل تنظیمات» یک نسخهٔ پشتیبان بگیرید و همان را با «بازیابی از فایل» برگردانید. اطلاعات پیش‌فرض نمایشی است؛ پیش از استفاده، نام، تلفن، آدرس و شماره کارت خودتان را وارد کنید.</p>
 
       <h3 class="set-h">اطلاعات مغازه</h3>
       <div class="set-grid">
@@ -321,7 +321,7 @@ a{color:inherit}
       <div id="setRates"></div>
 
       <h3 class="set-h">بکاپ تنظیمات</h3>
-      <p class="set-note small">با «ذخیرهٔ فایل تنظیمات» یک فایل JSON از نام مغازه و همهٔ نرخ‌ها روی دستگاه ذخیره می‌شود؛ با «بازیابی از فایل» می‌توانید همان را روی گوشی یا مرورگر دیگری برگردانید.</p>
+      <p class="set-note small">با «ذخیرهٔ فایل تنظیمات» یک فایل پشتیبان از نام مغازه و همهٔ نرخ‌ها روی دستگاه ذخیره می‌شود؛ با «بازیابی از فایل» می‌توانید همان را روی گوشی یا مرورگر دیگری برگردانید.</p>
       <div class="set-backup">
         <button type="button" id="exportBtn" class="btn btn-ghost">ذخیرهٔ فایل تنظیمات</button>
         <label class="btn btn-ghost file-btn" for="importFile">بازیابی از فایل<input id="importFile" type="file" accept="application/json,.json" hidden></label>
@@ -344,7 +344,7 @@ const FA_D=['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
 function faDigits(s){return String(s).replace(/[0-9]/g,d=>FA_D[+d]);}
 function normDigits(s){return String(s).replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)));}
 function fmtNum(n){const v=Math.round(Number(n)||0);return faDigits(v.toLocaleString('en-US').replace(/,/g,'٬'));}
-function fmtDec(n){const v=Math.round((Number(n)||0)*100)/100;return faDigits(v.toLocaleString('en-US',{maximumFractionDigits:2}).replace(/,/g,'٬').replace(/\./g,'٫'));}
+function fmtDec(n){const v=Math.round((Number(n)||0)*100)/100;return faDigits(v.toLocaleString('en-US',{maximumFractionDigits:2}).replace(/,/g,'٬'));}
 function fmtToman(n){return fmtNum(n)+' تومان';}
 function ltr(s){return '\u2066'+s+'\u2069';}
 const $=(sel,root=document)=>root.querySelector(sel);
@@ -449,10 +449,10 @@ const DEFAULTS={
     ],
     counter:[
       {id:'none',name:'بدون صفحه',price:0},
-      {id:'mdf3',name:'صفحهٔ MDF ضدآب ۳ سانتی',price:9400000},
-      {id:'mdf5',name:'صفحهٔ MDF ضدآب ۵ سانتی',price:10500000},
-      {id:'corian',name:'صفحهٔ کورین ایرانی',price:14500000},
-      {id:'quartz',name:'صفحهٔ کوارتز ایرانی',price:16500000}
+      {id:'mdf3',name:'صفحهٔ MDF ضدآب ۳ سانتی',price:2200000},
+      {id:'mdf5',name:'صفحهٔ MDF ضدآب ۵ سانتی',price:3200000},
+      {id:'corian',name:'صفحهٔ کورین ایرانی',price:9000000},
+      {id:'quartz',name:'صفحهٔ کوارتز ایرانی',price:12000000}
     ],
     extras:[
       {id:'drawer',name:'کشو با ریل',unit:'عدد',unitPrice:1850000,qtyDef:4},
@@ -512,7 +512,7 @@ const META={
   cabinet:{
     label:'کابینت',
     title:'کابینت — متر طول استاندارد',
-    formula:'قیمت هر متر طول استاندارد = یک متر کابینت زمینی + یک متر کابینت هوایی. زمینی ضریب ۰٫۶، هوایی ضریب ۰٫۴ و کمد ایستاده/جزیره ضریب ۱ دارد. صفحه، یراق و اجرت نصب و حمل جدا حساب می‌شوند.',
+    formula:'قیمت هر متر طول استاندارد = یک متر کابینت زمینی + یک متر کابینت هوایی. زمینی ضریب ۰.۶، هوایی ضریب ۰.۴ و کمد ایستاده/جزیره ضریب ۱ دارد. صفحه، یراق و اجرت نصب و حمل جدا حساب می‌شوند.',
     cols:2,
     fields:[
       {id:'ground',label:'کابینت زمینی (متر)',def:'3.2',min:0,max:100},
@@ -530,13 +530,14 @@ const META={
   },
   curtain:{
     label:'پرده',
-    title:'پرده — عرض پنجره، ضریب چین و عرض طاقه',
-    formula:'متراژ پارچه = تعداد عرض طاقه × (ارتفاع پرده + حاشیهٔ دوخت). تعداد عرض طاقه = عرض پنجره × ضریب چین ÷ عرض طاقه و همیشه رو به بالا گرد می‌شود. آستر، چوب‌پرده، ریل و اجرت دوخت و نصب جدا حساب می‌شوند.',
+    title:'پرده — عرض پنجره، ضریب چین و روش متراژ پارچه',
+    formula:'روش «عرض‌دار» برای پارچه‌های حریر، کتان و بلک‌اوت عرض ۲.۸۰ یا ۳ متر است: متراژ پارچه = عرض پنجره × ضریب چین. روش «قواره‌ای» برای پارچهٔ عرض ۱.۵ متر (مخمل و طرح‌دار) است: طول هر قواره = ارتفاع پرده + حاشیهٔ دوخت و تعداد قواره = عرض پنجره × ضریب چین ÷ عرض طاقه (رو به بالا گرد می‌شود). آستر، چوب‌پرده، ریل و اجرت دوخت و نصب جدا حساب می‌شوند.',
     cols:2,
     fields:[
+      {id:'mode',label:'روش متراژ پارچه',kind:'select',def:'width',full:true,options:[['width','عرض‌دار (عرض پنجره × ضریب چین)'],['panel','قواره‌ای (تعداد قواره × ارتفاع + حاشیه)']]},
       {id:'winW',label:'عرض پنجره (متر)',def:'2.4',min:0.1,max:50},
       {id:'curH',label:'ارتفاع پرده (متر)',def:'2.6',min:0.2,max:15},
-      {id:'pleat',label:'ضریب چین',kind:'select',def:'2.5',options:[['2','۲'],['2.5','۲٫۵'],['3','۳']]},
+      {id:'pleat',label:'ضریب چین',kind:'select',def:'2.5',options:[['2','۲'],['2.5','۲.۵'],['3','۳']]},
       {id:'rollW',label:'عرض طاقهٔ پارچه (متر)',def:'2.8',min:1,max:6},
       {id:'hem',label:'حاشیهٔ دوخت (متر)',def:'0.25',min:0,max:1}
     ],
@@ -674,7 +675,7 @@ function dimFormatInput(inp){
 function localizeDigitsInput(inp){
   const raw=inp.value;
   if(raw==='')return;
-  const out=faDigits(raw).replace(/\./g,'٫');
+  const out=faDigits(raw).replace(/[٫/]/g,'.');
   if(out!==raw)inp.value=out;
 }
 
@@ -819,14 +820,20 @@ function applyPreset(){
 /* ---------- validation & derived values ---------- */
 function readFieldVal(id){
   const n=document.getElementById('fld-'+id);
-  return n?parseNum(n.value):NaN;
+  if(!n)return NaN;
+  if(n.tagName==='SELECT'){
+    const num=parseNum(n.value);
+    return isFinite(num)?num:n.value;
+  }
+  return parseNum(n.value);
 }
 function validateFields(f){
   const M=META[type];
   for(const fd of M.fields){
     const v=f[fd.id];
     if(fd.kind==='select'){
-      if(!isFinite(v))return 'مقدار «'+fd.label+'» را انتخاب کنید.';
+      const node=document.getElementById('fld-'+fd.id);
+      if(!node||!fd.options.some(o=>String(o[0])===node.value))return 'مقدار «'+fd.label+'» را انتخاب کنید.';
       continue;
     }
     if(!isFinite(v))return '«'+fd.label+'» را به عدد وارد کنید.';
@@ -844,10 +851,14 @@ function derivedFor(f){
     return {equiv:equiv};
   }
   if(type==='curtain'){
+    const mode=f.mode==='panel'?'panel':'width';
     const reqWidth=f.winW*f.pleat;
-    const widths=Math.max(1,Math.ceil(reqWidth/f.rollW-1e-9));
     const drop=f.curH+f.hem;
-    return {reqWidth:reqWidth,widths:widths,drop:drop,fabricMeters:widths*drop};
+    if(mode==='panel'){
+      const widths=Math.max(1,Math.ceil(reqWidth/f.rollW-1e-9));
+      return {mode:mode,reqWidth:reqWidth,widths:widths,drop:drop,fabricMeters:widths*drop};
+    }
+    return {mode:mode,reqWidth:reqWidth,widths:0,drop:drop,fabricMeters:reqWidth};
   }
   if(type==='glass'){
     return {area:f.w*f.h*f.count,perimeter:2*(f.w+f.h)*f.count};
@@ -879,17 +890,23 @@ function buildLines(f,d,extraQtys,installRate){
   };
   if(type==='cabinet'){
     add('کابینت '+tier.name,
-      'زمینی '+fmtDec(f.ground)+' × ۰٫۶ + هوایی '+fmtDec(f.wall)+' × ۰٫۴ + کمد '+fmtDec(f.tall)+' × ۱ = '+fmtDec(d.equiv)+' متر استاندارد',
+      'زمینی '+fmtDec(f.ground)+' × ۰.۶ + هوایی '+fmtDec(f.wall)+' × ۰.۴ + کمد '+fmtDec(f.tall)+' × ۱ = '+fmtDec(d.equiv)+' متر استاندارد',
       fmtDec(d.equiv)+' متر استاندارد',tier.price,'متر',d.equiv*tier.price);
     const ctr=T.counter.find(c=>c.id===state.counter);
     if(ctr&&ctr.price>0&&f.counterLen>0){
-      add('صفحه — '+ctr.name,'طول صفحه × نرخ هر متر',fmtDec(f.counterLen)+' متر',ctr.price,'متر',f.counterLen*ctr.price);
+      add(ctr.name,'طول صفحه × نرخ هر متر',fmtDec(f.counterLen)+' متر',ctr.price,'متر',f.counterLen*ctr.price);
     }
     addExtras();
     if(installRate>0)add('اجرت نصب و حمل','',fmtDec(d.equiv)+' متر استاندارد',installRate,'متر',d.equiv*installRate);
   }else if(type==='curtain'){
-    add('پارچه — '+tier.name,
-      'عرض مورد نیاز: '+fmtDec(f.winW)+' × '+fmtDec(f.pleat)+' = '+fmtDec(d.reqWidth)+' متر · تعداد عرض طاقه: '+fmtDec(d.reqWidth)+' ÷ '+fmtDec(f.rollW)+' = '+fmtDec(d.reqWidth/f.rollW)+' ← '+fmtDec(d.widths)+' طاقه · طول هر طاقه: '+fmtDec(f.curH)+' + '+fmtDec(f.hem)+' = '+fmtDec(d.drop)+' متر · متراژ پارچه: '+fmtDec(d.widths)+' × '+fmtDec(d.drop)+' = '+fmtDec(d.fabricMeters)+' متر',
+    let csub;
+    if(d.mode==='panel'){
+      csub='قواره‌ای · عرض مورد نیاز: '+fmtDec(f.winW)+' × '+fmtDec(f.pleat)+' = '+fmtDec(d.reqWidth)+' متر · تعداد عرض طاقه: '+fmtDec(d.reqWidth)+' ÷ '+fmtDec(f.rollW)+' = '+fmtDec(d.reqWidth/f.rollW)+' ← '+fmtDec(d.widths)+' طاقه · طول هر طاقه: '+fmtDec(f.curH)+' + '+fmtDec(f.hem)+' = '+fmtDec(d.drop)+' متر · متراژ پارچه: '+fmtDec(d.widths)+' × '+fmtDec(d.drop)+' = '+fmtDec(d.fabricMeters)+' متر';
+    }else{
+      csub='عرض‌دار · عرض پنجره × ضریب چین: '+fmtDec(f.winW)+' × '+fmtDec(f.pleat)+' = '+fmtDec(d.fabricMeters)+' متر · ارتفاع + حاشیه: '+fmtDec(f.curH)+' + '+fmtDec(f.hem)+' = '+fmtDec(d.drop)+' متر';
+      if(d.drop>f.rollW+1e-9)csub+=' · توجه: ارتفاع + حاشیه از عرض طاقه ('+fmtDec(f.rollW)+' متر) بیشتر است؛ برای این ارتفاع پارچهٔ قواره‌ای مناسب‌تر است';
+    }
+    add('پارچه — '+tier.name, csub,
       fmtDec(d.fabricMeters)+' متر طول',tier.price,'متر طول طاقه',d.fabricMeters*tier.price);
     addExtras();
     if(installRate>0)add('اجرت دوخت و نصب','',fmtDec(d.fabricMeters)+' متر پارچه',installRate,'متر',d.fabricMeters*installRate);
@@ -912,10 +929,9 @@ function buildLines(f,d,extraQtys,installRate){
 function compute(f,d,extraQtys,installRate,discountRaw,customer){
   const built=buildLines(f,d,extraQtys,installRate);
   const subtotal=built.lines.reduce((a,l)=>a+l.amount,0);
-  const discount=Math.min(Math.max(0,discountRaw||0),subtotal);
-  const raw=Math.max(0,subtotal-discount);
-  const total=Math.round(raw/10000)*10000;
-  const deposit=Math.round(total*(cfg.shop.deposit/100)/1000)*1000;
+  const discount=Math.round(Math.min(Math.max(0,discountRaw||0),subtotal));
+  const total=Math.max(0,subtotal-discount);
+  const deposit=Math.round(total*(cfg.shop.deposit/100));
   return {type:type,tier:built.tier,lines:built.lines,subtotal:subtotal,discount:discount,total:total,rial:total*10,deposit:deposit,customer:customer,shop:shopLabel()};
 }
 
@@ -1075,7 +1091,7 @@ function renderProforma(r){
     pay=el('div',{class:'pf-pay'},el('strong',{text:'شرایط پرداخت: '}),payKids);
   }
   const terms=el('div',{class:'pf-terms',text:'ابعاد نهایی پس از اندازه‌گیری دقیق محل تثبیت می‌شود. نرخ‌ها بر اساس قیمت روز محاسبه شده و در صورت تغییر بازار پیش از شروع کار به‌روزرسانی می‌شود.'});
-  const foot=el('div',{class:'pf-foot',text:'این برگه پیش‌فاکتور است و فاکتور رسمی مالیاتی نیست. · '+r.shop});
+  const foot=el('div',{class:'pf-foot',text:'این برگه پیش‌فاکتور است و فاکتور رسمی مالیاتی نیست — '+r.shop});
   sheet.replaceChildren.apply(sheet,[head,cust,table,totals,pay,terms,foot].filter(Boolean));
   waBtn.href='https://wa.me/?text='+encodeURIComponent(buildQuoteText(r));
 }
@@ -1221,7 +1237,7 @@ function drawProforma(r){
   ctx.strokeStyle='#e7e0d4';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
   y+=26;
   ctx.textAlign='center';ctx.fillStyle='#8a847a';ctx.font='400 14px '+FONT;
-  ctx.fillText('این برگه پیش‌فاکتور است و فاکتور رسمی مالیاتی نیست. · '+r.shop,W/2,y);
+  ctx.fillText('این برگه پیش‌فاکتور است و فاکتور رسمی مالیاتی نیست — '+r.shop,W/2,y);
   y+=24;
   const H=Math.max(400,Math.min(tmp.height,Math.ceil(y)));
   const out=document.createElement('canvas');out.width=W;out.height=H;
