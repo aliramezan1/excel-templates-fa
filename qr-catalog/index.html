@@ -695,6 +695,17 @@ body.modal-open,body.drawer-open{overflow:hidden}
   *,.card{animation:none !important;transition:none !important;scroll-behavior:auto !important}
 }
 </style>
+<style id="cc-style">
+.cc-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.cc-row>.cc-btn{flex:1 1 165px;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid #ead3a8;background:#fcf1de;color:#8a5a17;font-family:inherit;font-size:.85rem;font-weight:700;line-height:1.5;text-decoration:none;direction:rtl;text-align:center;transition:background .15s,border-color .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.cc-row>.cc-btn:hover,.cc-row>.cc-btn:focus-visible{background:#f7e2bc;border-color:#c2832e;outline:none}
+.cc-row>.cc-btn:active{transform:scale(.99)}
+.cc-row>.cc-btn svg{width:17px;height:17px;flex:none}
+.cc-row>.cc-btn bdi{direction:ltr;unicode-bidi:isolate;font-weight:800}
+.cc-row.cc-dark>.cc-btn{border-color:rgba(246,199,106,.45);background:rgba(246,199,106,.12);color:#f6c76a}
+.cc-row.cc-dark>.cc-btn:hover,.cc-row.cc-dark>.cc-btn:focus-visible{background:rgba(246,199,106,.22);border-color:rgba(246,199,106,.8)}
+@media(max-width:420px){.cc-row>.cc-btn{flex-basis:100%}}
+</style>
 </head>
 <body id="top">
 
@@ -896,6 +907,16 @@ body.modal-open,body.drawer-open{overflow:hidden}
               </a>
               <a class="btn ghost" href="https://aliramezan1.github.io/excel-templates-fa/" target="_blank" rel="noopener">پلن‌ها و قیمت‌ها</a>
             </div>
+            <div class="cc-row cc-dark" aria-label="راه‌های تماس دیگر">
+              <a class="cc-btn" href="https://t.me/daysgoneee" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="m21 3-6.5 18-4-8.5L2 8.5Z"/></svg>
+                <span>تلگرام: <bdi>@daysgoneee</bdi></span>
+              </a>
+              <a class="cc-btn" href="https://eitaa.com/Aliramezaan" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.6a8 8 0 1 1 15.1-3.9Z"/><path d="M8.8 11.5h.01M12.3 11.5h.01M15.8 11.5h.01"/></svg>
+                <span>ایتا: <bdi>@Aliramezaan</bdi></span>
+              </a>
+            </div>
             <p class="cta-mail">ایمیل درخواست: <a href="mailto:ehsaneramaroon@gmail.com" dir="ltr">ehsaneramaroon@gmail.com</a> · تست حضوری در مشهد هماهنگ می‌شود</p>
           </div>
           <div class="cta-qr">
@@ -918,6 +939,8 @@ body.modal-open,body.drawer-open{overflow:hidden}
           <a href="#top">بازگشت به بالا</a>
           <a href="#order">درخواست پیش‌نمایش فروشگاه</a>
           <a href="https://aliramezan1.github.io/excel-templates-fa/" target="_blank" rel="noopener">صفحهٔ اصلی خدمات</a>
+          <a href="https://t.me/daysgoneee" target="_blank" rel="noopener">تلگرام: @daysgoneee</a>
+          <a href="https://eitaa.com/Aliramezaan" target="_blank" rel="noopener">ایتا: @Aliramezaan</a>
         </div>
       </div>
     </footer>
@@ -949,6 +972,16 @@ body.modal-open,body.drawer-open{overflow:hidden}
         درخواست پیش‌نمایش فروشگاه شما
       </a>
       <a class="btn ghost block" href="assets/qr-code.png" download="qr-code-roshanayi-aram-demo.png">دانلود تصویر QR</a>
+    </div>
+    <div class="cc-row" aria-label="راه‌های تماس دیگر">
+      <a class="cc-btn" href="https://t.me/daysgoneee" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="m21 3-6.5 18-4-8.5L2 8.5Z"/></svg>
+        <span>تلگرام: <bdi>@daysgoneee</bdi></span>
+      </a>
+      <a class="cc-btn" href="https://eitaa.com/Aliramezaan" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.6a8 8 0 1 1 15.1-3.9Z"/><path d="M8.8 11.5h.01M12.3 11.5h.01M15.8 11.5h.01"/></svg>
+        <span>ایتا: <bdi>@Aliramezaan</bdi></span>
+      </a>
     </div>
     <p class="qr-mail">ایمیل سفارش: <a href="mailto:ehsaneramaroon@gmail.com" dir="ltr">ehsaneramaroon@gmail.com</a></p>
   </div>
