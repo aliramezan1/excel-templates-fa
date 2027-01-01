@@ -286,6 +286,16 @@ main{padding:14px 14px 0}
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:9px 18px;border-radius:999px;font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:.22s;z-index:99;box-shadow:0 8px 24px rgba(15,23,42,.3);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
+<style id="cc-style">
+.cc-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.cc-row>.cc-btn{flex:1 1 155px;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid #ecc9ac;background:#fdf0e5;color:#8f3f12;font-family:inherit;font-size:.82rem;font-weight:700;line-height:1.5;text-decoration:none;direction:rtl;text-align:center;transition:background .15s,border-color .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.cc-row>.cc-btn:hover,.cc-row>.cc-btn:focus-visible{background:#fbe0c8;border-color:#b3541e;outline:none}
+.cc-row>.cc-btn:active{transform:scale(.99)}
+.cc-row>.cc-btn svg{width:17px;height:17px;flex:none}
+.cc-row>.cc-btn bdi{direction:ltr;unicode-bidi:isolate;font-weight:800}
+.cc-row.cc-center{max-width:440px;margin-left:auto;margin-right:auto}
+@media(max-width:400px){.cc-row>.cc-btn{flex-basis:100%}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -370,7 +380,17 @@ main{padding:14px 14px 0}
             <p>همهٔ امکانات نسخهٔ مرکزی به‌علاوهٔ پیامک خودکار تأیید و یادآوری نوبت و پشتیبانی از چند پرسنل یا لاین. هزینهٔ شارژ پیامک با خریدار است.</p>
           </article>
         </div>
-        <p class="plans-foot">قیمت‌ها پایه‌اند و به تعداد خدمات، پرسنل و امکانات بستگی دارند؛ دامنه و هاست سال اول هم در قرارداد مشخص می‌شود. سفارش و پرسش فقط از طریق ایمیل: <a href="mailto:ehsaneramaroon@gmail.com">ehsaneramaroon@gmail.com</a></p>
+        <p class="plans-foot">قیمت‌ها پایه‌اند و به تعداد خدمات، پرسنل و امکانات بستگی دارند؛ دامنه و هاست سال اول هم در قرارداد مشخص می‌شود. سفارش و پرسش از تلگرام، ایتا یا ایمیل: <a href="mailto:ehsaneramaroon@gmail.com">ehsaneramaroon@gmail.com</a></p>
+        <div class="cc-row" aria-label="راه‌های تماس دیگر">
+          <a class="cc-btn" href="https://t.me/daysgoneee" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="m21 3-6.5 18-4-8.5L2 8.5Z"/></svg>
+            <span>تلگرام: <bdi>@daysgoneee</bdi></span>
+          </a>
+          <a class="cc-btn" href="https://eitaa.com/Aliramezaan" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.6a8 8 0 1 1 15.1-3.9Z"/><path d="M8.8 11.5h.01M12.3 11.5h.01M15.8 11.5h.01"/></svg>
+            <span>ایتا: <bdi>@Aliramezaan</bdi></span>
+          </a>
+        </div>
       </section>
     </section>
 
@@ -452,7 +472,17 @@ main{padding:14px 14px 0}
   </main>
 
   <footer class="page-foot">
-    <p>نسخهٔ نمایشی · داده‌ها و شمارهٔ ۰۹۰۰-۰۰۰-۰۰۰۰ نمونه‌اند و در همین مرورگر ذخیره می‌شوند · سفارش نسخهٔ نهایی فقط با ایمیل: <a href="mailto:ehsaneramaroon@gmail.com">ehsaneramaroon@gmail.com</a> (پاسخ‌گویی فقط ایمیلی است)</p>
+    <p>نسخهٔ نمایشی · داده‌ها و شمارهٔ ۰۹۰۰-۰۰۰-۰۰۰۰ نمونه‌اند و در همین مرورگر ذخیره می‌شوند · سفارش نسخهٔ نهایی از تلگرام، ایتا یا ایمیل: <a href="mailto:ehsaneramaroon@gmail.com">ehsaneramaroon@gmail.com</a></p>
+    <div class="cc-row cc-center" aria-label="راه‌های تماس دیگر">
+      <a class="cc-btn" href="https://t.me/daysgoneee" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="m21 3-6.5 18-4-8.5L2 8.5Z"/></svg>
+        <span>تلگرام: <bdi>@daysgoneee</bdi></span>
+      </a>
+      <a class="cc-btn" href="https://eitaa.com/Aliramezaan" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.6a8 8 0 1 1 15.1-3.9Z"/><path d="M8.8 11.5h.01M12.3 11.5h.01M15.8 11.5h.01"/></svg>
+        <span>ایتا: <bdi>@Aliramezaan</bdi></span>
+      </a>
+    </div>
     <p><button type="button" id="adminEntryFoot" class="foot-admin">ورود مدیر (رمز نمونه: ۱۲۳۴)</button></p>
   </footer>
 </div>

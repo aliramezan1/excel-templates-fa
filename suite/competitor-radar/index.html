@@ -149,6 +149,17 @@ table.data tr:nth-child(even) td{background:#fbfdfd}
   .table-wrap.stack-wrap{overflow:visible;border:none;border-radius:0}
 }
 </style>
+<style id="cc-style">
+.cc-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.cc-row>.cc-btn{flex:1 1 155px;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px;border-radius:11px;border:1px solid #b7ddd6;background:#e6f4f1;color:#0f5f58;font-family:inherit;font-size:.82rem;font-weight:700;line-height:1.5;text-decoration:none;direction:rtl;text-align:center;transition:background .15s,border-color .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.cc-row>.cc-btn:hover,.cc-row>.cc-btn:focus-visible{background:#d5ece8;border-color:#0f766e;outline:none}
+.cc-row>.cc-btn:active{transform:scale(.99)}
+.cc-row>.cc-btn svg{width:17px;height:17px;flex:none}
+.cc-row>.cc-btn bdi{direction:ltr;unicode-bidi:isolate;font-weight:800}
+.cc-row.cc-center{max-width:440px;margin-left:auto;margin-right:auto}
+.cc-row.cc-full{flex-basis:100%}
+@media(max-width:400px){.cc-row>.cc-btn{flex-basis:100%}}
+</style>
 </head>
 <body>
 
@@ -279,14 +290,34 @@ table.data tr:nth-child(even) td{background:#fbfdfd}
       </div>
     </div>
     <div class="cta-row">
-      <p>راه‌اندازی اولیه (تحویل تنظیمات روی سیستم خودتان): یک‌بار از ۴۹۰٬۰۰۰ تومان. برای سفارش یا گرفتن گزارش نمونه از یک رقیب خودتان ایمیل بزنید.</p>
+      <p>راه‌اندازی اولیه (تحویل تنظیمات روی سیستم خودتان): یک‌بار از ۴۹۰٬۰۰۰ تومان. برای سفارش یا گرفتن گزارش نمونه از یک رقیب خودتان از تلگرام، ایتا یا ایمیل پیام بدهید.</p>
       <a class="cta-btn" href="mailto:ehsaneramaroon@gmail.com?subject=%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%20%D8%B1%D8%A7%D8%AF%D8%A7%D8%B1%20%D9%82%DB%8C%D9%85%D8%AA%20%D8%B1%D9%82%D8%A8%D8%A7">ارسال ایمیل سفارش</a>
+      <div class="cc-row cc-full" aria-label="راه‌های تماس دیگر">
+        <a class="cc-btn" href="https://t.me/daysgoneee" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="m21 3-6.5 18-4-8.5L2 8.5Z"/></svg>
+          <span>تلگرام: <bdi>@daysgoneee</bdi></span>
+        </a>
+        <a class="cc-btn" href="https://eitaa.com/Aliramezaan" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.6a8 8 0 1 1 15.1-3.9Z"/><path d="M8.8 11.5h.01M12.3 11.5h.01M15.8 11.5h.01"/></svg>
+          <span>ایتا: <bdi>@Aliramezaan</bdi></span>
+        </a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="footer">
   کیت «رادار قیمت رقبا» · سفارش و پرسش: <a href="mailto:ehsaneramaroon@gmail.com">ehsaneramaroon@gmail.com</a>
+  <div class="cc-row" style="max-width:440px;margin-left:auto;margin-right:auto" aria-label="راه‌های تماس دیگر">
+    <a class="cc-btn" href="https://t.me/daysgoneee" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="m21 3-6.5 18-4-8.5L2 8.5Z"/></svg>
+      <span>تلگرام: <bdi>@daysgoneee</bdi></span>
+    </a>
+    <a class="cc-btn" href="https://eitaa.com/Aliramezaan" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.6a8 8 0 1 1 15.1-3.9Z"/><path d="M8.8 11.5h.01M12.3 11.5h.01M15.8 11.5h.01"/></svg>
+      <span>ایتا: <bdi>@Aliramezaan</bdi></span>
+    </a>
+  </div>
 </footer>
 
 <script>

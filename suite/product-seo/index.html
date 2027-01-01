@@ -226,6 +226,16 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 }
 @media (max-width:520px){.toast{top:60px}}
 </style>
+<style id="cc-style">
+.cc-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.cc-row>.cc-btn{flex:1 1 155px;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px;border-radius:11px;border:1px solid #B9D6DC;background:#E7F1F3;color:#12505F;font-family:inherit;font-size:.82rem;font-weight:700;line-height:1.5;text-decoration:none;direction:rtl;text-align:center;transition:background .15s,border-color .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.cc-row>.cc-btn:hover,.cc-row>.cc-btn:focus-visible{background:#D7E9EC;border-color:#12505F;outline:none}
+.cc-row>.cc-btn:active{transform:scale(.99)}
+.cc-row>.cc-btn svg{width:17px;height:17px;flex:none}
+.cc-row>.cc-btn bdi{direction:ltr;unicode-bidi:isolate;font-weight:800}
+.cc-row.cc-center{max-width:440px;margin-left:auto;margin-right:auto}
+@media(max-width:400px){.cc-row>.cc-btn{flex-basis:100%}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -270,6 +280,16 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
       <div><b>سفارش بازنویسی هر محصول:</b> ۲۰۰٬۰۰۰ تومان برای دیجی‌کالا و باسلام · ۳۰۰٬۰۰۰ تومان برای صفحهٔ سایت شخصی</div>
       <div><b>بستهٔ ۵ محصول + گزارش امتیاز:</b> ۸۵۰٬۰۰۰ تومان (شامل ۵ نمونهٔ کامل مثل کارت بالا)</div>
       <div><b>سفارش و تماس:</b> <a href="mailto:ehsaneramaroon@gmail.com?subject=%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%20%D8%A8%D8%A7%D8%B2%D9%86%D9%88%DB%8C%D8%B3%DB%8C%20%D8%B5%D9%81%D8%AD%D9%87%20%D9%85%D8%AD%D8%B5%D9%88%D9%84">ehsaneramaroon@gmail.com</a></div>
+      <div class="cc-row" aria-label="راه‌های تماس دیگر">
+        <a class="cc-btn" href="https://t.me/daysgoneee" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="m21 3-6.5 18-4-8.5L2 8.5Z"/></svg>
+          <span>تلگرام: <bdi>@daysgoneee</bdi></span>
+        </a>
+        <a class="cc-btn" href="https://eitaa.com/Aliramezaan" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.6a8 8 0 1 1 15.1-3.9Z"/><path d="M8.8 11.5h.01M12.3 11.5h.01M15.8 11.5h.01"/></svg>
+          <span>ایتا: <bdi>@Aliramezaan</bdi></span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -355,6 +375,16 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
     این فایل نسخهٔ نمایشیِ رایگان است: یک نمونهٔ «قبل/بعد» باز است و دو نمونهٔ دیگر در بستهٔ کامل.<br>
     بدون سرور و بدون اینترنت کار می‌کند و هیچ داده‌ای جایی ارسال نمی‌شود · سفارش بازنویسی هر محصول ۲۰۰٬۰۰۰ تومان · بستهٔ ۵ محصول ۸۵۰٬۰۰۰ تومان<br>
     چک‌لیست کامل ۲۵ نکته‌ای در فایل <b>seo-audit-checklist-fa.md</b> · سفارش: <a href="mailto:ehsaneramaroon@gmail.com">ehsaneramaroon@gmail.com</a>
+    <div class="cc-row cc-center" aria-label="راه‌های تماس دیگر">
+      <a class="cc-btn" href="https://t.me/daysgoneee" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="m21 3-6.5 18-4-8.5L2 8.5Z"/></svg>
+        <span>تلگرام: <bdi>@daysgoneee</bdi></span>
+      </a>
+      <a class="cc-btn" href="https://eitaa.com/Aliramezaan" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.6a8 8 0 1 1 15.1-3.9Z"/><path d="M8.8 11.5h.01M12.3 11.5h.01M15.8 11.5h.01"/></svg>
+        <span>ایتا: <bdi>@Aliramezaan</bdi></span>
+      </a>
+    </div>
   </footer>
 </main>
 
